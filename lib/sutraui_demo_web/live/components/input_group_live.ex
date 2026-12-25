@@ -28,7 +28,7 @@ defmodule SutrauiDemoWeb.Components.InputGroupLive do
           <:prefix type="icon">
             <.icon name="lucide-search" class="size-4" />
           </:prefix>
-          <input type="text" class="input pl-9" placeholder="Search..." />
+          <input type="text" class="input pl-9" placeholder="Search..." aria-label="Search" />
         </.input_group>
       </.component_demo>
 
@@ -41,7 +41,7 @@ defmodule SutrauiDemoWeb.Components.InputGroupLive do
         <.input_group class="max-w-xs">
           <:prefix>$</:prefix>
           <:suffix>USD</:suffix>
-          <input type="text" class="input pl-7 pr-12" placeholder="0.00" />
+          <input type="text" class="input pl-7 pr-12" placeholder="0.00" aria-label="Amount" />
         </.input_group>
       </.component_demo>
 
@@ -55,7 +55,7 @@ defmodule SutrauiDemoWeb.Components.InputGroupLive do
           <:suffix type="icon">
             <.icon name="lucide-mail" class="size-4" />
           </:suffix>
-          <input type="email" class="input pr-9" placeholder="Enter email" />
+          <input type="email" class="input pr-9" placeholder="Enter email" aria-label="Email" />
         </.input_group>
       </.component_demo>
 
@@ -85,6 +85,7 @@ defmodule SutrauiDemoWeb.Components.InputGroupLive do
             type="text"
             id="copy-url-input"
             class="input pr-9"
+            aria-label="Share link"
             value="https://example.com/share/abc123"
             readonly
           />
@@ -122,9 +123,17 @@ defmodule SutrauiDemoWeb.Components.InputGroupLive do
 
       <.component_demo title="With Footer" code={footer_code()}>
         <.input_group class="max-w-md">
-          <textarea class="textarea min-h-27 pb-12" placeholder="Enter message..."></textarea>
+          <textarea
+            class="textarea min-h-27 pb-12"
+            placeholder="Enter message..."
+            aria-label="Message"
+          ></textarea>
           <:footer>
-            <button type="button" class="btn-icon-outline rounded-full size-6">
+            <button
+              type="button"
+              class="btn-icon-outline rounded-full size-6"
+              aria-label="Attach a file"
+            >
               <.icon name="lucide-paperclip" class="size-3.5" />
             </button>
             <div class="text-muted-foreground text-sm ml-auto">0/500</div>
@@ -143,7 +152,7 @@ defmodule SutrauiDemoWeb.Components.InputGroupLive do
         <.input_group_horizontal class="max-w-md">
           <:prefix_label>https://</:prefix_label>
           <:suffix_label>.com</:suffix_label>
-          <input type="text" class="input rounded-none" placeholder="example" />
+          <input type="text" class="input rounded-none" placeholder="example" aria-label="Site" />
         </.input_group_horizontal>
       </.component_demo>
 
@@ -228,7 +237,7 @@ defmodule SutrauiDemoWeb.Components.InputGroupLive do
     <.input_group>
       <textarea class="textarea min-h-27 pb-12" placeholder="..."></textarea>
       <:footer>
-        <button type="button" class="btn-icon-outline rounded-full size-6">
+        <button type="button" class="btn-icon-outline rounded-full size-6" aria-label="Attach a file">
           <.icon name="lucide-paperclip" class="size-3.5" />
         </button>
         <div class="text-muted-foreground text-sm ml-auto">0/500</div>

@@ -102,8 +102,8 @@ defmodule SutrauiDemoWeb.Components.CardLive do
       </.prose>
 
       <.component_demo title="Stats" code={stats_code()}>
-        <div class="flex gap-4">
-          <.card class="w-[180px]">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <.card>
             <:header>
               <p class="text-sm text-muted-foreground">Total Revenue</p>
             </:header>
@@ -112,7 +112,7 @@ defmodule SutrauiDemoWeb.Components.CardLive do
               <p class="text-xs text-muted-foreground">+20.1% from last month</p>
             </:content>
           </.card>
-          <.card class="w-[180px]">
+          <.card>
             <:header>
               <p class="text-sm text-muted-foreground">Subscriptions</p>
             </:header>
@@ -193,7 +193,7 @@ defmodule SutrauiDemoWeb.Components.CardLive do
 
   defp stats_code do
     """
-    <.card class="w-[180px]">
+    <.card>
       <:header>
         <p class="text-sm text-muted-foreground">Total Revenue</p>
       </:header>

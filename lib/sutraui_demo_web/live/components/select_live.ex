@@ -10,113 +10,135 @@ defmodule SutrauiDemoWeb.Components.SelectLive do
     <Layouts.docs flash={@flash} current_path="/docs/components/select">
       <.docs_header
         title="Select"
-        description="Custom select component with search/filter support and full keyboard navigation."
+        description="One or many out of a list that is already on the page."
       />
 
-      <.component_demo
-        title="Default"
-        code={default_code()}
-        class="[&_.demo-preview]:min-h-[220px] [&_.demo-preview]:items-start [&_.demo-preview]:pt-4"
-      >
-        <div class="w-[200px]">
-          <.select id="demo-select-1">
-            <.select_option value="apple" label="Apple" />
-            <.select_option value="banana" label="Banana" />
-            <.select_option value="orange" label="Orange" />
-          </.select>
+      <.component_demo title="In a Form" code={form_code()}>
+        <div class="w-full max-w-sm">
+          <.input
+            type="select"
+            name="role"
+            label="Role"
+            prompt="Choose a role"
+            options={[{"Admin", "admin"}, {"Member", "member"}, {"Guest", "guest", disabled: true}]}
+          />
         </div>
       </.component_demo>
-
-      <.section_heading id="searchable">Searchable</.section_heading>
       <.prose>
-        Enable search to filter through options in large lists.
+        <.inline_code>&lt;.select&gt;</.inline_code>
+        is the same control without the label and messages. It takes <.inline_code>field</.inline_code>, or <.inline_code>id</.inline_code>,
+        <.inline_code>name</.inline_code>
+        and <.inline_code>value</.inline_code>. For a list your server searches, use
+        <.text_link navigate="/docs/components/live-select" label="Live Select" />.
       </.prose>
 
-      <.component_demo
-        title="Searchable"
-        code={searchable_code()}
-        class="[&_.demo-preview]:min-h-[280px] [&_.demo-preview]:items-start [&_.demo-preview]:pt-4"
-      >
-        <div class="w-[200px]">
-          <.select id="demo-select-2" searchable>
-            <.select_option value="apple" label="Apple" />
-            <.select_option value="banana" label="Banana" />
-            <.select_option value="cherry" label="Cherry" />
-            <.select_option value="date" label="Date" />
-            <.select_option value="elderberry" label="Elderberry" />
-          </.select>
-        </div>
-      </.component_demo>
-
-      <.section_heading id="with-groups">With Groups</.section_heading>
+      <.section_heading id="many">Many, and Search</.section_heading>
       <.prose>
-        Organize options into logical groups.
+        A search box shows from ten options on;
+        <.inline_code>searchable</.inline_code>
+        forces it.
       </.prose>
 
-      <.component_demo
-        title="With Groups"
-        code={groups_code()}
-        class="[&_.demo-preview]:min-h-[280px] [&_.demo-preview]:items-start [&_.demo-preview]:pt-4"
-      >
-        <div class="w-[200px]">
-          <.select id="demo-select-3">
-            <.select_group label="Fruits">
-              <.select_option value="apple" label="Apple" />
-              <.select_option value="banana" label="Banana" />
-            </.select_group>
-            <.select_separator />
-            <.select_group label="Vegetables">
-              <.select_option value="carrot" label="Carrot" />
-              <.select_option value="potato" label="Potato" />
-            </.select_group>
-          </.select>
+      <.component_demo title="Many" code={many_code()}>
+        <div class="w-full max-w-sm">
+          <.select
+            id="fruit"
+            name="fruit[]"
+            label="Fruit"
+            multiple
+            value={["Apple", "Fig"]}
+            options={[
+              "Apple",
+              "Apricot",
+              "Banana",
+              "Cherry",
+              "Fig",
+              "Grape",
+              "Lemon",
+              "Mango",
+              "Orange",
+              "Peach"
+            ]}
+          />
         </div>
       </.component_demo>
 
-      <.section_heading id="notes">Notes</.section_heading>
-      <.list>
-        <.list_item>
-          It is a real
-          <.inline_code>&lt;select&gt;</.inline_code>
-          underneath: it submits and validates like one, and works without JavaScript.
-        </.list_item>
-      </.list>
+      <.section_heading id="groups">Groups</.section_heading>
+
+      <.component_demo title="Groups" code={groups_code()}>
+        <div class="w-full max-w-sm">
+          <.select
+            id="city"
+            name="city"
+            label="City"
+            options={[{"India", ["Delhi", "Mumbai"]}, {"Japan", ["Osaka", "Tokyo"]}]}
+          />
+        </div>
+      </.component_demo>
+
+      <.section_heading id="markup">Options with Markup</.section_heading>
+      <.prose>
+        Write the options yourself.
+        <.inline_code>selected_label</.inline_code>
+        is what the button shows for the current value.
+      </.prose>
+
+      <.component_demo title="Markup" code={markup_code()}>
+        <div class="w-full max-w-sm">
+          <.select id="status" name="status" value="open" selected_label="Open">
+            <.select_option
+              :for={
+                {value, label, tone} <- [
+                  {"open", "Open", "bg-success"},
+                  {"closed", "Closed", "bg-muted-foreground"}
+                ]
+              }
+              value={value}
+              label={label}
+            >
+              <span class={["size-2 rounded-full", tone]}></span> {label}
+            </.select_option>
+          </.select>
+        </div>
+      </.component_demo>
     </Layouts.docs>
     """
   end
 
-  defp default_code do
+  defp form_code do
     """
-    <.select id="fruit-select">
-      <.select_option value="apple" label="Apple" />
-      <.select_option value="banana" label="Banana" />
-      <.select_option value="orange" label="Orange" />
-    </.select>\
+    <.input
+      field={@form[:role]}
+      type="select"
+      label="Role"
+      prompt="Choose a role"
+      options={[{"Admin", "admin"}, {"Member", "member"}, {"Guest", "guest", disabled: true}]}
+    />\
     """
   end
 
-  defp searchable_code do
+  defp many_code do
     """
-    <.select id="fruit-select" searchable>
-      <.select_option value="apple" label="Apple" />
-      <.select_option value="banana" label="Banana" />
-      <.select_option value="cherry" label="Cherry" />
-    </.select>\
+    <.select field={@form[:fruit]} label="Fruit" multiple options={@fruit} />\
     """
   end
 
   defp groups_code do
     """
-    <.select id="food-select">
-      <.select_group label="Fruits">
-        <.select_option value="apple" label="Apple" />
-        <.select_option value="banana" label="Banana" />
-      </.select_group>
-      <.select_separator />
-      <.select_group label="Vegetables">
-        <.select_option value="carrot" label="Carrot" />
-        <.select_option value="potato" label="Potato" />
-      </.select_group>
+    <.select
+      field={@form[:city]}
+      label="City"
+      options={[{"India", ["Delhi", "Mumbai"]}, {"Japan", ["Osaka", "Tokyo"]}]}
+    />\
+    """
+  end
+
+  defp markup_code do
+    """
+    <.select id="status" name="status" value={@status} selected_label="Open">
+      <.select_option value="open" label="Open">
+        <span class="size-2 rounded-full bg-success"></span> Open
+      </.select_option>
     </.select>\
     """
   end

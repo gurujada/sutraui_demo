@@ -611,11 +611,6 @@ defmodule SutrauiDemoWeb.Layouts do
           keywords: ["page", "title", "subtitle", "actions"]
         },
         %{
-          label: "Simple Form",
-          href: "/docs/components/simple-form",
-          keywords: ["form", "auto", "styling", "wrapper"]
-        },
-        %{
           label: "Stepper",
           href: "/docs/components/stepper",
           keywords: ["steps", "wizard", "form", "checkout", "onboarding"]

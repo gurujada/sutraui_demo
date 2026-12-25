@@ -65,7 +65,6 @@ defmodule SutrauiDemoWeb.Router do
     live("/docs/components/input-group", Components.InputGroupLive, :index)
     live("/docs/components/item", Components.ItemLive, :index)
     live("/docs/components/loading-state", Components.LoadingStateLive, :index)
-    live("/docs/components/simple-form", Components.SimpleFormLive, :index)
     live("/docs/components/theme-switcher", Components.ThemeSwitcherLive, :index)
     live("/docs/components/separator", Components.SeparatorLive, :index)
     live("/docs/components/marquee", Components.MarqueeLive, :index)

@@ -8,103 +8,98 @@ defmodule SutrauiDemoWeb.Components.TableLive do
       %{id: 3, name: "Carol White", email: "carol@example.com", role: "Editor"}
     ]
 
-    {:ok, assign(socket, page_title: "Table", users: users)}
+    {:ok, assign(socket, page_title: "Table", users: users, opened: nil)}
   end
 
   def render(assigns) do
     ~H"""
     <Layouts.docs flash={@flash} current_path="/docs/components/table">
-      <.docs_header
-        title="Table"
-        description="Table component with two variants: simple wrapper and data-driven."
-      />
+      <.docs_header title="Table" description="Rows and columns." />
 
-      <.section_heading id="data-table">Data Table</.section_heading>
-      <.prose>
-        The data table variant accepts a list of rows and uses slots to define columns.
-      </.prose>
-
-      <.component_demo title="Data Table" code={data_table_code()}>
-        <.data_table rows={@users}>
-          <:col :let={user} label="Name">{user.name}</:col>
-          <:col :let={user} label="Email">{user.email}</:col>
-          <:col :let={user} label="Role">
-            <.badge variant="secondary">{user.role}</.badge>
-          </:col>
-          <:action :let={_user}>
-            <.button size="sm" variant="ghost">Edit</.button>
-          </:action>
-        </.data_table>
+      <.component_demo title="Data Table" code={data_code()}>
+        <div class="w-full overflow-x-auto">
+          <.data_table rows={@users} row_click={&JS.push("open", value: %{name: &1.name})}>
+            <:col :let={user} label="Name">{user.name}</:col>
+            <:col :let={user} label="Email">{user.email}</:col>
+            <:col :let={user} label="Role">
+              <.badge variant="secondary">{user.role}</.badge>
+            </:col>
+          </.data_table>
+          <p :if={@opened} class="mt-3 text-sm text-muted-foreground">Opened {@opened}</p>
+        </div>
       </.component_demo>
+      <.list>
+        <.list_item>
+          It takes the attributes of the table Phoenix generates:
+          <.inline_code>rows</.inline_code>
+          (a list or a stream), <.inline_code>row_id</.inline_code>,
+          <.inline_code>row_click</.inline_code>
+          and <.inline_code>row_item</.inline_code>, with
+          <.inline_code>:col</.inline_code>
+          and
+          <.inline_code>:action</.inline_code>
+          slots.
+        </.list_item>
+        <.list_item>
+          Put it in
+          <.inline_code>overflow-x-auto</.inline_code>
+          when it can be wider than a phone.
+        </.list_item>
+        <.list_item>
+          For sorting, filters and paging, use <a
+            class="text-link"
+            href="https://hexdocs.pm/live_table"
+          >LiveTable</a>.
+        </.list_item>
+      </.list>
 
-      <.section_heading id="simple-table">Simple Table</.section_heading>
-      <.prose>
-        For more control, use the simple table wrapper with manual HTML.
-      </.prose>
+      <.section_heading id="plain">Your Own Markup</.section_heading>
 
-      <.component_demo title="Simple Table" code={simple_table_code()}>
+      <.component_demo title="Markup" code={plain_code()}>
         <.table>
           <thead>
             <tr>
-              <th>Invoice</th>
-              <th>Status</th>
-              <th class="text-right">Amount</th>
+              <th>Invoice</th><th class="text-right">Amount</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>INV001</td>
-              <td>
-                <.badge variant="success">Paid</.badge>
-              </td>
-              <td class="text-right">$250.00</td>
+              <td>INV-001</td><td class="text-right">$250.00</td>
             </tr>
             <tr>
-              <td>INV002</td>
-              <td>
-                <.badge variant="outline">Pending</.badge>
-              </td>
-              <td class="text-right">$150.00</td>
+              <td>INV-002</td><td class="text-right">$150.00</td>
             </tr>
           </tbody>
+          <tfoot>
+            <tr>
+              <td>Total</td><td class="text-right">$400.00</td>
+            </tr>
+          </tfoot>
         </.table>
       </.component_demo>
     </Layouts.docs>
     """
   end
 
-  defp data_table_code do
-    """
-    <.data_table rows={@users}>
+  def handle_event("open", %{"name" => name}, socket),
+    do: {:noreply, assign(socket, opened: name)}
+
+  defp data_code do
+    ~S"""
+    <.data_table rows={@users} row_click={&JS.navigate(~p"/users/#{&1}")}>
       <:col :let={user} label="Name">{user.name}</:col>
       <:col :let={user} label="Email">{user.email}</:col>
-      <:col :let={user} label="Role">
-        <.badge variant="secondary">{user.role}</.badge>
-      </:col>
-      <:action :let={user}>
-        <.button size="sm" variant="ghost">Edit</.button>
-      </:action>
+      <:action :let={user}><.link navigate={~p"/users/#{user}/edit"}>Edit</.link></:action>
     </.data_table>\
     """
   end
 
-  defp simple_table_code do
+  defp plain_code do
     """
     <.table>
-      <thead>
-        <tr>
-          <th>Invoice</th>
-          <th>Status</th>
-          <th class="text-right">Amount</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>INV001</td>
-          <td><.badge variant="success">Paid</.badge></td>
-          <td class="text-right">$250.00</td>
-        </tr>
-      </tbody>
+      <thead>...</thead>
+      <tbody>...</tbody>
+      <tfoot>...</tfoot>
     </.table>\
     """
   end

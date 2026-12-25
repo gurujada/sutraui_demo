@@ -2,15 +2,7 @@ defmodule SutrauiDemoWeb.Components.SliderLive do
   use SutrauiDemoWeb, :live_view
 
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, page_title: "Slider", volume: 50, opacity: 0.75)}
-  end
-
-  def handle_event("volume_change", %{"volume" => volume}, socket) do
-    {:noreply, assign(socket, volume: String.to_integer(volume))}
-  end
-
-  def handle_event("opacity_change", %{"opacity" => opacity}, socket) do
-    {:noreply, assign(socket, opacity: String.to_float(opacity))}
+    {:ok, assign(socket, page_title: "Slider", volume: 50)}
   end
 
   def render(assigns) do
@@ -18,163 +10,79 @@ defmodule SutrauiDemoWeb.Components.SliderLive do
     <Layouts.docs flash={@flash} current_path="/docs/components/slider">
       <.docs_header
         title="Slider"
-        description="An input that allows selecting a value from a range by dragging a handle."
+        description="One number out of a range, when about right is right enough."
       />
 
-      <.component_demo title="Default" code={~s|<.slider id="default-slider" />|}>
-        <div class="w-full max-w-sm">
-          <.slider id="default-slider" />
-        </div>
-      </.component_demo>
-
-      <.section_heading id="with-label">With Label</.section_heading>
-      <.prose>
-        Combine with a label and display the current value.
-      </.prose>
-
-      <.component_demo title="With Label" code={label_code()}>
-        <div class="w-full max-w-sm space-y-2">
-          <div class="flex justify-between items-center">
-            <label for="volume-slider" class="text-sm font-medium" style="color: var(--fg);">
-              Volume
-            </label>
-            <span class="text-sm tabular-nums" style="color: var(--fg-muted);">
-              <output for="volume-slider">{@volume}</output>%
+      <.component_demo title="In a Form" code={form_code()}>
+        <form id="volume-form" phx-change="volume" class="w-full max-w-sm">
+          <div class="mb-2 flex justify-between text-sm">
+            <label for="volume" class="font-medium">Volume</label>
+            <span class="text-muted-foreground tabular-nums">
+              <output for="volume">{@volume}</output>%
             </span>
           </div>
-          <.slider
-            id="volume-slider"
-            name="volume"
-            value={@volume}
-            min={0}
-            max={100}
-          />
-        </div>
+          <.slider id="volume" name="volume" value={@volume} />
+        </form>
       </.component_demo>
-
-      <.section_heading id="range">Custom Range</.section_heading>
       <.prose>
-        Configure the range with <.inline_code>min</.inline_code>, <.inline_code>max</.inline_code>, and <.inline_code>step</.inline_code>.
+        An
+        <.inline_code>&lt;output for&gt;</.inline_code>
+        follows the slider in the browser. The server hears of it through the form.
+        <.inline_code>&lt;.input type=&quot;range&quot;&gt;</.inline_code>
+        does the label and errors for you.
       </.prose>
 
-      <.component_demo title="Custom Range" code={range_code()}>
-        <div class="w-full max-w-sm space-y-4">
-          <div>
-            <label class="text-sm font-medium block mb-2" style="color: var(--fg);">
-              Temperature (0-40°C)
-            </label>
-            <.slider id="temp-slider" min={0} max={40} step={1} value={22} />
-          </div>
-          <div>
-            <label class="text-sm font-medium block mb-2" style="color: var(--fg);">
-              Rating (1-5)
-            </label>
-            <.slider id="rating-slider" min={1} max={5} step={1} value={3} />
-          </div>
-        </div>
-      </.component_demo>
-
-      <.section_heading id="float">Float Mode</.section_heading>
+      <.section_heading id="step">Range and Step</.section_heading>
       <.prose>
-        Use a decimal
+        A decimal
         <.inline_code>step</.inline_code>
-        value for floating-point precision.
+        gives decimal values.
       </.prose>
 
-      <.component_demo title="Float Mode" code={float_code()}>
-        <div class="w-full max-w-sm space-y-2">
-          <div class="flex justify-between items-center">
-            <label for="opacity-slider" class="text-sm font-medium" style="color: var(--fg);">
-              Opacity
-            </label>
-            <output
-              for="opacity-slider"
-              class="text-sm tabular-nums"
-              style="color: var(--fg-muted);"
-            >
-              {@opacity}
-            </output>
-          </div>
-          <.slider
-            id="opacity-slider"
-            name="opacity"
-            value={@opacity}
-            min={0.0}
-            max={1.0}
-            step={0.01}
-          />
-        </div>
-      </.component_demo>
-
-      <.section_heading id="disabled">Disabled</.section_heading>
-      <.prose>
-        Use the disabled attribute to prevent interaction.
-      </.prose>
-
-      <.component_demo
-        title="Disabled"
-        code={~s|<.slider id="disabled-slider" value={30} disabled />|}
-      >
+      <.component_demo title="Decimals" code={step_code()}>
         <div class="w-full max-w-sm">
-          <.slider id="disabled-slider" value={30} disabled />
+          <div class="mb-2 flex justify-between text-sm">
+            <label for="opacity" class="font-medium">Opacity</label>
+            <output for="opacity" class="text-muted-foreground tabular-nums">0.8</output>
+          </div>
+          <.slider id="opacity" name="opacity" min={0} max={1} step={0.05} value={0.8} />
         </div>
       </.component_demo>
 
-      <.section_heading id="events">Events</.section_heading>
-      <.prose>
-        Pair the slider with an
-        <.inline_code>output</.inline_code>
-        element for instant local value display. Use
-        <.inline_code>phx-change</.inline_code>
-        when the value needs to update LiveView state.
-      </.prose>
-
-      <.code_block language="elixir" code={event_code()} />
+      <.component_demo title="Disabled" code={disabled_code()}>
+        <.slider id="locked" aria-label="Locked" value={30} class="max-w-sm" disabled />
+      </.component_demo>
     </Layouts.docs>
     """
   end
 
-  defp label_code do
-    """
-    <div class="flex justify-between items-center">
-      <label for="volume-slider">Volume</label>
-      <span><output for="volume-slider">{@volume}</output>%</span>
-    </div>
-    <.slider
-      id="volume-slider"
-      name="volume"
-      value={@volume}
-      min={0}
-      max={100}
-    />\
-    """
+  def handle_event("volume", %{"volume" => volume}, socket) do
+    {:noreply, assign(socket, volume: String.to_integer(volume))}
   end
 
-  defp range_code do
+  defp form_code do
     """
-    <.slider id="temp-slider" min={0} max={40} step={1} value={22} />
-    <.slider id="rating-slider" min={1} max={5} step={1} value={3} />\
-    """
-  end
+    <form phx-change="volume">
+      <label for="volume">Volume</label>
+      <output for="volume">{@volume}</output>%
+      <.slider id="volume" name="volume" value={@volume} />
+    </form>
 
-  defp float_code do
-    """
-    <.slider
-      id="opacity-slider"
-      name="opacity"
-      value={@opacity}
-      min={0.0}
-      max={1.0}
-      step={0.01}
-    />\
-    """
-  end
-
-  defp event_code do
-    """
-    def handle_event("volume_change", %{"volume" => volume}, socket) do
+    def handle_event("volume", %{"volume" => volume}, socket) do
       {:noreply, assign(socket, volume: String.to_integer(volume))}
     end\
+    """
+  end
+
+  defp step_code do
+    """
+    <.slider id="opacity" name="opacity" min={0} max={1} step={0.05} value={0.8} />\
+    """
+  end
+
+  defp disabled_code do
+    """
+    <.slider id="locked" value={30} disabled />\
     """
   end
 end

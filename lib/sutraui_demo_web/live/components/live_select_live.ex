@@ -2,313 +2,226 @@ defmodule SutrauiDemoWeb.Components.LiveSelectLive do
   use SutrauiDemoWeb, :live_view
 
   @countries [
-    %{value: "us", label: "United States"},
-    %{value: "ca", label: "Canada"},
-    %{value: "mx", label: "Mexico"},
-    %{value: "uk", label: "United Kingdom"},
-    %{value: "de", label: "Germany"},
-    %{value: "fr", label: "France"},
-    %{value: "es", label: "Spain"},
-    %{value: "it", label: "Italy"},
-    %{value: "jp", label: "Japan"},
-    %{value: "au", label: "Australia"}
+    {"Australia", "au"},
+    {"Canada", "ca"},
+    {"France", "fr"},
+    {"Germany", "de"},
+    {"India", "in"},
+    {"Japan", "jp"},
+    {"Mexico", "mx"},
+    {"Spain", "es"}
   ]
 
   @tags [
-    %{value: "elixir", label: "Elixir"},
-    %{value: "phoenix", label: "Phoenix"},
-    %{value: "liveview", label: "LiveView"},
-    %{value: "tailwind", label: "Tailwind CSS"},
-    %{value: "postgres", label: "PostgreSQL"},
-    %{value: "ecto", label: "Ecto"}
+    {"Ecto", "ecto"},
+    {"Elixir", "elixir"},
+    {"LiveView", "liveview"},
+    {"Phoenix", "phoenix"},
+    {"PostgreSQL", "postgres"},
+    {"Tailwind CSS", "tailwind"}
   ]
 
   def mount(_params, _session, socket) do
-    form = to_form(%{"country" => nil, "tags" => [], "skills" => []})
-
     {:ok,
      assign(socket,
        page_title: "Live Select",
-       form: form,
        countries: @countries,
-       tags: @tags
+       tags: @tags,
+       form: to_form(%{"country" => "ca", "tags" => ["elixir"], "invite" => []}, as: :profile)
      )}
-  end
-
-  def handle_event("live_select_change", %{"id" => id, "text" => text}, socket) do
-    options =
-      case id do
-        "country-select" -> filter_options(@countries, text)
-        "tags-select" -> filter_options(@tags, text)
-        "skills-select" -> filter_options(@tags, text)
-        "clearable-select" -> filter_options(@countries, text)
-        "disabled-select" -> filter_options(@countries, text)
-        _ -> []
-      end
-
-    send_update(SutraUI.LiveSelect, id: id, options: options)
-    {:noreply, socket}
-  end
-
-  def handle_event("validate", _params, socket) do
-    {:noreply, socket}
-  end
-
-  defp filter_options(options, ""), do: options
-
-  defp filter_options(options, text) do
-    text = String.downcase(text)
-
-    Enum.filter(options, fn opt ->
-      String.contains?(String.downcase(opt.label), text)
-    end)
   end
 
   def render(assigns) do
     ~H"""
     <Layouts.docs flash={@flash} current_path="/docs/components/live-select">
-      <.docs_header
-        title="Live Select"
-        description="A searchable select component with support for single selection, tags, and async search."
-      />
-
-      <.component_demo title="Single Select" code={single_code()}>
-        <div class="w-full max-w-sm">
-          <.form for={@form} phx-change="validate">
-            <.live_component
-              module={SutraUI.LiveSelect}
-              id="country-select"
-              field={@form[:country]}
-              placeholder="Select a country..."
-              options={@countries}
-            />
-          </.form>
-        </div>
-      </.component_demo>
-
-      <.section_heading id="tags-mode">Tags Mode</.section_heading>
+      <.docs_header title="Live Select" description="Search on your server, then pick one or many." />
       <.prose>
-        Use
-        <.inline_code>mode={:tags}</.inline_code>
-        for multi-select with tag chips.
+        For a list that is already on the page,
+        <.text_link navigate="/docs/components/select" label="Select" /> with
+        <.inline_code>searchable</.inline_code>
+        needs no server code.
       </.prose>
 
-      <.component_demo title="Tags Mode" code={tags_code()}>
-        <div class="w-full max-w-sm">
-          <.form for={@form} phx-change="validate">
-            <.live_component
-              module={SutraUI.LiveSelect}
-              id="tags-select"
-              field={@form[:tags]}
-              mode={:tags}
-              placeholder="Select technologies..."
-              options={@tags}
-            />
-          </.form>
-        </div>
+      <.component_demo title="One" code={one_code()}>
+        <.form for={@form} id="one-form" phx-change="validate" class="w-full max-w-sm">
+          <.live_component
+            module={SutraUI.LiveSelect}
+            id="country"
+            field={@form[:country]}
+            label="Country"
+            placeholder="Search countries"
+            options={@countries}
+            allow_clear
+          />
+        </.form>
       </.component_demo>
 
-      <.section_heading id="quick-tags">Quick Tags Mode</.section_heading>
+      <.section_heading id="search">Searching</.section_heading>
       <.prose>
-        Use
-        <.inline_code>mode={:quick_tags}</.inline_code>
-        to allow selecting without clearing the search input.
-      </.prose>
-
-      <.component_demo title="Quick Tags" code={quick_tags_code()}>
-        <div class="w-full max-w-sm">
-          <.form for={@form} phx-change="validate">
-            <.live_component
-              module={SutraUI.LiveSelect}
-              id="skills-select"
-              field={@form[:skills]}
-              mode={:quick_tags}
-              placeholder="Add skills..."
-              options={@tags}
-            />
-          </.form>
-        </div>
-      </.component_demo>
-
-      <.section_heading id="allow-clear">Allow Clear</.section_heading>
-      <.prose>
-        Add a clear button with <.inline_code>allow_clear</.inline_code>.
-      </.prose>
-
-      <.component_demo title="Allow Clear" code={clear_code()}>
-        <div class="w-full max-w-sm">
-          <.form for={@form} phx-change="validate">
-            <.live_component
-              module={SutraUI.LiveSelect}
-              id="clearable-select"
-              field={@form[:country]}
-              placeholder="Select a country..."
-              options={@countries}
-              allow_clear
-            />
-          </.form>
-        </div>
-      </.component_demo>
-
-      <.section_heading id="async-search">Async Search</.section_heading>
-      <.prose>
-        Live Select sends
+        Typing sends
         <.inline_code>live_select_change</.inline_code>
-        events for server-side filtering.
+        to your LiveView. Answer with the options that match.
       </.prose>
+      <.code_block language="elixir" code={search_code()} />
 
-      <.code_block language="elixir" code={async_code()} />
-
-      <.section_heading id="custom-options">Custom Option Rendering</.section_heading>
+      <.section_heading id="many">Many</.section_heading>
       <.prose>
-        Use the
-        <.inline_code>option</.inline_code>
-        slot to customize how options are displayed.
+        <.inline_code>mode=&lbrace;:tags&rbrace;</.inline_code>
+        closes the list after each pick;
+        <.inline_code>mode=&lbrace;:quick_tags&rbrace;</.inline_code>
+        keeps it open and unpicks on a second click.
+        <.inline_code>max_selectable</.inline_code>
+        sets a limit.
       </.prose>
 
-      <.code_block language="heex" code={custom_option_code()} />
-
-      <.section_heading id="max-selectable">Max Selectable</.section_heading>
-      <.prose>
-        Limit the number of selections in tags mode with <.inline_code>max_selectable</.inline_code>.
-      </.prose>
-
-      <.code_block language="heex" code={max_code()} />
-
-      <.section_heading id="user-defined">User-Defined Options</.section_heading>
-      <.prose>
-        Allow users to create new options by setting <.inline_code>user_defined_options</.inline_code>.
-      </.prose>
-
-      <.code_block language="heex" code={user_defined_code()} />
-
-      <.section_heading id="disabled">Disabled</.section_heading>
-      <.prose>
-        Use the disabled attribute to prevent interaction.
-      </.prose>
-
-      <.component_demo
-        title="Disabled"
-        code={~s|<.live_component module={SutraUI.LiveSelect} ... disabled />|}
-      >
-        <div class="w-full max-w-sm">
-          <.form for={@form} phx-change="validate">
-            <.live_component
-              module={SutraUI.LiveSelect}
-              id="disabled-select"
-              field={@form[:country]}
-              placeholder="Select a country..."
-              options={@countries}
-              disabled
-            />
-          </.form>
-        </div>
+      <.component_demo title="Many" code={many_code()}>
+        <.form for={@form} id="many-form" phx-change="validate" class="w-full max-w-sm">
+          <.live_component
+            module={SutraUI.LiveSelect}
+            id="tags"
+            field={@form[:tags]}
+            mode={:quick_tags}
+            max_selectable={3}
+            label="Skills"
+            description="Up to three."
+            placeholder="Add a skill"
+            options={@tags}
+          />
+        </.form>
       </.component_demo>
+
+      <.section_heading id="own">New Values</.section_heading>
+      <.prose>
+        With <.inline_code>user_defined_options</.inline_code>, Enter adds what was typed.
+      </.prose>
+
+      <.component_demo title="New Values" code={own_code()}>
+        <.form for={@form} id="own-form" phx-change="validate" class="w-full max-w-sm">
+          <.live_component
+            module={SutraUI.LiveSelect}
+            id="invite"
+            field={@form[:invite]}
+            mode={:tags}
+            user_defined_options
+            label="Invite"
+            placeholder="Type an email and press Enter"
+          />
+        </.form>
+      </.component_demo>
+
+      <.section_heading id="params">Reading the Values</.section_heading>
+      <.prose>
+        Values arrive wrapped, so read them with <.inline_code>decode/1</.inline_code>.
+      </.prose>
+      <.code_block language="elixir" code={params_code()} />
+
+      <.section_heading id="set">Setting It Yourself</.section_heading>
+      <.code_block language="elixir" code={set_code()} />
+
+      <.section_heading id="options">Your Own Options</.section_heading>
+      <.prose>
+        The
+        <.inline_code>:option</.inline_code>
+        and
+        <.inline_code>:tag</.inline_code>
+        slots draw each one. An option may carry <.inline_code>disabled</.inline_code>,
+        <.inline_code>tag_label</.inline_code>
+        and
+        <.inline_code>sticky</.inline_code>
+        (it cannot be removed).
+      </.prose>
+      <.code_block language="heex" code={option_code()} />
     </Layouts.docs>
     """
   end
 
-  defp single_code do
+  def handle_event("live_select_change", %{"id" => id, "text" => text}, socket) do
+    options = if id == "country", do: @countries, else: @tags
+    text = String.downcase(text)
+    options = Enum.filter(options, fn {label, _value} -> String.downcase(label) =~ text end)
+    send_update(SutraUI.LiveSelect, id: id, options: options)
+    {:noreply, socket}
+  end
+
+  def handle_event("validate", _params, socket), do: {:noreply, socket}
+
+  defp one_code do
     """
     <.live_component
       module={SutraUI.LiveSelect}
-      id="country-select"
+      id="country"
       field={@form[:country]}
-      placeholder="Select a country..."
-      options={@countries}
-    />\
-    """
-  end
-
-  defp tags_code do
-    """
-    <.live_component
-      module={SutraUI.LiveSelect}
-      id="tags-select"
-      field={@form[:tags]}
-      mode={:tags}
-      placeholder="Select technologies..."
-      options={@tags}
-    />\
-    """
-  end
-
-  defp quick_tags_code do
-    """
-    <.live_component
-      module={SutraUI.LiveSelect}
-      id="skills-select"
-      field={@form[:skills]}
-      mode={:quick_tags}
-      placeholder="Add skills..."
-      options={@tags}
-    />\
-    """
-  end
-
-  defp clear_code do
-    """
-    <.live_component
-      module={SutraUI.LiveSelect}
-      id="clearable-select"
-      field={@form[:country]}
-      placeholder="Select a country..."
+      label="Country"
+      placeholder="Search countries"
       options={@countries}
       allow_clear
     />\
     """
   end
 
-  defp async_code do
+  defp search_code do
     """
     def handle_event("live_select_change", %{"id" => id, "text" => text}, socket) do
-      # Fetch options from database or API
-      options = search_countries(text)
-
-      # Update the LiveSelect component with new options
+      options = for c <- Geo.search_countries(text), do: {c.name, c.code}
       send_update(SutraUI.LiveSelect, id: id, options: options)
-
       {:noreply, socket}
     end\
     """
   end
 
-  defp custom_option_code do
-    """
-    <.live_component module={SutraUI.LiveSelect} id="user-select" field={@form[:user]} options={@users}>
-      <:option :let={option}>
-        <div class="flex items-center gap-2">
-          <img src={option.avatar} class="w-6 h-6 rounded-full" />
-          <span>{option.label}</span>
-        </div>
-      </:option>
-    </.live_component>\
-    """
-  end
-
-  defp max_code do
+  defp many_code do
     """
     <.live_component
       module={SutraUI.LiveSelect}
-      id="tags-select"
+      id="tags"
       field={@form[:tags]}
-      mode={:tags}
+      mode={:quick_tags}
       max_selectable={3}
-      options={@tags}
+      label="Skills"
     />\
     """
   end
 
-  defp user_defined_code do
+  defp own_code do
     """
     <.live_component
       module={SutraUI.LiveSelect}
-      id="tags-select"
-      field={@form[:tags]}
+      id="invite"
+      field={@form[:invite]}
       mode={:tags}
       user_defined_options
-      options={@tags}
+      label="Invite"
     />\
+    """
+  end
+
+  defp params_code do
+    """
+    def handle_event("save", %{"profile" => params}, socket) do
+      country = SutraUI.LiveSelect.decode(params["country"])  # "ca"
+      tags = SutraUI.LiveSelect.decode(params["tags"])        # ["elixir", "phoenix"]
+      # ...
+    end\
+    """
+  end
+
+  defp set_code do
+    """
+    # as if the person had picked it: the form hears of it
+    send_update(SutraUI.LiveSelect, id: "country", reset_value: "ca")
+
+    # only on the screen, for example from the URL
+    send_update(SutraUI.LiveSelect, id: "country", restore_selection: "ca")\
+    """
+  end
+
+  defp option_code do
+    """
+    <.live_component module={SutraUI.LiveSelect} id="owner" field={@form[:owner]}>
+      <:option :let={option}>
+        <.avatar initials={option.tag_label} size="sm" /> {option.label}
+      </:option>
+    </.live_component>\
     """
   end
 end

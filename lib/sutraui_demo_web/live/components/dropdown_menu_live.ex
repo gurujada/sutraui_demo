@@ -2,238 +2,93 @@ defmodule SutrauiDemoWeb.Components.DropdownMenuLive do
   use SutrauiDemoWeb, :live_view
 
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, page_title: "Dropdown Menu")}
+    {:ok, assign(socket, page_title: "Dropdown Menu", last: nil)}
   end
 
   def render(assigns) do
     ~H"""
     <Layouts.docs flash={@flash} current_path="/docs/components/dropdown-menu">
-      <.docs_header
-        title="Dropdown Menu"
-        description="Dropdown menu with full keyboard navigation and accessibility support."
-      />
+      <.docs_header title="Dropdown Menu" description="Actions behind a button." />
 
-      <.component_demo
-        title="Basic"
-        code={basic_code()}
-        class="[&_.demo-preview]:min-h-[220px] [&_.demo-preview]:items-start [&_.demo-preview]:pt-4"
-      >
-        <.dropdown_menu id="demo-dropdown-1">
-          <:trigger>Open Menu</:trigger>
-          <.dropdown_item>Profile</.dropdown_item>
-          <.dropdown_item>Settings</.dropdown_item>
-          <.dropdown_separator />
-          <.dropdown_item variant="destructive">Log out</.dropdown_item>
-        </.dropdown_menu>
-      </.component_demo>
-
-      <.section_heading id="with-icons">With Icons</.section_heading>
-      <.prose>
-        Add icons to menu items for better visual communication.
-      </.prose>
-
-      <.component_demo
-        title="With Icons"
-        code={icons_code()}
-        class="[&_.demo-preview]:min-h-[280px] [&_.demo-preview]:items-start [&_.demo-preview]:pt-4"
-      >
-        <.dropdown_menu id="demo-dropdown-icons">
-          <:trigger>Actions</:trigger>
-          <.dropdown_item>
-            <span class="flex items-center gap-2">
-              <.icon name="lucide-user" class="size-4" /> Profile
-            </span>
-          </.dropdown_item>
-          <.dropdown_item>
-            <span class="flex items-center gap-2">
-              <.icon name="lucide-settings" class="size-4" /> Settings
-            </span>
-          </.dropdown_item>
-          <.dropdown_item>
-            <span class="flex items-center gap-2">
-              <.icon name="lucide-credit-card" class="size-4" /> Billing
-            </span>
-          </.dropdown_item>
-          <.dropdown_separator />
-          <.dropdown_item variant="destructive">
-            <span class="flex items-center gap-2">
+      <.component_demo title="Account" code={account_code()}>
+        <div class="grid justify-items-center gap-3">
+          <.dropdown_menu id="account-menu" align="end">
+            <:trigger>Asha Rao</:trigger>
+            <.dropdown_label>Workspace</.dropdown_label>
+            <.dropdown_item navigate="/docs/components">
+              <.icon name="lucide-layout-grid" class="size-4 text-muted-foreground" /> Components
+            </.dropdown_item>
+            <.dropdown_item phx-click="do" phx-value-what="Invite" shortcut="⌘I">
+              <.icon name="lucide-user-plus" class="size-4 text-muted-foreground" /> Invite
+            </.dropdown_item>
+            <.dropdown_item disabled>
+              <.icon name="lucide-credit-card" class="size-4 text-muted-foreground" /> Billing
+            </.dropdown_item>
+            <.dropdown_separator />
+            <.dropdown_item phx-click="do" phx-value-what="Log out" variant="destructive">
               <.icon name="lucide-log-out" class="size-4" /> Log out
-            </span>
-          </.dropdown_item>
-        </.dropdown_menu>
+            </.dropdown_item>
+          </.dropdown_menu>
+          <p :if={@last} class="text-sm text-muted-foreground">Chosen: {@last}</p>
+        </div>
       </.component_demo>
-
-      <.section_heading id="with-shortcuts">With Shortcuts</.section_heading>
       <.prose>
-        Display keyboard shortcuts alongside menu items using the
+        An item with <.inline_code>navigate</.inline_code>,
+        <.inline_code>patch</.inline_code>
+        or
+        <.inline_code>href</.inline_code>
+        is a link.
         <.inline_code>shortcut</.inline_code>
-        prop.
+        only shows the keys; the
+        <.text_link navigate="/docs/components/command-palette" label="Command Palette" />
+        is what listens for them.
       </.prose>
 
-      <.component_demo
-        title="With Shortcuts"
-        code={shortcuts_code()}
-        class="[&_.demo-preview]:min-h-[220px] [&_.demo-preview]:items-start [&_.demo-preview]:pt-4"
-      >
-        <.dropdown_menu id="demo-dropdown-2">
-          <:trigger>File</:trigger>
-          <.dropdown_item shortcut="⌘N">New File</.dropdown_item>
-          <.dropdown_item shortcut="⌘O">Open</.dropdown_item>
-          <.dropdown_item shortcut="⌘S">Save</.dropdown_item>
-          <.dropdown_separator />
-          <.dropdown_item shortcut="⌘Q" variant="destructive">Quit</.dropdown_item>
-        </.dropdown_menu>
-      </.component_demo>
-
-      <.section_heading id="icons-and-shortcuts">Icons with Shortcuts</.section_heading>
+      <.section_heading id="trigger">Your Own Trigger</.section_heading>
       <.prose>
-        Combine icons and keyboard shortcuts for a complete menu experience.
+        The
+        <.inline_code>:trigger</.inline_code>
+        slot is already a button. Style it with
+        <.inline_code>trigger_class</.inline_code>
+        and drop the arrow with <.inline_code>chevron</.inline_code>.
       </.prose>
 
-      <.component_demo
-        title="Icons and Shortcuts"
-        code={icons_shortcuts_code()}
-        class="[&_.demo-preview]:min-h-[280px] [&_.demo-preview]:items-start [&_.demo-preview]:pt-4"
-      >
-        <.dropdown_menu id="demo-dropdown-full">
-          <:trigger>Edit</:trigger>
-          <.dropdown_item shortcut="⌘Z">
-            <span class="flex items-center gap-2">
-              <.icon name="lucide-undo" class="size-4" /> Undo
-            </span>
-          </.dropdown_item>
-          <.dropdown_item shortcut="⇧⌘Z">
-            <span class="flex items-center gap-2">
-              <.icon name="lucide-redo" class="size-4" /> Redo
-            </span>
-          </.dropdown_item>
-          <.dropdown_separator />
-          <.dropdown_item shortcut="⌘X">
-            <span class="flex items-center gap-2">
-              <.icon name="lucide-scissors" class="size-4" /> Cut
-            </span>
-          </.dropdown_item>
-          <.dropdown_item shortcut="⌘C">
-            <span class="flex items-center gap-2">
-              <.icon name="lucide-copy" class="size-4" /> Copy
-            </span>
-          </.dropdown_item>
-          <.dropdown_item shortcut="⌘V">
-            <span class="flex items-center gap-2">
-              <.icon name="lucide-clipboard" class="size-4" /> Paste
-            </span>
-          </.dropdown_item>
-        </.dropdown_menu>
-      </.component_demo>
-
-      <.section_heading id="with-labels">With Labels and Groups</.section_heading>
-      <.prose>
-        Organize items with labels and separators.
-      </.prose>
-
-      <.component_demo
-        title="With Labels"
-        code={labels_code()}
-        class="[&_.demo-preview]:min-h-[280px] [&_.demo-preview]:items-start [&_.demo-preview]:pt-4"
-      >
-        <.dropdown_menu id="demo-dropdown-3">
-          <:trigger>My Account</:trigger>
-          <.dropdown_label>My Account</.dropdown_label>
-          <.dropdown_item>Profile</.dropdown_item>
-          <.dropdown_item>Billing</.dropdown_item>
-          <.dropdown_separator />
-          <.dropdown_label>Team</.dropdown_label>
-          <.dropdown_item>Invite Members</.dropdown_item>
-          <.dropdown_item>Settings</.dropdown_item>
+      <.component_demo title="Icon Trigger" code={trigger_code()}>
+        <.dropdown_menu id="row-menu" trigger_class="btn-icon-ghost" chevron={false}>
+          <:trigger>
+            <.icon name="lucide-ellipsis" class="size-4" /><span class="sr-only">Actions for this row</span>
+          </:trigger>
+          <.dropdown_item phx-click="do" phx-value-what="Rename">Rename</.dropdown_item>
+          <.dropdown_item phx-click="do" phx-value-what="Duplicate">Duplicate</.dropdown_item>
         </.dropdown_menu>
       </.component_demo>
     </Layouts.docs>
     """
   end
 
-  defp basic_code do
+  def handle_event("do", %{"what" => what}, socket), do: {:noreply, assign(socket, last: what)}
+
+  defp account_code do
     """
-    <.dropdown_menu id="my-menu">
-      <:trigger>Open Menu</:trigger>
-      <.dropdown_item>Profile</.dropdown_item>
-      <.dropdown_item>Settings</.dropdown_item>
+    <.dropdown_menu id="account-menu" align="end">
+      <:trigger>Asha Rao</:trigger>
+      <.dropdown_label>Workspace</.dropdown_label>
+      <.dropdown_item navigate={~p"/members"}>Members</.dropdown_item>
+      <.dropdown_item phx-click="invite" shortcut="⌘I">Invite</.dropdown_item>
+      <.dropdown_item disabled>Billing</.dropdown_item>
       <.dropdown_separator />
-      <.dropdown_item variant="destructive">Log out</.dropdown_item>
+      <.dropdown_item href={~p"/logout"} method="delete" variant="destructive">Log out</.dropdown_item>
     </.dropdown_menu>\
     """
   end
 
-  defp icons_code do
+  defp trigger_code do
     """
-    <.dropdown_menu id="actions-menu">
-      <:trigger>Actions</:trigger>
-      <.dropdown_item>
-        <span class="flex items-center gap-2">
-          <.icon name="lucide-user" class="size-4" /> Profile
-        </span>
-      </.dropdown_item>
-      <.dropdown_item>
-        <span class="flex items-center gap-2">
-          <.icon name="lucide-settings" class="size-4" /> Settings
-        </span>
-      </.dropdown_item>
-      <.dropdown_separator />
-      <.dropdown_item variant="destructive">
-        <span class="flex items-center gap-2">
-          <.icon name="lucide-log-out" class="size-4" /> Log out
-        </span>
-      </.dropdown_item>
-    </.dropdown_menu>\
-    """
-  end
-
-  defp shortcuts_code do
-    """
-    <.dropdown_menu id="file-menu">
-      <:trigger>File</:trigger>
-      <.dropdown_item shortcut="⌘N">New File</.dropdown_item>
-      <.dropdown_item shortcut="⌘O">Open</.dropdown_item>
-      <.dropdown_item shortcut="⌘S">Save</.dropdown_item>
-      <.dropdown_separator />
-      <.dropdown_item shortcut="⌘Q" variant="destructive">Quit</.dropdown_item>
-    </.dropdown_menu>\
-    """
-  end
-
-  defp icons_shortcuts_code do
-    """
-    <.dropdown_menu id="edit-menu">
-      <:trigger>Edit</:trigger>
-      <.dropdown_item shortcut="⌘Z">
-        <span class="flex items-center gap-2">
-          <.icon name="lucide-undo" class="size-4" /> Undo
-        </span>
-      </.dropdown_item>
-      <.dropdown_item shortcut="⌘C">
-        <span class="flex items-center gap-2">
-          <.icon name="lucide-copy" class="size-4" /> Copy
-        </span>
-      </.dropdown_item>
-      <.dropdown_item shortcut="⌘V">
-        <span class="flex items-center gap-2">
-          <.icon name="lucide-clipboard" class="size-4" /> Paste
-        </span>
-      </.dropdown_item>
-    </.dropdown_menu>\
-    """
-  end
-
-  defp labels_code do
-    """
-    <.dropdown_menu id="account-menu">
-      <:trigger>My Account</:trigger>
-      <.dropdown_label>My Account</.dropdown_label>
-      <.dropdown_item>Profile</.dropdown_item>
-      <.dropdown_item>Billing</.dropdown_item>
-      <.dropdown_separator />
-      <.dropdown_label>Team</.dropdown_label>
-      <.dropdown_item>Invite Members</.dropdown_item>
-      <.dropdown_item>Settings</.dropdown_item>
+    <.dropdown_menu id="row-menu" trigger_class="btn-icon-ghost" chevron={false}>
+      <:trigger>
+        <.icon name="lucide-ellipsis" class="size-4" /><span class="sr-only">Actions</span>
+      </:trigger>
+      <.dropdown_item phx-click="rename">Rename</.dropdown_item>
     </.dropdown_menu>\
     """
   end
