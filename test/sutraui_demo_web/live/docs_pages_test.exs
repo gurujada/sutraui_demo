@@ -99,6 +99,13 @@ defmodule SutrauiDemoWeb.DocsPagesTest do
     assert has_element?(view, "#demo-segmented [data-state=active]", "Board")
   end
 
+  test "URL tabs open on the one in the address", %{conn: conn} do
+    {:ok, view, _html} = live(conn, "/docs/components/tabs?view=board")
+    assert has_element?(view, "#demo-url-tabs-tab-board[aria-selected=true]")
+    view |> element("#demo-url-tabs-tab-list") |> render_click()
+    assert_patch(view, "/docs/components/tabs?view=list")
+  end
+
   test "examples play one at a time, and leaving one ends it", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/docs/components/activity")
     play = fn -> :sys.get_state(view.pid).socket.assigns.play end

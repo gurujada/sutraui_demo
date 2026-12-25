@@ -42,6 +42,12 @@ defmodule SutrauiDemoWeb.Components.TimeLive do
         </dl>
       </.component_demo>
 
+      <.prose>
+        After seven days it shows the date.
+        <.inline_code>until</.inline_code>
+        changes that, in seconds.
+      </.prose>
+
       <.section_heading id="short">Short</.section_heading>
       <.prose>For tables and other tight places.</.prose>
 
@@ -56,7 +62,8 @@ defmodule SutrauiDemoWeb.Components.TimeLive do
       <.section_heading id="local">In One Zone</.section_heading>
       <.prose>
         A time shows in the zone of the place it belongs to, so everyone reads the same one. When
-        your browser is in another zone, your own time is added after it.
+        your browser is in another zone, your own time is added after it. Any zone but UTC needs a
+        time zone database, such as <.inline_code>tz</.inline_code>.
       </.prose>
 
       <.component_demo title="Local Time" code={local_code()}>

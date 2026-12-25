@@ -68,6 +68,9 @@ defmodule SutrauiDemoWeb.Components.ConfirmLive do
       <.list>
         <.list_item>A required field keeps the dialog open until it is filled.</.list_item>
         <.list_item>
+          Say which record it is about with <.inline_code>{"values={%{id: @course.id}}"}</.inline_code>. They reach your event as strings.
+        </.list_item>
+        <.list_item>
           Ask only when it cannot be undone. Otherwise act, and offer Undo in a toast.
         </.list_item>
         <.list_item>For a danger action, focus starts on Keep. Escape means Keep too.</.list_item>

@@ -126,7 +126,7 @@ defmodule SutrauiDemoWeb.Components.ToastLive do
           Hovering or focusing a toast pauses its timer.
         </.list_item>
         <.list_item>
-          At most three are visible; older ones fold into a count.
+          At most three are visible; older ones fold into a count. Change that with <.inline_code>max</.inline_code>, and the place with <.inline_code>corner="top-center"</.inline_code>, both on <.inline_code>toast_group</.inline_code>.
         </.list_item>
       </.list>
     </Layouts.docs>

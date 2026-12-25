@@ -11,6 +11,11 @@ defmodule SutrauiDemoWeb.Components.TabsLive do
   def handle_event("filter", %{"filter" => filter}, socket),
     do: {:noreply, assign(socket, filter: filter)}
 
+  def handle_params(params, _uri, socket) do
+    view = if params["view"] == "board", do: "board", else: "list"
+    {:noreply, assign(socket, view: view)}
+  end
+
   def render(assigns) do
     ~H"""
     <Layouts.docs flash={@flash} current_path="/docs/components/tabs">
@@ -79,6 +84,39 @@ defmodule SutrauiDemoWeb.Components.TabsLive do
         </.tabs>
       </.component_demo>
 
+      <.section_heading id="url">In the URL</.section_heading>
+      <.prose>
+        Give each tab a
+        <.inline_code>patch</.inline_code>
+        and a reload, a link or Back lands on the right one. It still switches at once.
+      </.prose>
+
+      <.component_demo title="URL Tabs" code={url_code()}>
+        <.tabs id="demo-url-tabs" value={@view} keep class="w-full max-w-md">
+          <:tab value="list" patch="/docs/components/tabs?view=list">List</:tab>
+          <:tab value="board" patch="/docs/components/tabs?view=board">Board</:tab>
+          <:panel value="list">
+            <p class="pt-3 text-sm text-muted-foreground">Everything in one list.</p>
+          </:panel>
+          <:panel value="board">
+            <p class="pt-3 text-sm text-muted-foreground">One column for each status.</p>
+          </:panel>
+        </.tabs>
+      </.component_demo>
+
+      <.list>
+        <.list_item>
+          Only the open panel is rendered.
+          <.inline_code>keep</.inline_code>
+          renders them all, so what was typed in one is still there.
+        </.list_item>
+        <.list_item>
+          For separate LiveViews use
+          <.inline_code>navigate</.inline_code>
+          and leave the panels out.
+        </.list_item>
+      </.list>
+
       <.section_heading id="segmented">Segmented</.section_heading>
       <.prose>
         <.inline_code>.segmented</.inline_code>
@@ -134,6 +172,22 @@ defmodule SutrauiDemoWeb.Components.TabsLive do
         <p>Settings content here.</p>
       </:panel>
     </.tabs>\
+    """
+  end
+
+  defp url_code do
+    """
+    <.tabs id="views" value={@view}>
+      <:tab value="list" patch={~p"/tasks?view=list"}>List</:tab>
+      <:tab value="board" patch={~p"/tasks?view=board"}>Board</:tab>
+      <:panel value="list">...</:panel>
+      <:panel value="board">...</:panel>
+    </.tabs>
+
+    def handle_params(params, _uri, socket) do
+      view = if params["view"] == "board", do: "board", else: "list"
+      {:noreply, assign(socket, view: view)}
+    end\
     """
   end
 

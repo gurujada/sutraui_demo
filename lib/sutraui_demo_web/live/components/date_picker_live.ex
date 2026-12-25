@@ -62,6 +62,12 @@ defmodule SutrauiDemoWeb.Components.DatePickerLive do
         </div>
       </.component_demo>
 
+      <.prose>
+        A browser can be told to post anything, so check the same rules in the changeset. They may
+        change while the page is open, for an end that depends on the start.
+      </.prose>
+      <.code_block language="elixir" code={changeset_code()} />
+
       <.section_heading id="form">In a Form</.section_heading>
       <.prose>
         <.inline_code>phx-change</.inline_code>
@@ -76,6 +82,26 @@ defmodule SutrauiDemoWeb.Components.DatePickerLive do
           </p>
         </.form>
       </.component_demo>
+
+      <.section_heading id="notes">Notes</.section_heading>
+      <.list>
+        <.list_item>
+          Weeks start on Monday;
+          <.inline_code>week_start={7}</.inline_code>
+          is Sunday.
+        </.list_item>
+        <.list_item>
+          Dates are typed day first.
+          <.inline_code>locale="en-US"</.inline_code>
+          puts the month first, or set
+          <.inline_code>config :sutra_ui, locale: "en-US"</.inline_code>
+          for the whole app.
+        </.list_item>
+        <.list_item>
+          <.inline_code>{"presets={[]}"}</.inline_code>
+          takes the quick choices away.
+        </.list_item>
+      </.list>
     </Layouts.docs>
     """
   end
@@ -107,6 +133,14 @@ defmodule SutrauiDemoWeb.Components.DatePickerLive do
       label="Visit"
       rules={[min: :today, disabled_weekdays: [6, 7]]}
     />\
+    """
+  end
+
+  defp changeset_code do
+    """
+    @rules [min: :today, disabled_weekdays: [6, 7]]
+
+    changeset |> SutraUI.DateRules.validate(:due, @rules, zone: "Asia/Kolkata")\
     """
   end
 
