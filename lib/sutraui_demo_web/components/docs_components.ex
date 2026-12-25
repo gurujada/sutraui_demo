@@ -132,7 +132,7 @@ defmodule SutrauiDemoWeb.DocsComponents do
     highlighted =
       case assigns.language do
         "elixir" -> Makeup.highlight(assigns.code, lexer: Makeup.Lexers.ElixirLexer)
-        "heex" -> Makeup.highlight(assigns.code, lexer: Makeup.Lexers.ElixirLexer)
+        "heex" -> highlight_heex(assigns.code)
         "html" -> Makeup.highlight(assigns.code, lexer: Makeup.Lexers.HTMLLexer)
         _ -> assigns.code
       end
@@ -149,6 +149,13 @@ defmodule SutrauiDemoWeb.DocsComponents do
       </div>
     </div>
     """
+  end
+
+  # The Elixir lexer takes a capitalised word between two tags for a module.
+  defp highlight_heex(code) do
+    code
+    |> Makeup.highlight(lexer: Makeup.Lexers.ElixirLexer)
+    |> String.replace(~r{<span class="nc">([A-Z][A-Za-z]*)</span>}, "\\1")
   end
 
   slot :inner_block, required: true

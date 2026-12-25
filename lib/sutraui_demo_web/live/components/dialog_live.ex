@@ -86,7 +86,7 @@ defmodule SutrauiDemoWeb.Components.DialogLive do
       <.component_demo title="Placement" code={placement_code()}>
         <div class="flex flex-wrap justify-center gap-3">
           <.button
-            :for={{placement, label, _text} <- placements()}
+            :for={{placement, label} <- placements()}
             id={"open-#{placement}"}
             variant="outline"
             phx-click={show_dialog("place-#{placement}")}
@@ -94,13 +94,34 @@ defmodule SutrauiDemoWeb.Components.DialogLive do
             {label}
           </.button>
         </div>
-        <.dialog
-          :for={{placement, label, text} <- placements()}
-          id={"place-#{placement}"}
-          placement={placement}
-        >
-          <:title>{label}</:title>
-          <p class="text-sm text-muted-foreground">{text}</p>
+        <.dialog id="place-side" placement="side" close_button>
+          <:title>Filters</:title>
+          <:description>Docked to the right, full height.</:description>
+          <div class="space-y-5 pt-2">
+            <.input
+              name="status"
+              label="Status"
+              type="select"
+              value=""
+              options={~w(Open Closed)}
+              prompt="Any"
+            />
+            <.input name="from" label="Since" type="date" value="" />
+            <.input name="mine" label="Only mine" type="checkbox" value="false" />
+          </div>
+          <:footer>
+            <.button phx-click={hide_dialog("place-side")}>Show 24 results</.button>
+          </:footer>
+        </.dialog>
+        <.dialog id="place-sheet" placement="sheet" close_button>
+          <:title>Share this page</:title>
+          <:description>A card here, a bottom sheet on a phone.</:description>
+          <.input name="link" label="Link" value="https://example.com/p/42" readonly />
+        </.dialog>
+        <.dialog id="place-popover" placement="popover" close_button>
+          <:title>What is new</:title>
+          <:description>Hangs under what opened it, with the page visible behind.</:description>
+          <p class="text-sm">Rows can be dragged, and the chat takes pictures.</p>
         </.dialog>
       </.component_demo>
 
@@ -140,9 +161,9 @@ defmodule SutrauiDemoWeb.Components.DialogLive do
 
   defp placements do
     [
-      {"side", "Side", "Docked to the right, full height. For filters and details."},
-      {"sheet", "Sheet", "A card here, a bottom sheet on a phone."},
-      {"popover", "Popover", "Hangs under what opened it, with the page visible behind."}
+      {"side", "Side"},
+      {"sheet", "Sheet"},
+      {"popover", "Popover"}
     ]
   end
 
@@ -186,7 +207,7 @@ defmodule SutrauiDemoWeb.Components.DialogLive do
 
   defp placement_code do
     """
-    <.dialog id="filters" placement="side" size="lg">...</.dialog>
+    <.dialog id="filters" placement="side" size="lg" close_button>...</.dialog>
     <.dialog id="share" placement="sheet">...</.dialog>
     <.dialog id="why" placement="popover">...</.dialog>\
     """
