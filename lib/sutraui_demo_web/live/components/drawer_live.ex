@@ -11,52 +11,74 @@ defmodule SutrauiDemoWeb.Components.DrawerLive do
       <.docs_header title="Drawer" description="Navigation that slides in over the page." />
 
       <.component_demo title="Drawer" code={basic_code()}>
-        <div class="demo-drawer-wrapper h-80! w-full rounded-lg border border-border">
-          <div class="flex items-center gap-2 border-b border-border p-2">
-            <.drawer_trigger for="nav-drawer" /> <span class="text-sm font-medium">Acme</span>
-          </div>
-          <.drawer id="nav-drawer">
-            <:header><span class="text-sm font-semibold">Acme</span></:header>
-            <.drawer_group label="Work">
-              <.drawer_item href="#inbox" current>Inbox</.drawer_item>
-              <.drawer_submenu label="Projects" open>
-                <.drawer_item href="#active">Active</.drawer_item>
-                <.drawer_item href="#archived">Archived</.drawer_item>
-              </.drawer_submenu>
-            </.drawer_group>
-            <:footer>
-              <ul>
-                <.drawer_item href="#settings">Settings</.drawer_item>
-              </ul>
-            </:footer>
-          </.drawer>
-        </div>
+        <.drawer_trigger for="nav-drawer" variant="outline">
+          <.icon name="lucide-menu" class="size-4" /> Open the drawer
+        </.drawer_trigger>
       </.component_demo>
+      <.drawer id="nav-drawer" label="Acme">
+        <:header>
+          <span class="flex size-6 items-center justify-center rounded-md bg-primary text-xs text-primary-foreground">
+            A
+          </span>
+          Acme
+        </:header>
+        <.drawer_group>
+          <.drawer_item href="#inbox" current>
+            <.icon name="lucide-inbox" /> Inbox
+            <.badge variant="secondary" class="ml-auto">12</.badge>
+          </.drawer_item>
+          <.drawer_item href="#calendar">
+            <.icon name="lucide-calendar" /> Calendar
+          </.drawer_item>
+          <.drawer_item href="#people">
+            <.icon name="lucide-users" /> People
+          </.drawer_item>
+        </.drawer_group>
+        <.drawer_group label="Work">
+          <.drawer_submenu label="Projects" open>
+            <.drawer_item href="#website">Website</.drawer_item>
+            <.drawer_item href="#handbook">Handbook</.drawer_item>
+          </.drawer_submenu>
+          <.drawer_item href="#archive">Archive</.drawer_item>
+        </.drawer_group>
+        <:footer>
+          <ul>
+            <.drawer_item href="#settings">
+              <.icon name="lucide-settings" /> Settings
+            </.drawer_item>
+          </ul>
+        </:footer>
+      </.drawer>
       <.prose>
-        It is always over the page. For a sidebar that stays beside the content, lay one out yourself and use the drawer on narrow screens.
+        It is for navigation, over the page. For a form or details at the side, use a
+        <.text_link navigate="/docs/components/dialog" label="Dialog" />
+        with <.inline_code>placement="side"</.inline_code>.
       </.prose>
 
       <.section_heading id="side">Side</.section_heading>
 
       <.component_demo title="Side" code={side_code()}>
-        <div class="demo-drawer-wrapper h-80! w-full rounded-lg border border-border">
-          <div class="flex items-center gap-2 border-b border-border p-2">
-            <span class="flex-1"></span><.drawer_trigger
-              for="filter-drawer"
-              variant="outline"
-              size="sm"
-            >
-              Filters
-            </.drawer_trigger>
-          </div>
-          <.drawer id="filter-drawer" side="right" label="Filters">
-            <.drawer_group label="Status">
-              <.drawer_item href="#open">Open</.drawer_item>
-              <.drawer_item href="#closed">Closed</.drawer_item>
-            </.drawer_group>
-          </.drawer>
+        <div class="flex flex-wrap justify-center gap-3">
+          <.drawer_trigger
+            :for={side <- ~w(right top bottom)}
+            for={"drawer-#{side}"}
+            variant="outline"
+          >
+            {String.capitalize(side)}
+          </.drawer_trigger>
         </div>
       </.component_demo>
+      <.drawer :for={side <- ~w(right top bottom)} id={"drawer-#{side}"} side={side} label="Help">
+        <.drawer_group label="Learn">
+          <.drawer_item navigate="/docs">Introduction</.drawer_item>
+          <.drawer_item navigate="/docs/components">Components</.drawer_item>
+        </.drawer_group>
+        <.drawer_group label="Ask">
+          <.drawer_item href="https://github.com/gurujada/sutra_ui/issues">
+            Report a problem
+          </.drawer_item>
+        </.drawer_group>
+      </.drawer>
 
       <.section_heading id="notes">Notes</.section_heading>
       <.list>
@@ -88,10 +110,11 @@ defmodule SutrauiDemoWeb.Components.DrawerLive do
     """
     <.drawer_trigger for="nav" />
 
-    <.drawer id="nav">
-      <:header>Acme</:header>
+    <.drawer id="nav" label="Acme">
+      <.drawer_group>
+        <.drawer_item navigate={~p"/inbox"}><.icon name="lucide-inbox" /> Inbox</.drawer_item>
+      </.drawer_group>
       <.drawer_group label="Work">
-        <.drawer_item navigate={~p"/inbox"}>Inbox</.drawer_item>
         <.drawer_submenu label="Projects" open>
           <.drawer_item navigate={~p"/projects"}>Active</.drawer_item>
         </.drawer_submenu>
@@ -102,16 +125,17 @@ defmodule SutrauiDemoWeb.Components.DrawerLive do
 
   defp side_code do
     """
-    <.drawer_trigger for="filters" variant="outline" size="sm">Filters</.drawer_trigger>
-    <.drawer id="filters" side="right" label="Filters">...</.drawer>\
+    <.drawer_trigger for="help" variant="outline">Help</.drawer_trigger>
+    <.drawer id="help" side="right" label="Help">...</.drawer>\
     """
   end
 
   defp js_code do
     """
     document.dispatchEvent(new CustomEvent("sutra-ui:drawer", {
-      detail: {id: "nav", action: "open"} // or "close"; without an action it toggles
-    }))\
+      detail: {id: "nav", action: "open"}
+    }))
+    // or "close"; without an action it toggles\
     """
   end
 end

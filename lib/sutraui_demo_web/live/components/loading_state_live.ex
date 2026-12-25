@@ -14,7 +14,7 @@ defmodule SutrauiDemoWeb.Components.LoadingStateLive do
       />
 
       <.component_demo title="Default" code={default_code()}>
-        <.loading_state />
+        <.loading_state class="w-full max-w-sm" />
       </.component_demo>
 
       <.section_heading id="custom-message">Custom Message</.section_heading>
@@ -25,7 +25,7 @@ defmodule SutrauiDemoWeb.Components.LoadingStateLive do
       </.prose>
 
       <.component_demo title="Custom Message" code={message_code()}>
-        <.loading_state message="Fetching your data..." />
+        <.loading_state message="Fetching your data..." class="w-full max-w-sm" />
       </.component_demo>
 
       <.section_heading id="without-card">Without Card</.section_heading>

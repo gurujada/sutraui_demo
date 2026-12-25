@@ -4,7 +4,7 @@ defmodule SutrauiDemoWeb.DocsPagesTest do
   import Phoenix.LiveViewTest
   import SutraUI.Toast.Test
 
-  for section <- SutrauiDemoWeb.Layouts.nav_items(), item <- section.items do
+  for section <- SutrauiDemoWeb.Layouts.nav_items(), item <- section.items, !item[:external] do
     test "#{item.href} mounts", %{conn: conn} do
       {:ok, view, _html} = live(conn, unquote(item.href))
       assert has_element?(view, "#site-palette")

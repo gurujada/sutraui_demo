@@ -15,7 +15,7 @@ defmodule SutrauiDemoWeb.CoreComponents do
   ## Examples
 
       <.icon name="lucide-x" />
-      <.icon name="lucide-loader-2" class="ml-1 size-3 animate-spin" />
+      <.icon name="lucide-loader-circle" class="ml-1 size-3 animate-spin" />
   """
   attr :name, :string, required: true
   attr :class, :any, default: "size-4"

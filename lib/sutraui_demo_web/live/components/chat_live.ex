@@ -1,8 +1,21 @@
 defmodule SutrauiDemoWeb.Components.ChatLive do
   use SutrauiDemoWeb, :live_view
 
+  @answer "The last train to Kew leaves at **23:52**. After that:\n\n- The N9 bus runs all night and takes about forty minutes\n- A night tube on Fridays and Saturdays, every ten minutes\n\nIf you are coming from the river side, the stop is across the bridge, two minutes on foot."
+  @asks ["When is the last train?", "How do I get there at night?"]
+
   def mount(_params, _session, socket) do
-    {:ok, socket |> assign(page_title: "Chat", answer: nil) |> stream(:messages, [])}
+    {:ok,
+     socket
+     |> assign(page_title: "Chat", answer: nil, asks: @asks)
+     |> assign(typing: false, error: nil, last_from: "user", batch: 0)
+     |> stream(:messages, [])
+     |> stream(:team, today())
+     |> allow_upload(:pictures,
+       accept: ~w(.png .jpg .jpeg .webp .gif),
+       max_entries: 3,
+       max_file_size: 2_000_000
+     )}
   end
 
   def render(assigns) do
@@ -13,28 +26,66 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
         description="A conversation and the box to write in, for people or a model."
       />
 
-      <.component_demo title="With a Model" code={chat_code()}>
-        <div class="flex h-112 w-full max-w-lg flex-col gap-2">
+      <.component_demo title="With a Model" code={model_code()}>
+        <div class="flex h-120 w-full max-w-lg flex-col gap-2">
           <.chat_log id="chat" stream class="flex-1">
-            <.chat_message :for={{id, m} <- @streams.messages} id={id} from={m.from}>
-              <.response id={"#{id}-text"} value={m.text} streaming={m.streaming} reveal="word" />
+            <.chat_message
+              :for={{id, m} <- @streams.messages}
+              id={id}
+              from={m.from}
+              copy={m.from == "assistant" and not m.streaming}
+            >
+              <.response
+                :if={m.from == "assistant"}
+                id={"#{id}-text"}
+                format="markdown"
+                value={m.text}
+                streaming={m.streaming}
+              />
+              <span :if={m.from == "user"}>{m.text}</span>
               <:actions :if={m.from == "assistant" and not m.streaming}>
-                <.button size="sm" variant="ghost" phx-click="again" class="text-muted-foreground">
+                <.button
+                  size="sm"
+                  variant="ghost"
+                  phx-click="again"
+                  class="text-xs text-muted-foreground"
+                >
                   <.icon name="lucide-rotate-ccw" class="size-3.5" /> Try again
                 </.button>
               </:actions>
             </.chat_message>
-            <:empty>Ask about the last train, or anything else.</:empty>
+            <:empty>
+              <p>Ask about getting home.</p>
+              <div class="mt-4 flex flex-wrap justify-center gap-2">
+                <.button
+                  :for={ask <- @asks}
+                  size="sm"
+                  variant="outline"
+                  phx-click="send"
+                  phx-value-message={ask}
+                >
+                  {ask}
+                </.button>
+              </div>
+            </:empty>
+            <:typing :if={@answer && @answer.text == ""}>Looking at the timetable</:typing>
           </.chat_log>
-          <.chat_composer id="composer" phx-submit="send" busy={@answer != nil} on_stop="stop" />
+          <.chat_composer
+            id="composer"
+            chat="chat"
+            phx-submit="send"
+            busy={@answer != nil}
+            on_stop="stop"
+          />
         </div>
       </.component_demo>
       <.list>
         <.list_item>
-          It stays at the newest message while text arrives. Scroll up and it leaves you there, with a button back.
+          It follows the newest message. Scroll up while it writes and it leaves you there, with a
+          button back.
         </.list_item>
         <.list_item>
-          Enter sends and Shift+Enter starts a line. On a phone Enter is a new line. The box empties by itself.
+          Enter sends, Shift+Enter starts a line. On a phone Enter is a new line.
         </.list_item>
         <.list_item>
           Give
@@ -50,26 +101,71 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
 
       <.section_heading id="people">Between People</.section_heading>
       <.prose>
-        <.inline_code>from=&quot;user&quot;</.inline_code>
-        is you. For anyone else give a <.inline_code>name</.inline_code>, a
-        <.inline_code>time</.inline_code>
-        and an <.inline_code>:avatar</.inline_code>.
+        <.inline_code>from="user"</.inline_code>
+        is you; anyone else gets a name, a time and an avatar. Scroll to the top for yesterday, send
+        a picture, or try the message that did not go.
       </.prose>
 
       <.component_demo title="People" code={people_code()}>
-        <div class="w-full max-w-lg">
-          <.chat_message from="asha" name="Asha Rao" time="09:12">
-            <:avatar><.avatar initials="AR" size="sm" /></:avatar>
-            The invoices are out. Two came back with the wrong address.
-          </.chat_message>
-          <.chat_message from="user" class="mt-6">I will fix those today.</.chat_message>
+        <div class="flex h-120 w-full max-w-lg flex-col gap-2">
+          <.chat_log id="team" stream on_older={@batch < 2 && "older"} class="flex-1">
+            <%= for {id, m} <- @streams.team do %>
+              <.chat_divider :if={m[:day]} id={id}>{m.day}</.chat_divider>
+              <.chat_message
+                :if={!m[:day]}
+                id={id}
+                from={m.from}
+                name={m.from == "asha" && "Asha Rao"}
+                time={m.from == "asha" && m.time}
+                joined={m.joined}
+                state={m.state}
+                on_retry="retry"
+              >
+                <:avatar :if={m.from == "asha"}><.avatar initials="AR" size="sm" /></:avatar>
+                <img :for={src <- m.pictures} src={src} alt="A picture you sent" class="mb-1" />
+                {m.text}
+              </.chat_message>
+            <% end %>
+            <:typing :if={@typing}>Asha is typing</:typing>
+          </.chat_log>
+          <.chat_composer
+            id="team-composer"
+            chat="team"
+            phx-submit="write"
+            phx-change="writing"
+            upload={@uploads.pictures}
+            error={@error}
+            placeholder="Message Asha"
+          />
         </div>
       </.component_demo>
+      <.list>
+        <.list_item>
+          The words stay in the box until your server has taken them. Set
+          <.inline_code>error</.inline_code>
+          to refuse: here, over 200 characters.
+        </.list_item>
+        <.list_item>
+          Files can be picked, dropped on the box or pasted. They are an ordinary <.inline_code>allow_upload</.inline_code>; see
+          <.text_link navigate="/docs/components/file-upload" label="File Upload" /> for the handlers.
+        </.list_item>
+        <.list_item>
+          <.inline_code>joined</.inline_code>
+          is for the second message in a row from one person.
+        </.list_item>
+      </.list>
+
+      <.section_heading id="older">Older Messages</.section_heading>
+      <.prose>
+        <.inline_code>on_older</.inline_code>
+        asks near the top, and what you are reading does not move when they come.
+      </.prose>
+      <.code_block language="elixir" code={older_code()} />
     </Layouts.docs>
     """
   end
 
-  @answer "The last train to Kew leaves at 23:52. After that the N9 bus takes about forty minutes and runs all night. If you are coming from the river side, the stop is across the bridge, two minutes on foot."
+  # ── with a model ────────────────────────────────────────────────────────
 
   def handle_event("send", %{"message" => text}, socket) do
     {:noreply, socket |> say("user", text) |> answer()}
@@ -79,19 +175,82 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
 
   def handle_event("stop", _params, socket), do: {:noreply, finish(socket)}
 
+  # ── between people ──────────────────────────────────────────────────────
+
+  def handle_event("writing", _params, socket), do: {:noreply, assign(socket, error: nil)}
+
+  def handle_event("cancel-upload", %{"ref" => ref}, socket),
+    do: {:noreply, cancel_upload(socket, :pictures, ref)}
+
+  def handle_event("write", %{"message" => text}, socket) do
+    if String.length(text) > 200 do
+      {:noreply, assign(socket, error: "Keep it under 200 characters.")}
+    else
+      pictures =
+        consume_uploaded_entries(socket, :pictures, fn %{path: path}, entry ->
+          {:ok, "data:#{entry.client_type};base64,#{Base.encode64(File.read!(path))}"}
+        end)
+
+      message =
+        person("user", text,
+          joined: socket.assigns.last_from == "user",
+          state: "sending",
+          pictures: pictures
+        )
+
+      Process.send_after(self(), {:sent, message}, 700)
+
+      {:noreply, socket |> assign(error: nil, last_from: "user") |> stream_insert(:team, message)}
+    end
+  end
+
+  def handle_event("retry", %{"id" => "team-failed"}, socket) do
+    message = %{failed() | state: "sending"}
+    Process.send_after(self(), {:sent, message}, 700)
+    {:noreply, stream_insert(socket, :team, message)}
+  end
+
+  def handle_event("older", _params, socket) do
+    # A database would take a moment too.
+    Process.sleep(500)
+    batch = socket.assigns.batch + 1
+
+    {:noreply,
+     socket
+     |> assign(batch: batch)
+     |> stream(:team, batch |> older() |> Enum.reverse(), at: 0)}
+  end
+
   def handle_info({:words, id, [word | rest]}, %{assigns: %{answer: %{id: id} = answer}} = socket) do
     answer = %{answer | text: answer.text <> word}
+    socket = if answer.text == word, do: stream_insert(socket, :messages, answer), else: socket
     socket = socket |> assign(answer: answer) |> stream_insert(:messages, answer)
 
     if rest == [] do
       {:noreply, finish(socket)}
     else
-      Process.send_after(self(), {:words, id, rest}, 90)
+      Process.send_after(self(), {:words, id, rest}, 60)
       {:noreply, socket}
     end
   end
 
   def handle_info({:words, _stopped, _rest}, socket), do: {:noreply, socket}
+
+  def handle_info({:sent, message}, socket) do
+    Process.send_after(self(), :typing, 600)
+    {:noreply, stream_insert(socket, :team, %{message | state: nil})}
+  end
+
+  def handle_info(:typing, socket) do
+    Process.send_after(self(), :reply, 1800)
+    {:noreply, assign(socket, typing: true)}
+  end
+
+  def handle_info(:reply, socket) do
+    reply = person("asha", "Got it, thank you.", joined: socket.assigns.last_from == "asha")
+
+    {:noreply, socket |> assign(typing: false, last_from: "asha") |> stream_insert(:team, reply)}
+  end
 
   defp say(socket, from, text) do
     message = %{id: System.unique_integer([:positive]), from: from, text: text, streaming: false}
@@ -107,13 +266,14 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
     }
 
     words = Regex.scan(~r/\S+\s*/, @answer) |> List.flatten()
-    Process.send_after(self(), {:words, answer.id, words}, 500)
-    socket |> assign(answer: answer) |> stream_insert(:messages, answer)
+    Process.send_after(self(), {:words, answer.id, words}, 1200)
+    assign(socket, answer: answer)
   end
 
   defp answer(socket), do: socket
 
   defp finish(%{assigns: %{answer: nil}} = socket), do: socket
+  defp finish(%{assigns: %{answer: %{text: ""}}} = socket), do: assign(socket, answer: nil)
 
   defp finish(socket) do
     socket
@@ -121,15 +281,74 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
     |> assign(answer: nil)
   end
 
-  defp chat_code do
+  defp person(from, text, opts) do
+    %{
+      id: opts[:id] || System.unique_integer([:positive]),
+      from: from,
+      text: text,
+      time: opts[:time] || "now",
+      joined: opts[:joined] || false,
+      state: opts[:state],
+      pictures: opts[:pictures] || []
+    }
+  end
+
+  defp failed,
+    do: person("user", "Sending the new ones now.", id: "failed", joined: true, state: "failed")
+
+  defp today do
+    [
+      %{id: "today", day: "Today"},
+      person("asha", "The invoices are out.", id: "t1", time: "09:12"),
+      person("asha", "Two came back with the wrong address, Kew and Barnes.",
+        id: "t2",
+        joined: true
+      ),
+      person("user", "I will fix those today.", id: "t3"),
+      failed()
+    ]
+  end
+
+  defp older(1) do
+    [
+      %{id: "yesterday", day: "Yesterday"},
+      person("user", "Is the March batch ready?", id: "y1"),
+      person("asha", "Nearly. I am waiting for three totals from the shop.",
+        id: "y2",
+        time: "15:40"
+      ),
+      person("asha", "They close at six, so you may get it tonight.", id: "y3", joined: true),
+      person("user", "Tomorrow is fine.", id: "y4"),
+      person("asha", "Then tomorrow morning it is.", id: "y5", time: "15:52")
+    ]
+  end
+
+  defp older(2) do
+    [
+      %{id: "monday", day: "Monday"},
+      person("asha", "Welcome to the new place. The old thread is in the archive.",
+        id: "m1",
+        time: "10:02"
+      ),
+      person("user", "Much nicer. Can everyone see this?", id: "m2"),
+      person("asha", "Only the two of us, until we add someone.", id: "m3", time: "10:05"),
+      person("user", "Good.", id: "m4")
+    ]
+  end
+
+  defp model_code do
     """
     <.chat_log id="chat" stream class="flex-1">
-      <.chat_message :for={{id, m} <- @streams.messages} id={id} from={m.from}>
-        <.response id={id <> "-text"} value={m.text} streaming={m.streaming} reveal="word" />
+      <.chat_message :for={{id, m} <- @streams.messages} id={id} from={m.role} copy={m.done?}>
+        <.response format="markdown" value={m.text} streaming={!m.done?} />
+        <:actions :if={m.done?}>
+          <.button size="sm" variant="ghost" phx-click="again">Try again</.button>
+        </:actions>
       </.chat_message>
-      <:empty>Ask about the last train, or anything else.</:empty>
+      <:empty>Ask about getting home.</:empty>
+      <:typing :if={@thinking?}>Looking at the timetable</:typing>
     </.chat_log>
-    <.chat_composer id="composer" phx-submit="send" busy={@busy} on_stop="stop" />\
+    <.chat_composer id="composer" phx-submit="send" busy={@busy?} on_stop="stop" />\
     """
   end
 
@@ -148,11 +367,41 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
 
   defp people_code do
     """
-    <.chat_message from="asha" name="Asha Rao" time="09:12">
-      <:avatar><.avatar initials="AR" size="sm" /></:avatar>
-      The invoices are out.
-    </.chat_message>
-    <.chat_message from="user">I will fix those today.</.chat_message>\
+    <.chat_log id="team" stream on_older={@more? && "older"} class="flex-1">
+      <.chat_message
+        :for={{id, m} <- @streams.messages}
+        id={id}
+        from={if m.author_id == @me.id, do: "user", else: "other"}
+        name={m.author.name}
+        time={m.time}
+        state={m.state}
+        on_retry="retry"
+      >
+        <:avatar><.avatar initials={m.author.initials} size="sm" /></:avatar>
+        {m.text}
+      </.chat_message>
+      <:typing :if={@typing}>{@typing} is typing</:typing>
+    </.chat_log>
+    <.chat_composer
+      id="write"
+      phx-submit="send"
+      phx-change="writing"
+      upload={@uploads.pictures}
+      error={@error}
+    />\
+    """
+  end
+
+  defp older_code do
+    """
+    def handle_event("older", _params, socket) do
+      older = Chat.before(socket.assigns.oldest, 30)
+
+      {:noreply,
+       socket
+       |> assign(oldest: List.first(older), more?: length(older) == 30)
+       |> stream(:messages, Enum.reverse(older), at: 0)}
+    end\
     """
   end
 end

@@ -23,7 +23,7 @@ defmodule SutrauiDemoWeb.Components.SkeletonLive do
       </.prose>
 
       <.component_demo title="Text Lines" code={text_lines_code()}>
-        <div class="space-y-2">
+        <div class="w-full max-w-sm space-y-2">
           <.skeleton class="h-4 w-full" />
           <.skeleton class="h-4 w-[90%]" />
           <.skeleton class="h-4 w-[75%]" />

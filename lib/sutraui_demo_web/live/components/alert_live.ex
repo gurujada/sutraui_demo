@@ -58,7 +58,7 @@ defmodule SutrauiDemoWeb.Components.AlertLive do
 
           <.alert variant="destructive">
             <:icon>
-              <.icon name="lucide-x-circle" class="size-4" />
+              <.icon name="lucide-circle-x" class="size-4" />
             </:icon>
             <:title>Deletion Failed</:title>
             <:description>There was a problem deleting your file. Please try again.</:description>

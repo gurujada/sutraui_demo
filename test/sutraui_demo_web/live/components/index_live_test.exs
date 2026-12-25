@@ -20,6 +20,7 @@ defmodule SutrauiDemoWeb.Components.IndexLiveTest do
       ["/docs/components"] ++
         for section <- SutrauiDemoWeb.Layouts.nav_items(),
             item <- section.items,
+            !item[:external],
             do: item.href
 
     for path <- paths do

@@ -24,6 +24,12 @@ defmodule SutrauiDemoWeb.Components.RowsForLive do
         description="Rows of a form that people add, remove and reorder."
       />
 
+      <.prose>
+        For a form that holds a list you do not know the length of: the lines of an invoice, the
+        answers of a quiz question, the phone numbers of a contact, the steps of a recipe. All of
+        it is saved together, with one button.
+      </.prose>
+
       <.component_demo title="Invoice Lines" code={lines_code()}>
         <.form
           for={@form}

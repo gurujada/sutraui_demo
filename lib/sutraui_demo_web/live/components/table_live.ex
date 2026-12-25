@@ -45,13 +45,27 @@ defmodule SutrauiDemoWeb.Components.TableLive do
           <.inline_code>overflow-x-auto</.inline_code>
           when it can be wider than a phone.
         </.list_item>
-        <.list_item>
-          For sorting, filters and paging, use <a
-            class="text-link"
-            href="https://hexdocs.pm/live_table"
-          >LiveTable</a>.
-        </.list_item>
       </.list>
+
+      <.item
+        as="a"
+        href="https://livetable.gurujada.com"
+        target="_blank"
+        rel="noopener"
+        variant="outline"
+        class="mt-6"
+      >
+        <:leading>
+          <span class="flex size-9 items-center justify-center rounded-md bg-(--site-accent)/10 text-(--site-accent)">
+            <.icon name="lucide-table-properties" class="size-4.5" />
+          </span>
+        </:leading>
+        <:title>Need sorting, filters, search and export?</:title>
+        <:description>
+          LiveTable makes one from an Ecto schema. See it with a million rows.
+        </:description>
+        <:trailing><Layouts.library_badge /></:trailing>
+      </.item>
 
       <.section_heading id="plain">Your Own Markup</.section_heading>
 

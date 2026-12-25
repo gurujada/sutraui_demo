@@ -21,7 +21,7 @@ defmodule SutrauiDemoWeb.Components.IndexLive do
           <div class="grid gap-2 sm:grid-cols-2">
             <.link
               :for={item <- group.items}
-              navigate={item.href}
+              {if(item[:external], do: [href: item.href, target: "_blank", rel: "noopener"], else: [navigate: item.href])}
               class="group rounded-md border px-3 py-2 text-sm transition-colors hover:bg-muted/50"
               style="border-color: var(--border);"
             >
@@ -29,6 +29,7 @@ defmodule SutrauiDemoWeb.Components.IndexLive do
                 <span class="truncate font-medium text-foreground group-hover:text-primary">
                   {item.label}
                 </span>
+                <Layouts.library_badge :if={item[:external]} />
                 <span
                   :if={item[:marker]}
                   class="shrink-0 rounded-full bg-blue-500/10 px-1.5 py-0.5 text-[10px] font-medium leading-none text-blue-600 dark:text-blue-400"

@@ -10,8 +10,14 @@ defmodule SutrauiDemoWeb.Components.AsyncLive do
     <Layouts.docs flash={@flash} current_path="/docs/components/async">
       <.docs_header
         title="Async"
-        description="A value that loads: on its way, failed, empty or there."
+        description="For data that is fetched after the page is up."
       />
+
+      <.prose>
+        A <.text_link navigate="/docs/components/skeleton" label="Skeleton" />
+        is a grey shape: it cannot tell when to go away, or that the data never came. This knows
+        all four ways it can end, so you write only the last one.
+      </.prose>
 
       <.component_demo title="Loading and Trying Again" code={async_code()}>
         <div class="w-full max-w-sm">
@@ -38,9 +44,10 @@ defmodule SutrauiDemoWeb.Components.AsyncLive do
         </div>
       </.component_demo>
       <.prose>
-        It draws the states of <.inline_code>assign_async</.inline_code>. Loading again keeps the old value, dimmed, until the new one is there; without
-        <.inline_code>retry</.inline_code>
-        a failure has no button.
+        The value comes from <.inline_code>assign_async</.inline_code>. This is Phoenix&#39;s own
+        <.inline_code>async_result</.inline_code>
+        with the states already drawn. Loading again keeps the old value, dimmed, until the new one
+        is there.
       </.prose>
 
       <.section_heading id="shape">In the Shape of What Comes</.section_heading>

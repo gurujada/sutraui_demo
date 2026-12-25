@@ -411,6 +411,7 @@ defmodule SutrauiDemoWeb.Layouts do
             href={item.href}
             label={item.label}
             marker={item[:marker]}
+            external={item[:external] == true}
             current_path={@current_path}
           />
         </div>
@@ -423,6 +424,17 @@ defmodule SutrauiDemoWeb.Layouts do
   attr(:label, :string, required: true)
   attr(:current_path, :string, required: true)
   attr(:marker, :string, default: nil)
+  attr(:external, :boolean, default: false)
+
+  # A library of its own, for what is beyond a component.
+  defp drawer_link(%{external: true} = assigns) do
+    ~H"""
+    <a href={@href} target="_blank" rel="noopener" class="drawer-link group/ext">
+      {@label}
+      <.library_badge class="ml-2" />
+    </a>
+    """
+  end
 
   defp drawer_link(assigns) do
     active = assigns.current_path == assigns.href
@@ -445,6 +457,20 @@ defmodule SutrauiDemoWeb.Layouts do
     """
   end
 
+  attr(:class, :any, default: nil)
+
+  @doc "Beside something that is a library of its own, on its own site."
+  def library_badge(assigns) do
+    ~H"""
+    <span class={[
+      "inline-flex shrink-0 items-center gap-0.5 rounded-full border border-(--site-accent)/30 bg-(--site-accent)/10 py-0.5 pr-1 pl-1.5 text-[10px] leading-none font-medium text-(--site-accent)",
+      @class
+    ]}>
+      Library <.icon name="lucide-arrow-up-right" class="size-2.5" />
+    </span>
+    """
+  end
+
   attr(:flash, :map, required: true)
   attr(:id, :string, default: "flash-group")
 
@@ -463,7 +489,7 @@ defmodule SutrauiDemoWeb.Layouts do
         hidden
       >
         {gettext("Attempting to reconnect")}
-        <.icon name="lucide-loader-2" class="ml-1 size-3 inline animate-spin" />
+        <.icon name="lucide-loader-circle" class="ml-1 size-3 inline animate-spin" />
       </.flash>
 
       <.flash
@@ -475,7 +501,7 @@ defmodule SutrauiDemoWeb.Layouts do
         hidden
       >
         {gettext("Attempting to reconnect")}
-        <.icon name="lucide-loader-2" class="ml-1 size-3 inline animate-spin" />
+        <.icon name="lucide-loader-circle" class="ml-1 size-3 inline animate-spin" />
       </.flash>
     </div>
     """
@@ -814,6 +840,12 @@ defmodule SutrauiDemoWeb.Layouts do
           keywords: ["data", "grid", "list", "rows"]
         },
         %{
+          label: "LiveTable",
+          href: "https://livetable.gurujada.com",
+          keywords: ["table", "sort", "filter", "search", "paginate", "export", "csv"],
+          external: true
+        },
+        %{
           label: "Timeline",
           href: "/docs/components/timeline",
           keywords: ["timeline", "activity", "events", "history"]
@@ -891,9 +923,9 @@ defmodule SutrauiDemoWeb.Layouts do
         id: item.href,
         title: item.label,
         section: section.group,
-        keywords: item.keywords,
-        navigate: item.href
-      ]
+        keywords: item.keywords
+      ] ++
+        if(item[:external], do: [href: item.href, badge: "Library"], else: [navigate: item.href])
     end
   end
 end
