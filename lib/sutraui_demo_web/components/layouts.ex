@@ -80,6 +80,8 @@ defmodule SutrauiDemoWeb.Layouts do
       <.mobile_drawer current_path={@current_path} />
       <.site_palette />
       <.toast_group flash={@flash} live />
+      <.confirm_host />
+      <.form_guard />
     </div>
     """
   end
@@ -535,6 +537,12 @@ defmodule SutrauiDemoWeb.Layouts do
           keywords: ["prefix", "suffix", "addon", "icon"]
         },
         %{
+          label: "Form Guard",
+          href: "/docs/components/form-guard",
+          keywords: ["unsaved", "error", "leave", "focus"],
+          marker: "New"
+        },
+        %{
           label: "Label",
           href: "/docs/components/label",
           keywords: ["form", "input", "text", "accessibility"]
@@ -553,6 +561,12 @@ defmodule SutrauiDemoWeb.Layouts do
           label: "Range Slider",
           href: "/docs/components/range-slider",
           keywords: ["range", "dual", "min", "max", "filter"]
+        },
+        %{
+          label: "Rows For",
+          href: "/docs/components/rows-for",
+          keywords: ["inputs_for", "nested", "repeat", "sort", "lines"],
+          marker: "New"
         },
         %{
           label: "Select",
@@ -667,6 +681,12 @@ defmodule SutrauiDemoWeb.Layouts do
           label: "Alert",
           href: "/docs/components/alert",
           keywords: ["warning", "error", "info", "message", "banner"]
+        },
+        %{
+          label: "Async",
+          href: "/docs/components/async",
+          keywords: ["assign_async", "loading", "retry", "failed"],
+          marker: "New"
         },
         %{
           label: "Empty",
@@ -801,8 +821,14 @@ defmodule SutrauiDemoWeb.Layouts do
       ]
     },
     %{
-      group: "AI",
+      group: "Chat and AI",
       items: [
+        %{
+          label: "Chat",
+          href: "/docs/components/chat",
+          keywords: ["ai", "message", "conversation", "composer"],
+          marker: "New"
+        },
         %{
           label: "Response",
           href: "/docs/components/response",

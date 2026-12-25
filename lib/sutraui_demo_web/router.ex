@@ -82,6 +82,10 @@ defmodule SutrauiDemoWeb.Router do
     live("/docs/components/tree-view", Components.TreeViewLive, :index)
     live("/docs/components/response", Components.ResponseLive, :index)
     live("/docs/components/activity", Components.ActivityLive, :index)
+    live("/docs/components/chat", Components.ChatLive, :index)
+    live("/docs/components/async", Components.AsyncLive, :index)
+    live("/docs/components/rows-for", Components.RowsForLive, :index)
+    live("/docs/components/form-guard", Components.FormGuardLive, :index)
 
     get("/*path", NotFoundController, :not_found)
   end

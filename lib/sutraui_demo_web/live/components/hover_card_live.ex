@@ -36,7 +36,7 @@ defmodule SutrauiDemoWeb.Components.HoverCardLive do
               Phoenix LiveView components with CSS-first styling and colocated hooks.
             </p>
             <div class="flex gap-4 text-xs text-muted-foreground">
-              <span><strong class="text-foreground">59</strong> Components</span>
+              <span><strong class="text-foreground">63</strong> Components</span>
               <span><strong class="text-foreground">Full</strong> test suite</span>
               <span><strong class="text-foreground">0</strong> JS deps</span>
             </div>

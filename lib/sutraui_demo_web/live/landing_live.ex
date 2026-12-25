@@ -39,10 +39,10 @@ defmodule SutrauiDemoWeb.LandingLive do
           <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,0.9fr)] lg:items-end">
             <div class="animate-fade-up">
               <p class="section-label">New in v0.5.0</p>
-              <h2 class="section-title mt-2">Dates, confirmations and a real Cmd+K</h2>
+              <h2 class="section-title mt-2">Forms that look after people</h2>
               <p class="section-subtitle mt-4">
-                Pickers that know their time zone, a command palette for the whole app,
-                styled confirmations, one toast stack, and words you can translate.
+                Date pickers that know their time zone, rows to add and reorder, unsaved work that is
+                not lost, a chat kit, and a command palette for the whole app.
               </p>
             </div>
 
@@ -60,16 +60,16 @@ defmodule SutrauiDemoWeb.LandingLive do
                   <span>Confirm</span>
                   <span aria-hidden="true">→</span>
                 </.link>
-                <.link navigate="/docs/components/time" class="release-link">
-                  <span>Time</span>
+                <.link navigate="/docs/components/rows-for" class="release-link">
+                  <span>Rows For</span>
                   <span aria-hidden="true">→</span>
                 </.link>
-                <.link navigate="/docs/components/toast" class="release-link">
-                  <span>Toast</span>
+                <.link navigate="/docs/components/chat" class="release-link">
+                  <span>Chat</span>
                   <span aria-hidden="true">→</span>
                 </.link>
-                <.link navigate="/docs/components/tabs" class="release-link">
-                  <span>Tabs</span>
+                <.link navigate="/docs/components/form-guard" class="release-link">
+                  <span>Form Guard</span>
                   <span aria-hidden="true">→</span>
                 </.link>
               </div>

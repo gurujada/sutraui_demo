@@ -37,13 +37,58 @@ defmodule SutrauiDemoWeb.DocsPagesTest do
 
   test "only what this release adds is marked New" do
     new = for s <- SutrauiDemoWeb.Layouts.nav_items(), i <- s.items, i[:marker], do: i.label
-    assert Enum.sort(new) == ["Command Palette", "Confirm", "Date Picker", "Time"]
+
+    assert Enum.sort(new) == [
+             "Async",
+             "Chat",
+             "Command Palette",
+             "Confirm",
+             "Date Picker",
+             "Form Guard",
+             "Rows For",
+             "Time"
+           ]
   end
 
   test "the confirm dialog sends its event with the extra field", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/docs/components/confirm")
     view |> element("#demo-retire-form") |> render_submit(%{"reason" => "Outdated"})
     assert_toast(view, :success, "Outdated")
+  end
+
+  test "invoice rows are added, reordered and removed", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/docs/components/rows-for")
+
+    items = fn ->
+      view
+      |> render()
+      |> LazyHTML.from_fragment()
+      |> LazyHTML.query("#invoice [name$='[item]']")
+      |> LazyHTML.attribute("value")
+    end
+
+    lines = %{"0" => %{"item" => "A", "price" => "1"}, "1" => %{"item" => "B", "price" => "2"}}
+    change = &render_hook(view, "change", %{"invoice" => &1})
+
+    change.(%{"lines" => lines, "lines_sort" => ["1", "0"], "lines_drop" => [""]})
+    assert items.() == ["B", "A"]
+    change.(%{"lines" => lines, "lines_sort" => ["0", "1"], "lines_drop" => ["0", ""]})
+    assert items.() == ["B"]
+  end
+
+  test "a chat answer can be stopped", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/docs/components/chat")
+    view |> element("#composer") |> render_submit(%{"message" => "Last train?"})
+    assert has_element?(view, "#chat [data-from=user]", "Last train?")
+    view |> element("#composer button[aria-label=Stop]") |> render_click()
+    assert has_element?(view, "#composer button[aria-label=Send]")
+  end
+
+  test "people load, fail and load again", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/docs/components/async")
+    assert render_async(view, 2_000) =~ "Asha Rao"
+    render_click(view, "fail")
+    assert render_async(view, 2_000) =~ "This did not load."
   end
 
   test "filter tabs and segmented keep the choice", %{conn: conn} do
