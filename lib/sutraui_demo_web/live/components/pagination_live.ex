@@ -11,7 +11,8 @@ defmodule SutrauiDemoWeb.Components.PaginationLive do
        demo3_page: 10,
        demo4_page: 5,
        demo5_page: 1,
-       demo6_page: 20
+       demo6_page: 20,
+       demo7_page: 1
      )}
   end
 
@@ -37,6 +38,10 @@ defmodule SutrauiDemoWeb.Components.PaginationLive do
 
   def handle_event("demo6_page", %{"page" => page}, socket) do
     {:noreply, assign(socket, demo6_page: String.to_integer(page))}
+  end
+
+  def handle_event("demo7_page", %{"page" => page}, socket) do
+    {:noreply, assign(socket, demo7_page: String.to_integer(page))}
   end
 
   def render(assigns) do
@@ -76,6 +81,17 @@ defmodule SutrauiDemoWeb.Components.PaginationLive do
         />
       </.component_demo>
 
+      <.section_heading id="without-total">Without a Total</.section_heading>
+      <.prose>
+        Leave out
+        <.inline_code>total_pages</.inline_code>
+        and say whether another page follows with <.inline_code>has_next</.inline_code>, so a page needs no count query. This one ends at page 4.
+      </.prose>
+
+      <.component_demo title="Without a Total" code={without_total_code()}>
+        <.pagination page={@demo7_page} has_next={@demo7_page < 4} on_page_change="demo7_page" />
+      </.component_demo>
+
       <.section_heading id="custom-content">Custom Previous/Next</.section_heading>
       <.prose>
         Use the
@@ -104,25 +120,6 @@ defmodule SutrauiDemoWeb.Components.PaginationLive do
       <.component_demo title="Last Page" code={last_page_code()}>
         <.pagination page={@demo6_page} total_pages={20} on_page_change="demo6_page" />
       </.component_demo>
-
-      <.section_heading id="accessibility">Accessibility</.section_heading>
-      <.prose>
-        The pagination component includes proper ARIA attributes:
-      </.prose>
-      <ul class="list-disc list-inside space-y-1 text-sm" style="color: var(--fg-secondary);">
-        <li>
-          Uses
-          <.inline_code>&lt;nav&gt;</.inline_code>
-          element with
-          <.inline_code>aria-label="Pagination"</.inline_code>
-        </li>
-        <li>
-          Current page marked with
-          <.inline_code>aria-current="page"</.inline_code>
-        </li>
-        <li>Previous/next buttons have descriptive aria-labels</li>
-        <li>Disabled buttons properly marked</li>
-      </ul>
     </Layouts.docs>
     """
   end
@@ -151,6 +148,12 @@ defmodule SutrauiDemoWeb.Components.PaginationLive do
       sibling_count={2}
       on_page_change="page_changed"
     />\
+    """
+  end
+
+  defp without_total_code do
+    """
+    <.pagination page={@page} has_next={@has_next} on_page_change="page_changed" />\
     """
   end
 

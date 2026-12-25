@@ -6,17 +6,14 @@ defmodule SutrauiDemoWeb.DocsHandlers do
 
   import Phoenix.LiveView
 
+  alias SutraUI.Toast
+
   def on_mount(:default, _params, _session, socket) do
     socket =
       attach_hook(socket, :docs_handlers, :handle_event, fn
-        "show_toast", %{"variant" => variant, "title" => title} = params, socket ->
-          {:halt,
-           push_event(socket, "toast", %{
-             variant: variant,
-             title: title,
-             description: Map.get(params, "description"),
-             duration: 3000
-           })}
+        "show_toast", %{"title" => title}, socket ->
+          Toast.send(:success, title, duration: 3000)
+          {:halt, socket}
 
         _event, _params, socket ->
           {:cont, socket}

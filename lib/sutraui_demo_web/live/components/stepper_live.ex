@@ -290,26 +290,15 @@ defmodule SutrauiDemoWeb.Components.StepperLive do
       <.section_heading id="notes">Notes</.section_heading>
       <.list>
         <.list_item>
-          Step states auto-compute from
           <.inline_code>current</.inline_code>
-          (1-based): before = complete, at = current, after = pending.
-        </.list_item>
-        <.list_item>
-          The
+          starts at 1. A step in
           <.inline_code>errors</.inline_code>
-          map overrides auto-state — a step with an error entry shows the error
-          icon and message regardless of its position.
+          shows its error wherever it is.
         </.list_item>
         <.list_item>
-          When
+          With
           <.inline_code>select_event</.inline_code>
-          is set, markers render as buttons with keyboard focus and hover
-          states. Without it, they're non-interactive spans.
-        </.list_item>
-        <.list_item>
-          Use
-          <.inline_code>orientation="responsive"</.inline_code>
-          for wizards that need to work on both mobile and desktop.
+          the markers are buttons.
         </.list_item>
       </.list>
     </Layouts.docs>

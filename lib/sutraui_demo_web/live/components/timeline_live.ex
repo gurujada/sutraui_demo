@@ -34,22 +34,27 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
 
       <.section_heading id="icons">Icon Markers</.section_heading>
       <.prose>
-        Pass an
+        The
+        <.inline_code>:marker</.inline_code>
+        slot gets each item's attributes, so it can draw the item's
         <.inline_code>icon</.inline_code>
-        slot attr to replace the default dot with text or an emoji.
+        with your own icon component.
       </.prose>
 
       <.component_demo title="Icon Markers" code={icons_code()}>
         <div class="w-full max-w-md">
           <.timeline>
-            <:item time="2 hours ago" icon="🚀">
+            <:marker :let={item}>
+              <span class="timeline-marker-icon"><.icon name={item.icon} class="size-3.5" /></span>
+            </:marker>
+            <:item time="2 hours ago" icon="lucide-rocket">
               <h4>Deployed v2.4</h4>
               <p>Pushed to production, all checks green.</p>
             </:item>
-            <:item time="Yesterday" icon="📝">
+            <:item time="Yesterday" icon="lucide-pencil">
               <h4>Draft saved</h4>
             </:item>
-            <:item time="3 days ago" icon="✅">
+            <:item time="3 days ago" icon="lucide-check">
               <h4>Tests passing</h4>
               <p>All component checks are green on CI.</p>
             </:item>
@@ -200,28 +205,8 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
       <.section_heading id="notes">Notes</.section_heading>
       <.list>
         <.list_item>
-          The timeline is a pure CSS component — no JavaScript hook. The
-          connector line is a flex element that stretches to fill the marker
-          column.
-        </.list_item>
-        <.list_item>
-          The marker and connector line are
-          <.inline_code>aria-hidden</.inline_code>
-          — they're decorative. The timestamp uses a semantic
-          <.inline_code>&lt;time&gt;</.inline_code>
-          element.
-        </.list_item>
-        <.list_item>
-          The
-          <.inline_code>icon</.inline_code>
-          slot attr replaces the default dot with text or an emoji. Without it,
-          a subtle bordered dot is shown.
-        </.list_item>
-        <.list_item>
-          The
-          <.inline_code>:marker</.inline_code>
-          slot replaces the full marker for every item and receives the current
-          item attrs.
+          For steps that are still running, use
+          <.text_link navigate="/docs/components/activity" label="Activity" />.
         </.list_item>
       </.list>
     </Layouts.docs>
@@ -250,14 +235,17 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
   defp icons_code do
     """
     <.timeline>
-      <:item time="2 hours ago" icon="🚀">
+      <:marker :let={item}>
+        <span class="timeline-marker-icon"><.icon name={item.icon} class="size-3.5" /></span>
+      </:marker>
+      <:item time="2 hours ago" icon="lucide-rocket">
         <h4>Deployed v2.4</h4>
         <p>Pushed to production, all checks green.</p>
       </:item>
-      <:item time="Yesterday" icon="📝">
+      <:item time="Yesterday" icon="lucide-pencil">
         <h4>Draft saved</h4>
       </:item>
-      <:item time="3 days ago" icon="✅">
+      <:item time="3 days ago" icon="lucide-check">
         <h4>Tests passing</h4>
         <p>All component checks are green on CI.</p>
       </:item>

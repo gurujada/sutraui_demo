@@ -21,7 +21,7 @@ defmodule SutrauiDemoWeb.Components.FlashLive do
       </.prose>
 
       <.component_demo title="Info" code={info_code()}>
-        <.flash kind={:info}>
+        <.flash id="demo-flash-1" kind={:info}>
           Your changes have been saved successfully.
         </.flash>
       </.component_demo>
@@ -34,7 +34,7 @@ defmodule SutrauiDemoWeb.Components.FlashLive do
       </.prose>
 
       <.component_demo title="Error" code={error_code()}>
-        <.flash kind={:error}>
+        <.flash id="demo-flash-2" kind={:error}>
           There was a problem processing your request.
         </.flash>
       </.component_demo>
@@ -48,11 +48,11 @@ defmodule SutrauiDemoWeb.Components.FlashLive do
 
       <.component_demo title="With Title" code={title_code()}>
         <div class="space-y-4">
-          <.flash kind={:info} title="Success">
+          <.flash id="demo-flash-3" kind={:info} title="Success">
             Your profile has been updated.
           </.flash>
 
-          <.flash kind={:error} title="Connection Error">
+          <.flash id="demo-flash-4" kind={:error} title="Connection Error">
             Unable to reach the server. Please check your connection.
           </.flash>
         </div>
@@ -64,7 +64,7 @@ defmodule SutrauiDemoWeb.Components.FlashLive do
       </.prose>
 
       <.component_demo title="With Formatting" code={formatting_code()}>
-        <.flash kind={:info} title="File Uploaded">
+        <.flash id="demo-flash-5" kind={:info} title="File Uploaded">
           Your file <strong>report.pdf</strong> has been uploaded successfully.
         </.flash>
       </.component_demo>

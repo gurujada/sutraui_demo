@@ -2,7 +2,16 @@ defmodule SutrauiDemoWeb.Components.InputOTPLive do
   use SutrauiDemoWeb, :live_view
 
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, page_title: "Input OTP", completed_code: nil)}
+    {:ok, assign(socket, page_title: "Input OTP", completed_code: nil, form: login_form(%{}))}
+  end
+
+  defp login_form(params) do
+    errors =
+      if String.length(params["code"] || "") == 6,
+        do: [],
+        else: [code: {"should be %{count} digits", count: 6}]
+
+    to_form(params, as: :login, errors: errors)
   end
 
   def render(assigns) do
@@ -15,6 +24,24 @@ defmodule SutrauiDemoWeb.Components.InputOTPLive do
 
       <.component_demo title="Six-digit Code" code={default_code()}>
         <.input_otp id="demo-otp" name="code" length={6} />
+      </.component_demo>
+
+      <.section_heading id="form-field">Form Field</.section_heading>
+      <.prose>
+        Pass a
+        <.inline_code>field</.inline_code>
+        with a
+        <.inline_code>label</.inline_code>
+        and
+        <.inline_code>description</.inline_code>
+        like any other input. The error shows once you start typing and goes when the code is complete.
+      </.prose>
+
+      <.component_demo title="Form Field" code={field_code()}>
+        <.form for={@form} id="demo-otp-form" phx-change="validate_code">
+          <.input type="email" name="login[email]" value={@form.params["email"]} label="Email" />
+          <.input_otp field={@form[:code]} label="Code" description="We sent it by email." />
+        </.form>
       </.component_demo>
 
       <.section_heading id="masked-pin">Masked PIN</.section_heading>
@@ -79,6 +106,10 @@ defmodule SutrauiDemoWeb.Components.InputOTPLive do
     """
   end
 
+  def handle_event("validate_code", %{"login" => params}, socket) do
+    {:noreply, assign(socket, form: login_form(params))}
+  end
+
   def handle_event("verify_code", %{"value" => value}, socket) do
     {:noreply, assign(socket, completed_code: value)}
   end
@@ -86,6 +117,12 @@ defmodule SutrauiDemoWeb.Components.InputOTPLive do
   defp default_code do
     """
     <.input_otp id="demo-otp" name="code" length={6} />\
+    """
+  end
+
+  defp field_code do
+    """
+    <.input_otp field={@form[:code]} label="Code" description="We sent it by email." />\
     """
   end
 

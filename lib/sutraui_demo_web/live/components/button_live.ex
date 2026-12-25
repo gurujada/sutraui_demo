@@ -94,23 +94,7 @@ defmodule SutrauiDemoWeb.Components.ButtonLive do
       <.section_heading id="notes">Notes</.section_heading>
       <.list>
         <.list_item>
-          When using <.inline_code>size="icon"</.inline_code>, always provide an
-          <.inline_code>aria-label</.inline_code>
-          for accessibility.
-        </.list_item>
-        <.list_item>
-          The loading state automatically sets
-          <.inline_code>aria-busy="true"</.inline_code>
-          and disables the button.
-        </.list_item>
-        <.list_item>
-          Use
-          <.inline_code>navigate</.inline_code>
-          for LiveView navigation,
-          <.inline_code>patch</.inline_code>
-          for same-LiveView updates, and
-          <.inline_code>href</.inline_code>
-          for external links.
+          An icon-only button needs an <.inline_code>aria-label</.inline_code>.
         </.list_item>
       </.list>
     </Layouts.docs>

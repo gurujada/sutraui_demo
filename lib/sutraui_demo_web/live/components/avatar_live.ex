@@ -107,48 +107,26 @@ defmodule SutrauiDemoWeb.Components.AvatarLive do
 
       <.section_heading id="avatar-group">Avatar Group</.section_heading>
       <.prose>
-        Wrap avatars in a container with the
-        <.inline_code>avatar-group</.inline_code>
-        class for stacked display.
+        <.inline_code>.avatar_group</.inline_code>
+        stacks people and counts the rest. Its accessible name lists everyone.
       </.prose>
 
       <.component_demo title="Avatar Group" code={group_code()}>
-        <div class="avatar-group">
-          <.avatar src="https://github.com/shadcn.png" alt="User 1" />
-          <.avatar initials="JD" />
-          <.avatar initials="AB" />
-          <.avatar initials="+3" />
-        </div>
+        <.avatar_group id="demo-avatar-group" label="Reviewers" people={people()} max={3} size="md" />
       </.component_demo>
 
-      <.section_heading id="with-status">With Status Indicator</.section_heading>
+      <.section_heading id="with-status">Status</.section_heading>
       <.prose>
-        Combine with a status indicator for online/offline states.
+        <.inline_code>status</.inline_code>
+        adds a dot and a word for screen readers. Your app supplies it, for example from Phoenix
+        Presence.
       </.prose>
 
-      <.component_demo title="With Status" code={status_code()}>
+      <.component_demo title="Status" code={status_code()}>
         <div class="flex items-center gap-6">
-          <div class="relative">
-            <.avatar src="https://github.com/shadcn.png" alt="Online user" />
-            <span
-              class="absolute bottom-0 right-0 w-3 h-3 rounded-full border-2"
-              style="background: #22c55e; border-color: var(--bg);"
-            ></span>
-          </div>
-          <div class="relative">
-            <.avatar initials="JD" />
-            <span
-              class="absolute bottom-0 right-0 w-3 h-3 rounded-full border-2"
-              style="background: #ef4444; border-color: var(--bg);"
-            ></span>
-          </div>
-          <div class="relative">
-            <.avatar initials="AB" />
-            <span
-              class="absolute bottom-0 right-0 w-3 h-3 rounded-full border-2"
-              style="background: #eab308; border-color: var(--bg);"
-            ></span>
-          </div>
+          <.avatar initials="AR" status="online" />
+          <.avatar initials="BI" status="away" />
+          <.avatar initials="CD" status="offline" />
         </div>
       </.component_demo>
     </Layouts.docs>
@@ -189,23 +167,29 @@ defmodule SutrauiDemoWeb.Components.AvatarLive do
     """
   end
 
+  defp people do
+    [
+      %{name: "Asha Rao", status: "online"},
+      %{name: "Ben Ito", status: "away"},
+      %{name: "Carla Diaz"},
+      %{name: "Deniz Kaya"},
+      %{name: "Efe Obi"}
+    ]
+  end
+
   defp group_code do
     """
-    <div class="avatar-group">
-      <.avatar src="/user1.png" alt="User 1" />
-      <.avatar initials="JD" />
-      <.avatar initials="AB" />
-      <.avatar initials="+3" />
-    </div>\
+    <.avatar_group id="reviewers" label="Reviewers" people={@reviewers} max={3} />
+
+    # each person: %{name: "Asha Rao", src: "/asha.jpg", status: "online"}\
     """
   end
 
   defp status_code do
     """
-    <div class="relative">
-      <.avatar src="/avatar.png" />
-      <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></span>
-    </div>\
+    <.avatar initials="AR" status="online" />
+    <.avatar initials="BI" status="away" />
+    <.avatar initials="CD" status="offline" />\
     """
   end
 end

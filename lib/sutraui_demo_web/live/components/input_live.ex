@@ -185,7 +185,7 @@ defmodule SutrauiDemoWeb.Components.InputLive do
       <.prose>
         Use
         <.inline_code>type="select"</.inline_code>
-        for native select dropdowns.
+        for a styled dropdown backed by a real select element.
       </.prose>
 
       <.component_demo title="Select" code={select_code()}>

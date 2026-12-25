@@ -62,16 +62,23 @@
         transparent 60%
     );
 
-    /* Sutra UI theme - neutral gray for component hover states */
-    --primary: oklch(0.205 0.006 285.885);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0.001 286.375);
-    --secondary-foreground: oklch(0.205 0.006 285.885);
-    --muted: oklch(0.97 0.001 286.375);
-    --muted-foreground: oklch(0.556 0.016 285.938);
-    --accent: oklch(0.97 0.001 286.375);
-    --accent-foreground: oklch(0.205 0.006 285.885);
-    --ring: oklch(0.205 0.006 285.885);
+    /* Sutra UI theme: the site's own warm neutrals, so components sit on the page */
+    --background: #fffcf9;
+    --foreground: #1a1613;
+    --card: #ffffff;
+    --card-foreground: #1a1613;
+    --popover: #ffffff;
+    --popover-foreground: #1a1613;
+    --primary: #1a1613;
+    --primary-foreground: #fffcf9;
+    --secondary: #f4f0ec;
+    --secondary-foreground: #1a1613;
+    --muted: #f4f0ec;
+    --muted-foreground: #756f6a;
+    --accent: #f4f0ec;
+    --accent-foreground: #1a1613;
+    --input: #ddd8d3;
+    --ring: #8a8480;
 }
 
 /* ========================================
@@ -164,15 +171,22 @@
     );
 
     /* Sutra UI theme - dark mode */
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0.006 285.885);
-    --secondary: oklch(0.274 0.006 286.033);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.274 0.006 286.033);
-    --muted-foreground: oklch(0.708 0.013 285.822);
-    --accent: oklch(0.274 0.006 286.033);
-    --accent-foreground: oklch(0.985 0 0);
-    --ring: oklch(0.708 0.013 285.822);
+    --background: #121110;
+    --foreground: #f5f2ef;
+    --card: #1a1816;
+    --card-foreground: #f5f2ef;
+    --popover: #1c1a18;
+    --popover-foreground: #f5f2ef;
+    --primary: #f5f2ef;
+    --primary-foreground: #1a1613;
+    --secondary: #2a2725;
+    --secondary-foreground: #f5f2ef;
+    --muted: #262321;
+    --muted-foreground: #a19a94;
+    --accent: #2a2725;
+    --accent-foreground: #f5f2ef;
+    --input: #3d3935;
+    --ring: #8a8480;
 }
 
 /* ========================================
@@ -619,12 +633,6 @@ HERO
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-@media (min-width: 640px) {
-    .release-links {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
 .release-link {
     align-items: center;
     background: var(--bg);
@@ -842,29 +850,37 @@ HERO
 
 .demo-tabs {
     display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    height: 2.75rem;
+    padding: 0 0.5rem 0 1rem;
     border-bottom: 1px solid var(--border);
-    background: var(--bg-subtle);
 }
 
-.demo-tab {
+.demo-title {
+    margin-right: auto;
     font-size: 0.8125rem;
-    font-weight: 500;
-    padding: 0.75rem 1.25rem;
     color: var(--fg-muted);
-    background: transparent;
-    border: none;
+}
+
+.demo-tab,
+.demo-copy-btn {
+    font-size: 0.8125rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.375rem;
+    color: var(--fg-muted);
     cursor: pointer;
     transition: color 0.15s;
 }
 
-.demo-tab:hover {
+.demo-tab:hover,
+.demo-copy-btn:hover {
     color: var(--fg);
 }
 
 .demo-tab.active {
     color: var(--fg);
-    background: var(--bg);
-    box-shadow: inset 0 -2px 0 var(--site-accent);
+    background: var(--bg-muted);
 }
 
 .demo-preview {
@@ -873,11 +889,33 @@ HERO
     align-items: center;
     justify-content: center;
     min-height: 140px;
-    background: var(--bg);
+}
+
+/* A field's bottom margin would push a lone example off centre. */
+.demo-preview .fieldset:last-child {
+    margin-bottom: 0;
 }
 
 .demo-code {
+    overflow: hidden;
+    border-radius: 0 0 0.75rem 0.75rem;
     background: var(--bg-subtle);
+}
+
+.inline-code {
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.3125rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--fg-secondary);
+    background: var(--bg-muted);
+    white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+    .demo-preview {
+        padding: 2rem 1rem;
+    }
 }
 
 .demo-panel.hidden {

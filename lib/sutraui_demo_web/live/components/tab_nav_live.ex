@@ -83,8 +83,7 @@ defmodule SutrauiDemoWeb.Components.TabNavLive do
       <div class="mt-4">
         <.prose>
           For client-side tab switching with all content loaded upfront, use the
-          <.link navigate="/docs/components/tabs" class="text-link">Tabs</.link>
-          component instead.
+          <.link navigate="/docs/components/tabs" class="text-link">Tabs</.link> component instead.
         </.prose>
       </div>
 
@@ -96,8 +95,7 @@ defmodule SutrauiDemoWeb.Components.TabNavLive do
         <.inline_code>role="tablist"</.inline_code>
         and
         <.inline_code>role="tabpanel"</.inline_code>
-        use the <.link navigate="/docs/components/tabs" class="text-link">Tabs</.link>
-        component.
+        use the <.link navigate="/docs/components/tabs" class="text-link">Tabs</.link> component.
       </.prose>
     </Layouts.docs>
     """

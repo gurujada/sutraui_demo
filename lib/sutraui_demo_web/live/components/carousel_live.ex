@@ -151,11 +151,11 @@ defmodule SutrauiDemoWeb.Components.CarouselLive do
         <.inline_code>width</.inline_code>
         and
         <.inline_code>height</.inline_code>
-        props.
+        props, which take Tailwind classes.
       </.prose>
 
       <.component_demo title="Fixed Size" code={sizing_code()}>
-        <.carousel id="sized-carousel" width="300px" height="200px">
+        <.carousel id="sized-carousel" width="w-[300px]" height="h-[200px]">
           <:item>
             <div
               class="flex h-full w-full items-center justify-center rounded-lg"
@@ -183,7 +183,7 @@ defmodule SutrauiDemoWeb.Components.CarouselLive do
       </.prose>
 
       <.component_demo title="Gap Between Items" code={gap_code()}>
-        <.carousel id="gap-carousel" gap="1rem" class="max-w-lg">
+        <.carousel id="gap-carousel" gap="gap-4" class="max-w-lg">
           <:item>
             <div
               class="flex aspect-video items-center justify-center rounded-lg"
@@ -266,7 +266,7 @@ defmodule SutrauiDemoWeb.Components.CarouselLive do
 
   defp sizing_code do
     ~s"""
-    <.carousel id="sized" width="300px" height="200px">
+    <.carousel id="sized" width="w-[300px]" height="h-[200px]">
       <:item>Content</:item>
     </.carousel>\
     """
@@ -274,7 +274,7 @@ defmodule SutrauiDemoWeb.Components.CarouselLive do
 
   defp gap_code do
     ~s"""
-    <.carousel id="gap-carousel" gap="1rem">
+    <.carousel id="gap-carousel" gap="gap-4">
       <:item>Item 1</:item>
       <:item>Item 2</:item>
       <:item>Item 3</:item>

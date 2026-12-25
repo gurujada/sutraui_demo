@@ -51,25 +51,12 @@ defmodule SutrauiDemoWeb.DocsComponents do
   def component_demo(assigns) do
     ~H"""
     <div class={["demo-container my-6", @class]}>
-      <div
-        :if={@title}
-        class="px-4 py-2 text-xs font-medium border-b"
-        style="border-color: var(--border); color: var(--fg-muted);"
-      >
-        {@title}
-      </div>
-
       <div id={"demo-#{System.unique_integer([:positive])}"} phx-hook=".DemoTabs">
         <div class="demo-tabs">
+          <span class="demo-title">{@title}</span>
           <button type="button" class="demo-tab active" data-tab="preview">Preview</button>
           <button type="button" class="demo-tab" data-tab="code">Code</button>
-          <div class="flex-1"></div>
-          <button
-            type="button"
-            class="demo-copy-btn px-3 text-xs hover:cursor-pointer"
-            style="color: var(--fg-muted);"
-            aria-label="Copy code"
-          >
+          <button type="button" class="demo-copy-btn" aria-label="Copy code">
             <span class="copy-text">Copy</span>
             <span class="check-text hidden" style="color: var(--site-accent);">Copied</span>
           </button>
@@ -121,9 +108,7 @@ defmodule SutrauiDemoWeb.DocsComponents do
 
                 // Trigger toast notification
                 this.pushEvent("show_toast", {
-                  variant: "default",
-                  title: "Copied to clipboard",
-                  description: "Code snippet copied successfully"
+                  title: "Copied to clipboard"
                 });
 
                 setTimeout(() => {
@@ -170,12 +155,32 @@ defmodule SutrauiDemoWeb.DocsComponents do
 
   def inline_code(assigns) do
     ~H"""
-    <code
-      class="px-1.5 py-0.5 rounded text-sm"
-      style="background: var(--bg-muted); font-family: var(--font-mono);"
-    >
-      {render_slot(@inner_block)}
-    </code>
+    <code class="inline-code">{trimmed(@inner_block)}</code>
+    """
+  end
+
+  # The slot's text without the line breaks the formatter puts around it, which showed as a gap
+  # inside the pill.
+  defp trimmed(slot) do
+    assigns = %{slot: slot}
+
+    ~H"{render_slot(@slot)}"
+    |> Phoenix.HTML.Safe.to_iodata()
+    |> IO.iodata_to_binary()
+    |> String.trim()
+    |> Phoenix.HTML.raw()
+  end
+
+  attr :navigate, :string, required: true
+  attr :label, :string, required: true
+
+  @doc "A link in running text: one tag, so no stray space before the punctuation after it."
+  def text_link(assigns) do
+    ~H"""
+    <.link
+      navigate={@navigate}
+      class="text-foreground underline decoration-(--fg-muted) underline-offset-4 hover:decoration-current"
+    >{@label}</.link>
     """
   end
 
@@ -308,6 +313,101 @@ defmodule SutrauiDemoWeb.DocsComponents do
         {render_slot(@inner_block)}
       </td>
     </tr>
+    """
+  end
+
+  attr :demo, :atom, required: true
+  attr :class, :string, default: nil
+  slot :inner_block, required: true
+
+  @doc "An animated example that plays when it is on screen (see `DemoPlayer`), with Replay."
+  def play_in_view(assigns) do
+    ~H"""
+    <div
+      id={"play-#{@demo}"}
+      phx-hook=".PlayInView"
+      data-demo={@demo}
+      class={["grid w-full gap-4", @class]}
+    >
+      {render_slot(@inner_block)}
+      <SutraUI.Button.button
+        size="sm"
+        variant="ghost"
+        class="-ml-2.5 justify-self-start text-muted-foreground"
+        phx-click="replay_demo"
+        phx-value-demo={@demo}
+      >
+        <span class="lucide-rotate-ccw size-3.5" aria-hidden="true"></span> Replay
+      </SutraUI.Button.button>
+    </div>
+
+    <script :type={Phoenix.LiveView.ColocatedHook} name=".PlayInView">
+      export default {
+        mounted() {
+          this.inView = false
+          this.observer = new IntersectionObserver(([entry]) => {
+            // Most of it on screen, or as much as fits: then it plays. Gone completely: it stops.
+            const enough = entry.intersectionRatio >= 0.6 || entry.intersectionRect.height >= window.innerHeight * 0.6
+            if (!this.inView && enough) {
+              this.inView = true
+              this.pushEvent("play_demo", {demo: this.el.dataset.demo})
+            } else if (this.inView && !entry.isIntersecting) {
+              this.inView = false
+              this.pushEvent("leave_demo", {demo: this.el.dataset.demo})
+            }
+          }, {threshold: [0, 0.2, 0.4, 0.6, 0.8, 1]})
+          this.observer.observe(this.el)
+        },
+        reconnected() {
+          if (this.inView) this.pushEvent("play_demo", {demo: this.el.dataset.demo})
+        },
+        destroyed() {
+          this.observer.disconnect()
+        }
+      }
+    </script>
+    """
+  end
+
+  @doc "Which of the dialogs to use, for the pages of all four."
+  def which_dialog(assigns) do
+    ~H"""
+    <.section_heading id="which">Which One?</.section_heading>
+    <SutraUI.Table.table>
+      <thead>
+        <tr>
+          <th>To</th>
+          <th>Use</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="whitespace-normal">Show a form, details or any other content</td>
+          <td class="whitespace-normal">
+            <.text_link navigate="/docs/components/dialog" label="Dialog" />
+          </td>
+        </tr>
+        <tr>
+          <td class="whitespace-normal">Ask before something that cannot be undone</td>
+          <td class="whitespace-normal">
+            <.text_link navigate="/docs/components/confirm" label="Confirm" />
+          </td>
+        </tr>
+        <tr>
+          <td class="whitespace-normal">Pick one of many things, in one place</td>
+          <td class="whitespace-normal">
+            <.text_link navigate="/docs/components/command" label="Command Dialog" />, a dialog
+            with a search list already in it
+          </td>
+        </tr>
+        <tr>
+          <td class="whitespace-normal">Go anywhere or do anything, from any page, with Ctrl+K</td>
+          <td class="whitespace-normal">
+            <.text_link navigate="/docs/components/command-palette" label="Command Palette" />
+          </td>
+        </tr>
+      </tbody>
+    </SutraUI.Table.table>
     """
   end
 end

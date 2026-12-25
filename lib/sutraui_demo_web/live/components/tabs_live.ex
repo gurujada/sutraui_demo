@@ -2,8 +2,14 @@ defmodule SutrauiDemoWeb.Components.TabsLive do
   use SutrauiDemoWeb, :live_view
 
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, page_title: "Tabs")}
+    {:ok, assign(socket, page_title: "Tabs", view: "list", filter: "all")}
   end
+
+  def handle_event("view", %{"value" => view}, socket),
+    do: {:noreply, assign(socket, view: view)}
+
+  def handle_event("filter", %{"filter" => filter}, socket),
+    do: {:noreply, assign(socket, filter: filter)}
 
   def render(assigns) do
     ~H"""
@@ -73,18 +79,41 @@ defmodule SutrauiDemoWeb.Components.TabsLive do
         </.tabs>
       </.component_demo>
 
-      <.section_heading id="notes">Notes</.section_heading>
-      <.list>
-        <.list_item>
-          Tab switching is client-side only - no server round-trip required.
-        </.list_item>
-        <.list_item>
-          Full keyboard navigation: Arrow Left/Right to switch tabs, Home/End for first/last.
-        </.list_item>
-        <.list_item>
-          Implements the WAI-ARIA tabs pattern with proper tablist/tab/tabpanel roles.
-        </.list_item>
-      </.list>
+      <.section_heading id="segmented">Segmented</.section_heading>
+      <.prose>
+        <.inline_code>.segmented</.inline_code>
+        is one choice out of a few: a real radio group, for a form or on its own.
+      </.prose>
+
+      <.component_demo title="Segmented" code={segmented_code()}>
+        <.segmented id="demo-segmented" label="View" value={@view} click="view">
+          <:option value="list" label="List"></:option>
+          <:option value="board" label="Board"></:option>
+          <:option value="calendar" label="Calendar"></:option>
+        </.segmented>
+      </.component_demo>
+
+      <.section_heading id="filter-tabs">Filter Tabs</.section_heading>
+      <.prose>
+        <.inline_code>.filter_tabs</.inline_code>
+        is a row of filters with counts. Each one is a link or a button.
+      </.prose>
+
+      <.component_demo title="Filter Tabs" code={filter_code()}>
+        <.filter_tabs id="demo-filter-tabs" label="Tasks">
+          <:item label="All" count={12} active={@filter == "all"} click="filter" value="all"></:item>
+          <:item label="Mine" count={4} active={@filter == "mine"} click="filter" value="mine">
+          </:item>
+          <:item
+            label="Waiting"
+            count={1}
+            active={@filter == "waiting"}
+            click="filter"
+            value="waiting"
+          >
+          </:item>
+        </.filter_tabs>
+      </.component_demo>
     </Layouts.docs>
     """
   end
@@ -105,6 +134,25 @@ defmodule SutrauiDemoWeb.Components.TabsLive do
         <p>Settings content here.</p>
       </:panel>
     </.tabs>\
+    """
+  end
+
+  defp segmented_code do
+    """
+    <.segmented id="view" label="View" value={@view} click="view">
+      <:option value="list" label="List"></:option>
+      <:option value="board" label="Board"></:option>
+      <:option value="calendar" label="Calendar"></:option>
+    </.segmented>\
+    """
+  end
+
+  defp filter_code do
+    """
+    <.filter_tabs id="tasks" label="Tasks">
+      <:item label="All" count={12} active={@filter == "all"} patch="/tasks"></:item>
+      <:item label="Mine" count={4} active={@filter == "mine"} patch="/tasks?filter=mine"></:item>
+    </.filter_tabs>\
     """
   end
 

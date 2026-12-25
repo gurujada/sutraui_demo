@@ -1,25 +1,54 @@
 defmodule SutrauiDemoWeb.Components.ToastLive do
   use SutrauiDemoWeb, :live_view
 
+  alias SutraUI.Toast
+
+  @messages %{
+    "info" => {:info, "A new version is available"},
+    "success" => {:success, "Changes saved"},
+    "warning" => {:warning, "Your session ends in 5 minutes"},
+    "error" => {:error, "Could not save your changes"}
+  }
+
   def mount(_params, _session, socket) do
     {:ok, assign(socket, page_title: "Toast")}
   end
 
-  def handle_event("show-toast", %{"variant" => variant}, socket) do
-    title =
-      case variant do
-        "default" -> "Notification"
-        "success" -> "Success!"
-        "destructive" -> "Error"
-      end
+  def handle_event("show-toast", %{"kind" => kind}, socket) do
+    {kind, message} = Map.fetch!(@messages, kind)
+    Toast.send(kind, message)
+    {:noreply, socket}
+  end
 
-    {:noreply,
-     push_event(socket, "toast", %{
-       variant: variant,
-       title: title,
-       description: "This is a #{variant} toast message.",
-       duration: 5000
-     })}
+  def handle_event("upload", _params, socket) do
+    Toast.send(:info, "Uploading…", id: "upload", duration: 0)
+    Process.send_after(self(), :uploaded, 1500)
+    {:noreply, socket}
+  end
+
+  def handle_event("delete", _params, socket) do
+    Toast.send(:info, "Message deleted",
+      id: "deleted",
+      action: %{label: "Undo", event: "undo"},
+      duration: 8000
+    )
+
+    {:noreply, socket}
+  end
+
+  def handle_event("undo", _params, socket) do
+    Toast.dismiss("deleted")
+    Toast.send(:success, "Message restored")
+    {:noreply, socket}
+  end
+
+  def handle_event("flash", _params, socket) do
+    {:noreply, put_flash(socket, :info, "Operation completed!")}
+  end
+
+  def handle_info(:uploaded, socket) do
+    Toast.update("upload", kind: :success, body: "Uploaded", duration: 4000)
+    {:noreply, socket}
   end
 
   def render(assigns) do
@@ -27,100 +56,124 @@ defmodule SutrauiDemoWeb.Components.ToastLive do
     <Layouts.docs flash={@flash} current_path="/docs/components/toast">
       <.docs_header
         title="Toast"
-        description="Temporary notification messages. Can be flash-based or programmatic."
+        description="Flashes and server-sent toasts in one stack."
       />
 
-      <.component_demo title="Programmatic Toast" code={programmatic_code()}>
+      <.component_demo title="Kinds" code={kinds_code()}>
         <div class="flex flex-wrap gap-4">
-          <.button phx-click="show-toast" phx-value-variant="default">
-            Show Toast
+          <.button id="send-info" phx-click="show-toast" phx-value-kind="info">Info</.button>
+          <.button phx-click="show-toast" phx-value-kind="success" variant="outline">
+            Success
           </.button>
-          <.button phx-click="show-toast" phx-value-variant="success" variant="outline">
-            Success Toast
+          <.button phx-click="show-toast" phx-value-kind="warning" variant="outline">
+            Warning
           </.button>
-          <.button phx-click="show-toast" phx-value-variant="destructive" variant="destructive">
-            Error Toast
+          <.button phx-click="show-toast" phx-value-kind="error" variant="destructive">
+            Error
           </.button>
         </div>
       </.component_demo>
 
-      <.section_heading id="flash-based">Flash-based Toasts</.section_heading>
+      <.section_heading id="setup">Setup</.section_heading>
       <.prose>
-        Toasts can also be triggered via Phoenix flash messages. The toast container
-        automatically displays
-        <.inline_code>:info</.inline_code>
-        and
-        <.inline_code>:error</.inline_code>
-        flash messages.
+        Put one
+        <.inline_code>toast_group</.inline_code>
+        in your layout. It also shows a
+        notice when the connection to the server is lost.
       </.prose>
 
-      <.code_block language="elixir" code={flash_code()} />
+      <.code_block language="heex" code={setup_code()} />
 
-      <.section_heading id="programmatic">Programmatic Toasts</.section_heading>
+      <.section_heading id="update">Update in Place</.section_heading>
       <.prose>
-        For more control, use
-        <.inline_code>push_event/3</.inline_code>
-        to show toasts
-        programmatically:
+        Give a toast an id to change or dismiss it later.
       </.prose>
 
-      <.code_block language="elixir" code={push_event_code()} />
+      <.component_demo title="Update in Place" code={update_code()}>
+        <.button id="send-upload" phx-click="upload">Upload</.button>
+      </.component_demo>
+
+      <.section_heading id="action">With an Action</.section_heading>
+      <.prose>
+        The action button pushes an event to your LiveView.
+      </.prose>
+
+      <.component_demo title="Undo" code={action_code()}>
+        <.button id="send-delete" phx-click="delete" variant="outline">Delete message</.button>
+      </.component_demo>
+
+      <.section_heading id="flash-based">Flash Messages</.section_heading>
+      <.prose>
+        <.inline_code>put_flash/3</.inline_code>
+        messages appear in the same stack.
+      </.prose>
+
+      <.component_demo title="Flash" code={flash_code()}>
+        <.button id="send-flash" phx-click="flash" variant="outline">Put flash</.button>
+      </.component_demo>
 
       <.section_heading id="notes">Notes</.section_heading>
       <.list>
         <.list_item>
-          Flash-based toasts are cleared on navigation or when dismissed.
+          Info and success leave after 5 seconds, warnings after 8. Errors stay until dismissed.
         </.list_item>
         <.list_item>
-          Programmatic toasts auto-dismiss after the specified duration.
           Set
           <.inline_code>duration: 0</.inline_code>
-          to disable auto-dismiss.
+          to keep a toast until it is dismissed.
         </.list_item>
         <.list_item>
-          Toasts use
-          <.inline_code>role="status"</.inline_code>
-          and
-          <.inline_code>aria-live="polite"</.inline_code>
-          for accessibility.
+          Hovering or focusing a toast pauses its timer.
+        </.list_item>
+        <.list_item>
+          At most three are visible; older ones fold into a count.
         </.list_item>
       </.list>
     </Layouts.docs>
     """
   end
 
-  defp programmatic_code do
+  defp kinds_code do
     """
-    <.button phx-click="show-toast">Show Toast</.button>
+    alias SutraUI.Toast
 
-    # In your LiveView:
-    def handle_event("show-toast", _, socket) do
-      {:noreply,
-       push_event(socket, "toast", %{
-         variant: "success",
-         title: "Success!",
-         description: "Your changes have been saved.",
-         duration: 5000
-       })}
-    end\
+    def handle_event("save", _params, socket) do
+      Toast.send(:success, "Changes saved")
+      {:noreply, socket}
+    end
+
+    # Kinds: :info, :success, :warning, :error\
+    """
+  end
+
+  defp setup_code do
+    """
+    <.toast_group flash={@flash} live />\
+    """
+  end
+
+  defp update_code do
+    """
+    Toast.send(:info, "Uploading…", id: "upload", duration: 0)
+
+    # Later:
+    Toast.update("upload", kind: :success, body: "Uploaded", duration: 4000)\
+    """
+  end
+
+  defp action_code do
+    """
+    Toast.send(:info, "Message deleted",
+      id: "deleted",
+      action: %{label: "Undo", event: "undo"},
+      duration: 8000
+    )\
     """
   end
 
   defp flash_code do
     """
-    # In your LiveView:
     {:noreply, put_flash(socket, :info, "Operation completed!")}\
-    """
-  end
-
-  defp push_event_code do
-    """
-    push_event(socket, "toast", %{
-      variant: "success",    # "default", "success", or "destructive"
-      title: "Success!",
-      description: "Your changes have been saved.",
-      duration: 5000         # milliseconds, 0 = no auto-dismiss
-    })\
     """
   end
 end

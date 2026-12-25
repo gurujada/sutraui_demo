@@ -160,27 +160,6 @@ defmodule SutrauiDemoWeb.Components.PopoverLive do
           </div>
         </.popover>
       </.component_demo>
-
-      <.section_heading id="accessibility">Accessibility</.section_heading>
-      <.prose>
-        The popover component includes proper ARIA attributes:
-      </.prose>
-      <ul class="list-disc list-inside space-y-1 text-sm" style="color: var(--fg-secondary);">
-        <li>
-          <.inline_code>aria-expanded</.inline_code>
-          on the trigger button
-        </li>
-        <li>
-          <.inline_code>aria-controls</.inline_code>
-          linking trigger to content
-        </li>
-        <li>
-          <.inline_code>role="dialog"</.inline_code>
-          on the popover content
-        </li>
-        <li>Escape key closes the popover</li>
-        <li>Click outside closes the popover</li>
-      </ul>
     </Layouts.docs>
     """
   end

@@ -123,25 +123,7 @@ defmodule SutrauiDemoWeb.Components.SeparatorLive do
       <.section_heading id="notes">Notes</.section_heading>
       <.list>
         <.list_item>
-          Separators render as a native
-          <.inline_code>&lt;hr&gt;</.inline_code>
-          element — semantically correct for horizontal dividers.
-        </.list_item>
-        <.list_item>
-          Vertical separators need a parent with an explicit height (e.g. <.inline_code>flex h-10</.inline_code>) since they stretch to fill it.
-        </.list_item>
-        <.list_item>
-          Decorative separators set
-          <.inline_code>role="presentation"</.inline_code>
-          and are hidden from screen readers. Use
-          <.inline_code>decorative={false}</.inline_code>
-          for structural breaks.
-        </.list_item>
-        <.list_item>
-          Pass
-          <.inline_code>aria-label</.inline_code>
-          on semantic separators so assistive technology can announce their
-          purpose.
+          A vertical separator needs a parent with a height, such as <.inline_code>flex h-10</.inline_code>.
         </.list_item>
       </.list>
     </Layouts.docs>

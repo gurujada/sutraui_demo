@@ -7,10 +7,11 @@ defmodule SutrauiDemoWeb.Layouts do
 
   embed_templates("layouts/*")
 
-  defp sutra_version, do: "0.4.0"
+  defp sutra_version, do: to_string(Application.spec(:sutra_ui, :vsn))
 
   attr(:flash, :map, required: true)
   attr(:current_scope, :map, default: nil)
+  attr(:live, :boolean, default: true, doc: "false on pages with no LiveView")
   slot(:inner_block, required: true)
 
   def app(assigns) do
@@ -20,8 +21,8 @@ defmodule SutrauiDemoWeb.Layouts do
       <main>
         {render_slot(@inner_block)}
       </main>
-      <.command_palette />
-      <.toast_container flash={@flash} />
+      <.site_palette />
+      <.toast_group flash={@flash} live={@live} />
     </div>
     """
   end
@@ -32,7 +33,7 @@ defmodule SutrauiDemoWeb.Layouts do
       type="button"
       class="search-trigger hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm transition-colors"
       style="background: var(--bg-subtle); border-color: var(--border); color: var(--fg-muted);"
-      phx-click={JS.dispatch("phx:open-command-palette")}
+      phx-click={show_palette("site-palette")}
     >
       <.icon name="lucide-search" class="size-4" />
       <span class="hidden md:inline">Search...</span>
@@ -59,7 +60,11 @@ defmodule SutrauiDemoWeb.Layouts do
       <div class="mx-auto max-w-6xl px-6">
         <div class="flex gap-16">
           <aside class="hidden lg:block w-56 shrink-0 py-12">
-            <div class="sticky top-24 max-h-[calc(100vh-6rem)] overflow-y-auto scrollbar-hide">
+            <div
+              id="docs-nav"
+              phx-hook="DocsNav"
+              class="sticky top-24 max-h-[calc(100vh-6rem)] overflow-y-auto scrollbar-hide"
+            >
               <.docs_drawer current_path={@current_path} />
             </div>
           </aside>
@@ -73,8 +78,8 @@ defmodule SutrauiDemoWeb.Layouts do
       </div>
 
       <.mobile_drawer current_path={@current_path} />
-      <.command_palette />
-      <.toast_container flash={@flash} />
+      <.site_palette />
+      <.toast_group flash={@flash} live />
     </div>
     """
   end
@@ -184,6 +189,7 @@ defmodule SutrauiDemoWeb.Layouts do
             if (isOpen) return;
             isOpen = true;
             container.classList.remove('hidden');
+            container.querySelector('.drawer-link.active')?.scrollIntoView({ block: 'center' });
             // Trigger animation after display change
             requestAnimationFrame(() => {
               backdrop.classList.add('opacity-100');
@@ -403,7 +409,6 @@ defmodule SutrauiDemoWeb.Layouts do
             href={item.href}
             label={item.label}
             marker={item[:marker]}
-            marker_emoji={item[:marker_emoji]}
             current_path={@current_path}
           />
         </div>
@@ -416,7 +421,6 @@ defmodule SutrauiDemoWeb.Layouts do
   attr(:label, :string, required: true)
   attr(:current_path, :string, required: true)
   attr(:marker, :string, default: nil)
-  attr(:marker_emoji, :string, default: nil)
 
   defp drawer_link(assigns) do
     active = assigns.current_path == assigns.href
@@ -429,9 +433,6 @@ defmodule SutrauiDemoWeb.Layouts do
       phx-click={JS.dispatch("phx:close-mobile-menu")}
     >
       {@label}
-      <span :if={@marker_emoji} class="ml-1 text-xs leading-none" aria-hidden="true">
-        {@marker_emoji}
-      </span>
       <span
         :if={@marker}
         class="ml-2 rounded-full bg-blue-500/10 px-1.5 py-0.5 text-[10px] font-medium leading-none text-blue-600 dark:text-blue-400"
@@ -513,16 +514,20 @@ defmodule SutrauiDemoWeb.Layouts do
           keywords: ["text", "field", "form", "textbox"]
         },
         %{
+          label: "Date Picker",
+          href: "/docs/components/date-picker",
+          keywords: ["date", "time", "range", "datetime", "calendar", "picker"],
+          marker: "New"
+        },
+        %{
           label: "Input OTP",
           href: "/docs/components/input-otp",
-          keywords: ["otp", "pin", "mfa", "verification", "code"],
-          marker: "New"
+          keywords: ["otp", "pin", "mfa", "verification", "code"]
         },
         %{
           label: "File Upload",
           href: "/docs/components/file-upload",
-          keywords: ["upload", "file", "dropzone", "phoenix", "allow_upload"],
-          marker: "New"
+          keywords: ["upload", "file", "dropzone", "phoenix", "allow_upload"]
         },
         %{
           label: "Input Group",
@@ -582,8 +587,7 @@ defmodule SutrauiDemoWeb.Layouts do
         %{
           label: "Context Menu",
           href: "/docs/components/context-menu",
-          keywords: ["right click", "context", "menu", "actions"],
-          marker: "New"
+          keywords: ["right click", "context", "menu", "actions"]
         },
         %{
           label: "Dropdown Menu",
@@ -602,11 +606,6 @@ defmodule SutrauiDemoWeb.Layouts do
         },
         %{label: "Card", href: "/docs/components/card", keywords: ["container", "box", "panel"]},
         %{
-          label: "Filter Bar",
-          href: "/docs/components/filter-bar",
-          keywords: ["filter", "search", "form", "index", "list"]
-        },
-        %{
           label: "Header",
           href: "/docs/components/header",
           keywords: ["page", "title", "subtitle", "actions"]
@@ -619,8 +618,7 @@ defmodule SutrauiDemoWeb.Layouts do
         %{
           label: "Stepper",
           href: "/docs/components/stepper",
-          keywords: ["steps", "wizard", "form", "checkout", "onboarding"],
-          marker: "New"
+          keywords: ["steps", "wizard", "form", "checkout", "onboarding"]
         },
         %{
           label: "Tabs",
@@ -630,8 +628,7 @@ defmodule SutrauiDemoWeb.Layouts do
         %{
           label: "Tree View",
           href: "/docs/components/tree-view",
-          keywords: ["tree", "files", "hierarchy", "nested", "folders"],
-          marker: "New"
+          keywords: ["tree", "files", "hierarchy", "nested", "folders"]
         }
       ]
     },
@@ -717,9 +714,21 @@ defmodule SutrauiDemoWeb.Layouts do
       group: "Overlays",
       items: [
         %{
-          label: "Command",
+          label: "Command Menu",
           href: "/docs/components/command",
-          keywords: ["palette", "search", "cmdk", "spotlight", "keyboard"]
+          keywords: ["command", "menu", "search", "filter", "list", "keyboard"]
+        },
+        %{
+          label: "Command Palette",
+          href: "/docs/components/command-palette",
+          keywords: ["palette", "cmdk", "spotlight", "shortcut", "search", "actions"],
+          marker: "New"
+        },
+        %{
+          label: "Confirm",
+          href: "/docs/components/confirm",
+          keywords: ["confirm", "delete", "danger", "alert", "are you sure"],
+          marker: "New"
         },
         %{
           label: "Dialog",
@@ -729,8 +738,7 @@ defmodule SutrauiDemoWeb.Layouts do
         %{
           label: "Hover Card",
           href: "/docs/components/hover-card",
-          keywords: ["hover", "preview", "card", "tooltip"],
-          marker: "New"
+          keywords: ["hover", "preview", "card", "tooltip"]
         },
         %{
           label: "Popover",
@@ -765,8 +773,7 @@ defmodule SutrauiDemoWeb.Layouts do
         %{
           label: "Calendar",
           href: "/docs/components/calendar",
-          keywords: ["calendar", "date", "month", "day"],
-          marker: "New"
+          keywords: ["calendar", "date", "month", "day"]
         },
         %{
           label: "Marquee",
@@ -779,8 +786,7 @@ defmodule SutrauiDemoWeb.Layouts do
             "banner",
             "announcement",
             "logos"
-          ],
-          marker: "New"
+          ]
         },
         %{
           label: "Item",
@@ -795,8 +801,7 @@ defmodule SutrauiDemoWeb.Layouts do
         %{
           label: "Timeline",
           href: "/docs/components/timeline",
-          keywords: ["timeline", "activity", "events", "history"],
-          marker: "New"
+          keywords: ["timeline", "activity", "events", "history"]
         }
       ]
     },
@@ -806,16 +811,12 @@ defmodule SutrauiDemoWeb.Layouts do
         %{
           label: "Response",
           href: "/docs/components/response",
-          keywords: ["ai", "markdown", "streaming", "response", "assistant"],
-          marker: "New",
-          marker_emoji: "🔥"
+          keywords: ["ai", "markdown", "streaming", "response", "assistant"]
         },
         %{
           label: "Activity",
           href: "/docs/components/activity",
-          keywords: ["ai", "activity", "agent", "progress", "status"],
-          marker: "New",
-          marker_emoji: "🔥"
+          keywords: ["ai", "activity", "agent", "progress", "status"]
         }
       ]
     },
@@ -830,7 +831,12 @@ defmodule SutrauiDemoWeb.Layouts do
         %{
           label: "Separator",
           href: "/docs/components/separator",
-          keywords: ["divider", "hr", "line", "separator", "split"],
+          keywords: ["divider", "hr", "line", "separator", "split"]
+        },
+        %{
+          label: "Time",
+          href: "/docs/components/time",
+          keywords: ["relative", "local", "ago", "timezone", "date", "clock"],
           marker: "New"
         },
         %{
@@ -844,87 +850,29 @@ defmodule SutrauiDemoWeb.Layouts do
 
   def nav_items, do: @nav_items
 
-  def command_palette(assigns) do
-    assigns = assign(assigns, :nav_items, @nav_items)
+  @doc "The site-wide Cmd+K palette: every docs page, grouped as in the drawer."
+  def site_palette(assigns) do
+    assigns = assign(assigns, :actions, palette_actions())
 
     ~H"""
-    <.command_dialog id="cmd-palette" placeholder="Search documentation...">
-      <.command_group :for={section <- @nav_items} heading={section.group}>
-        <.command_item
-          :for={item <- section.items}
-          id={"cmd-#{item.label |> String.downcase() |> String.replace(" ", "-")}"}
-          keywords={item.keywords}
-          phx-click={JS.navigate(item.href)}
-        >
-          <.icon name="lucide-file-text" class="size-4 opacity-60" />
-          {item.label}
-        </.command_item>
-      </.command_group>
-    </.command_dialog>
-
-    <div id="cmd-k-listener" phx-hook=".CommandPalette"></div>
-
-    <script :type={Phoenix.LiveView.ColocatedHook} name=".CommandPalette">
-      export default {
-        mounted() {
-          const openPalette = () => {
-            const dialog = document.getElementById('cmd-palette');
-            if (dialog) {
-              dialog.showModal();
-              const input = dialog.querySelector('input');
-              if (input) {
-                input.focus();
-                input.value = '';
-              }
-            }
-          };
-
-          const handleKeydown = (e) => {
-            // Cmd+K (Mac) or Ctrl+K (Windows/Linux)
-            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-              e.preventDefault();
-              openPalette();
-            }
-          };
-
-          document.addEventListener('keydown', handleKeydown);
-          window.addEventListener('phx:open-command-palette', openPalette);
-
-          // Close dialog on item selection (navigation)
-          const dialog = document.getElementById('cmd-palette');
-          if (dialog) {
-            dialog.addEventListener('click', (e) => {
-              const item = e.target.closest('[role="menuitem"]');
-              if (item) {
-                dialog.close();
-              }
-            });
-
-            // Close on backdrop click
-            dialog.addEventListener('click', (e) => {
-              if (e.target === dialog) {
-                dialog.close();
-              }
-            });
-
-            // Close on Escape
-            dialog.addEventListener('keydown', (e) => {
-              if (e.key === 'Escape') {
-                dialog.close();
-              }
-            });
-          }
-
-          this.destroy = () => {
-            document.removeEventListener('keydown', handleKeydown);
-            window.removeEventListener('phx:open-command-palette', openPalette);
-          };
-        },
-        destroyed() {
-          if (this.destroy) this.destroy();
-        }
-      }
-    </script>
+    <.command_palette
+      id="site-palette"
+      actions={@actions}
+      label="Search documentation"
+      placeholder="Search documentation..."
+    />
     """
+  end
+
+  defp palette_actions do
+    for section <- @nav_items, item <- section.items do
+      [
+        id: item.href,
+        title: item.label,
+        section: section.group,
+        keywords: item.keywords,
+        navigate: item.href
+      ]
+    end
   end
 end

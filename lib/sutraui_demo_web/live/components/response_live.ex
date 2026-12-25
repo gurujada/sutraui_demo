@@ -1,46 +1,40 @@
 defmodule SutrauiDemoWeb.Components.ResponseLive do
   use SutrauiDemoWeb, :live_view
 
+  alias SutrauiDemoWeb.DemoPlayer
+
   @stream_chunks [
-    "Sutra UI keeps the rendering primitive small: ",
-    "the parent LiveView owns the stream, ",
-    "and the response renders the text safely as it arrives."
+    "Yes. Trains run every twenty minutes until midnight, ",
+    "and the last one that stops at Kew leaves at 23:52. ",
+    "After that, the N9 bus takes about forty minutes."
   ]
 
   @markdown_response """
-  The same primitive can render:
+  Two things slow this page down:
 
-  - streamed prose
-  - partial **Markdown**
-  - sanitized model output
+  1. **The count query** reads every row. Drop the total and ask for one row more instead.
+  2. The list loads each author **one at a time**.
 
   ```elixir
-  <.response value={@answer} format="markdown" streaming />
+  Repo.all(from p in Post, limit: 21, preload: :author)
   ```
+
+  With both changes the page needs two queries instead of twenty-three.
   """
 
+  @markdown_words Regex.scan(~r/\S+\s*/, @markdown_response) |> List.flatten()
+
+  @demos %{stream: @stream_chunks, reveal: @stream_chunks, markdown: @markdown_words}
+
   def mount(_params, _session, socket) do
-    socket =
-      socket
-      |> assign(page_title: "Response")
-      |> assign(:stream_run_id, nil)
-      |> assign(:reveal_run_id, nil)
-      |> assign(:markdown_run_id, nil)
-      |> assign_response_stream(:stream, 0)
-      |> assign_response_stream(:reveal, 0)
-      |> assign_response_stream(:markdown, 0)
-
-    socket =
-      if connected?(socket) do
-        socket
-        |> start_response_stream(:stream)
-        |> start_response_stream(:reveal)
-        |> start_response_stream(:markdown)
-      else
-        socket
-      end
-
-    {:ok, socket}
+    {:ok,
+     socket
+     |> assign(page_title: "Response")
+     |> DemoPlayer.init(
+       stream: {length(@stream_chunks), 550},
+       reveal: {length(@stream_chunks), 550},
+       markdown: {length(@markdown_words), 90}
+     )}
   end
 
   def render(assigns) do
@@ -48,173 +42,99 @@ defmodule SutrauiDemoWeb.Components.ResponseLive do
     <Layouts.docs flash={@flash} current_path="/docs/components/response">
       <.docs_header
         title="Response"
-        description="Render model output as plain text or streamed Markdown with MDEx-backed sanitization."
+        description="What a model answers, as text or Markdown, while it is still being written."
       />
 
       <.component_demo title="Streaming Text" code={streaming_code()}>
-        <div class="grid w-full max-w-lg gap-4">
-          <div class="rounded-lg border bg-card p-4 shadow-xs">
+        <.play_in_view demo={:stream} class="max-w-lg">
+          <p class="justify-self-end rounded-2xl rounded-br-md bg-muted px-4 py-2 text-sm">
+            Can I still get to Kew tonight?
+          </p>
+          <div class="min-h-18 sm:min-h-12">
             <.response
               id="response-stream"
-              value={@stream_value}
-              streaming={@stream_streaming}
+              value={text(@play, :stream)}
+              streaming={streaming?(@play, :stream)}
               reveal="word"
-              class="text-sm leading-7"
             />
           </div>
-          <.button type="button" size="sm" variant="outline" phx-click="replay_stream">
-            Replay
-          </.button>
-        </div>
+        </.play_in_view>
       </.component_demo>
 
       <.section_heading id="reveal">Reveal Styles</.section_heading>
       <.prose>
-        Use
         <.inline_code>reveal</.inline_code>
-        to choose how newly received text appears. The parent LiveView still
-        owns the stream and marks it done with <.inline_code>streaming={false}</.inline_code>. Reveal styles use a
-        small hook to smooth text that has already arrived.
+        chooses how new text appears: as it arrives, or smoothed by word or by letter.
       </.prose>
 
       <.component_demo title="Reveal Styles" code={reveal_code()}>
-        <div class="grid w-full max-w-lg gap-3">
-          <div class="rounded-lg border bg-card p-4 shadow-xs">
-            <p class="mb-2 text-xs font-medium text-muted-foreground">Chunk</p>
-            <.response id="response-chunk" value={@reveal_value} streaming={@reveal_streaming} />
+        <.play_in_view demo={:reveal} class="max-w-lg">
+          <div class="min-h-24 sm:min-h-17">
+            <p class="mb-1 text-xs font-medium text-muted-foreground">Chunk</p>
+            <.response
+              id="response-chunk"
+              value={text(@play, :reveal)}
+              streaming={streaming?(@play, :reveal)}
+            />
           </div>
-          <div class="rounded-lg border bg-card p-4 shadow-xs">
-            <p class="mb-2 text-xs font-medium text-muted-foreground">Word</p>
+          <div class="min-h-24 sm:min-h-17">
+            <p class="mb-1 text-xs font-medium text-muted-foreground">Word</p>
             <.response
               id="response-word"
-              value={@reveal_value}
-              streaming={@reveal_streaming}
+              value={text(@play, :reveal)}
+              streaming={streaming?(@play, :reveal)}
               reveal="word"
             />
           </div>
-          <div class="rounded-lg border bg-card p-4 shadow-xs">
-            <p class="mb-2 text-xs font-medium text-muted-foreground">Character</p>
+          <div class="min-h-24 sm:min-h-17">
+            <p class="mb-1 text-xs font-medium text-muted-foreground">Character</p>
             <.response
               id="response-character"
-              value={@reveal_value}
-              streaming={@reveal_streaming}
+              value={text(@play, :reveal)}
+              streaming={streaming?(@play, :reveal)}
               reveal="character"
             />
           </div>
-          <.button type="button" size="sm" variant="outline" phx-click="replay_reveal">
-            Replay
-          </.button>
-        </div>
+        </.play_in_view>
       </.component_demo>
 
       <.section_heading id="markdown">Markdown</.section_heading>
       <.prose>
         Set
         <.inline_code>format="markdown"</.inline_code>
-        for Markdown. Stream the value from the parent LiveView; the component
-        re-renders sanitized Markdown as each word arrives.
+        for Markdown. Half-written Markdown stays valid while it streams, and the HTML is sanitized.
       </.prose>
 
       <.component_demo title="Markdown" code={markdown_code()}>
-        <div class="grid w-full max-w-lg gap-4">
-          <div class="rounded-lg border bg-card p-4 shadow-xs">
+        <.play_in_view demo={:markdown} class="max-w-lg">
+          <p class="justify-self-end rounded-2xl rounded-br-md bg-muted px-4 py-2 text-sm">
+            Why is the posts page slow?
+          </p>
+          <div class="min-h-72 sm:min-h-54">
             <.response
               id="response-markdown"
-              value={@markdown_value}
+              value={text(@play, :markdown)}
               format="markdown"
-              streaming={@markdown_streaming}
+              streaming={streaming?(@play, :markdown)}
             />
           </div>
-          <.button type="button" size="sm" variant="outline" phx-click="replay_markdown">
-            Replay
-          </.button>
-        </div>
+        </.play_in_view>
       </.component_demo>
     </Layouts.docs>
     """
   end
 
-  def handle_info({:response_tick, kind, run_id}, socket) do
-    run_id_key = response_key(kind, :run_id)
+  defp text(play, demo),
+    do: @demos |> Map.fetch!(demo) |> Enum.take(DemoPlayer.step(play, demo)) |> Enum.join()
 
-    if socket.assigns[run_id_key] == run_id do
-      index_key = response_key(kind, :index)
-      streaming_key = response_key(kind, :streaming)
-      next_index = min(socket.assigns[index_key] + 1, length(chunks_for(kind)))
-      socket = assign_response_stream(socket, kind, next_index)
-
-      if socket.assigns[streaming_key], do: schedule_tick(kind, run_id)
-
-      {:noreply, socket}
-    else
-      {:noreply, socket}
-    end
-  end
-
-  def handle_event("replay_stream", _params, socket) do
-    {:noreply, start_response_stream(socket, :stream)}
-  end
-
-  def handle_event("replay_reveal", _params, socket) do
-    {:noreply, start_response_stream(socket, :reveal)}
-  end
-
-  def handle_event("replay_markdown", _params, socket) do
-    {:noreply, start_response_stream(socket, :markdown)}
-  end
-
-  defp start_response_stream(socket, kind) when kind in [:stream, :reveal, :markdown] do
-    run_id = System.unique_integer([:positive])
-    schedule_tick(kind, run_id)
-
-    socket
-    |> assign(response_key(kind, :run_id), run_id)
-    |> assign_response_stream(kind, 0)
-  end
-
-  defp assign_response_stream(socket, kind, index) when kind in [:stream, :reveal, :markdown] do
-    chunks = chunks_for(kind)
-
-    socket
-    |> assign(response_key(kind, :index), index)
-    |> assign(response_key(kind, :streaming), index < length(chunks))
-    |> assign(response_key(kind, :value), chunks |> Enum.take(index) |> Enum.join())
-  end
-
-  defp chunks_for(:stream), do: @stream_chunks
-  defp chunks_for(:reveal), do: @stream_chunks
-
-  defp chunks_for(:markdown) do
-    Regex.scan(~r/\S+\s*/, @markdown_response)
-    |> List.flatten()
-  end
-
-  defp response_key(:stream, :run_id), do: :stream_run_id
-  defp response_key(:stream, :index), do: :stream_index
-  defp response_key(:stream, :streaming), do: :stream_streaming
-  defp response_key(:stream, :value), do: :stream_value
-  defp response_key(:reveal, :run_id), do: :reveal_run_id
-  defp response_key(:reveal, :index), do: :reveal_index
-  defp response_key(:reveal, :streaming), do: :reveal_streaming
-  defp response_key(:reveal, :value), do: :reveal_value
-  defp response_key(:markdown, :run_id), do: :markdown_run_id
-  defp response_key(:markdown, :index), do: :markdown_index
-  defp response_key(:markdown, :streaming), do: :markdown_streaming
-  defp response_key(:markdown, :value), do: :markdown_value
-
-  defp schedule_tick(kind, run_id) do
-    Process.send_after(self(), {:response_tick, kind, run_id}, tick_delay(kind))
-  end
-
-  defp tick_delay(:markdown), do: 120
-  defp tick_delay(_kind), do: 550
+  defp streaming?(play, demo), do: not DemoPlayer.done?(play, demo)
 
   defp streaming_code do
     """
     <.response
       id="response-stream"
-      value={@stream_value}
-      streaming={@stream_streaming}
+      value={@answer}
+      streaming={@streaming}
       reveal="word"
     />\
     """
@@ -222,9 +142,9 @@ defmodule SutrauiDemoWeb.Components.ResponseLive do
 
   defp reveal_code do
     """
-    <.response value={@reveal_value} streaming={@reveal_streaming} />
-    <.response id="response-word" value={@reveal_value} streaming={@reveal_streaming} reveal="word" />
-    <.response id="response-character" value={@reveal_value} streaming={@reveal_streaming} reveal="character" />\
+    <.response value={@answer} streaming={@streaming} />
+    <.response id="response-word" value={@answer} streaming={@streaming} reveal="word" />
+    <.response id="response-character" value={@answer} streaming={@streaming} reveal="character" />\
     """
   end
 
@@ -232,9 +152,9 @@ defmodule SutrauiDemoWeb.Components.ResponseLive do
     """
     <.response
       id="response-markdown"
-      value={@markdown_value}
+      value={@answer}
       format="markdown"
-      streaming={@markdown_streaming}
+      streaming={@streaming}
     />\
     """
   end

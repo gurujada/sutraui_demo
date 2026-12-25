@@ -27,16 +27,16 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
         <div class="grid w-full gap-4">
           <.context_menu id="message-menu" trigger_class="w-full">
             <:trigger>
-              <div class="flex h-40 w-full items-center justify-center rounded-lg border-2 border-dashed border-border text-sm text-muted-foreground">
+              <div class="flex h-40 w-full items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
                 Right click here
               </div>
             </:trigger>
             <.context_menu_label>Message</.context_menu_label>
             <.context_menu_item phx-click="reply">
-              <.icon name="lucide-reply" class="size-4" /> Reply
+              <.icon name="lucide-reply" class="size-4 text-muted-foreground" /> Reply
             </.context_menu_item>
             <.context_menu_item phx-click="copy-link" phx-value-id="message-42">
-              <.icon name="lucide-copy" class="size-4" /> Copy link
+              <.icon name="lucide-copy" class="size-4 text-muted-foreground" /> Copy link
             </.context_menu_item>
             <.context_menu_separator />
             <.context_menu_item variant="destructive" phx-click="delete">
@@ -73,7 +73,7 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
       >
         <.context_menu id="editor-menu" trigger_class="w-full">
           <:trigger>
-            <div class="flex h-40 w-full items-center justify-center rounded-lg border-2 border-dashed border-border text-sm text-muted-foreground">
+            <div class="flex h-40 w-full items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
               Right click the editor
             </div>
           </:trigger>
@@ -101,7 +101,7 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
       >
         <.context_menu id="settings-menu" trigger_class="w-full">
           <:trigger>
-            <div class="flex h-40 w-full items-center justify-center rounded-lg border-2 border-dashed border-border text-sm text-muted-foreground">
+            <div class="flex h-40 w-full items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
               Right click for settings
             </div>
           </:trigger>
@@ -155,12 +155,12 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
       >
         <.context_menu id="share-menu" trigger_class="w-full">
           <:trigger>
-            <div class="flex h-40 w-full items-center justify-center rounded-lg border-2 border-dashed border-border text-sm text-muted-foreground">
+            <div class="flex h-40 w-full items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
               Right click to share
             </div>
           </:trigger>
           <.context_menu_item>
-            <.icon name="lucide-external-link" class="size-4" /> Open
+            <.icon name="lucide-external-link" class="size-4 text-muted-foreground" /> Open
           </.context_menu_item>
           <.context_menu_separator />
           <.context_menu_sub>
@@ -204,16 +204,16 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
     """
     <.context_menu id="message-menu" trigger_class="w-full">
       <:trigger>
-        <div class="flex h-40 w-full items-center justify-center rounded-lg border-2 border-dashed border-border text-sm text-muted-foreground">
+        <div class="flex h-40 w-full items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
           Right click here
         </div>
       </:trigger>
       <.context_menu_label>Message</.context_menu_label>
       <.context_menu_item phx-click="reply">
-        <.icon name="lucide-reply" class="size-4" /> Reply
+        <.icon name="lucide-reply" class="size-4 text-muted-foreground" /> Reply
       </.context_menu_item>
       <.context_menu_item phx-click="copy-link" phx-value-id="message-42">
-        <.icon name="lucide-copy" class="size-4" /> Copy link
+        <.icon name="lucide-copy" class="size-4 text-muted-foreground" /> Copy link
       </.context_menu_item>
       <.context_menu_separator />
       <.context_menu_item variant="destructive" phx-click="delete">
@@ -230,7 +230,7 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
     """
     <.context_menu id="editor-menu" trigger_class="w-full">
       <:trigger>
-        <div class="flex h-40 w-full items-center justify-center rounded-lg border-2 border-dashed border-border text-sm text-muted-foreground">
+        <div class="flex h-40 w-full items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
           Right click the editor
         </div>
       </:trigger>
@@ -247,7 +247,7 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
     """
     <.context_menu id="settings-menu" trigger_class="w-full">
       <:trigger>
-        <div class="flex h-40 w-full items-center justify-center rounded-lg border-2 border-dashed border-border text-sm text-muted-foreground">
+        <div class="flex h-40 w-full items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
           Right click for settings
         </div>
       </:trigger>
@@ -274,12 +274,12 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
     """
     <.context_menu id="share-menu" trigger_class="w-full">
       <:trigger>
-        <div class="flex h-40 w-full items-center justify-center rounded-lg border-2 border-dashed border-border text-sm text-muted-foreground">
+        <div class="flex h-40 w-full items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
           Right click to share
         </div>
       </:trigger>
       <.context_menu_item>
-        <.icon name="lucide-external-link" class="size-4" /> Open
+        <.icon name="lucide-external-link" class="size-4 text-muted-foreground" /> Open
       </.context_menu_item>
       <.context_menu_separator />
       <.context_menu_sub>

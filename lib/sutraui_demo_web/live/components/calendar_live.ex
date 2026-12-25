@@ -35,9 +35,8 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
 
       <.section_heading id="date-picker-composition">Date Picker Composition</.section_heading>
       <.prose>
-        Calendar is the grid primitive. Pair it with
-        <.inline_code>popover</.inline_code>
-        and a hidden form input when you need a date-picker field.
+        For a form field use the
+        <.text_link navigate="/docs/components/date-picker" label="Date Picker" />. This is the same idea by hand, with a popover.
       </.prose>
 
       <.component_demo
@@ -212,32 +211,17 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
       <.section_heading id="notes">Notes</.section_heading>
       <.list>
         <.list_item>
-          The parent LiveView owns date state. Click a selected date again to
-          clear it, or keep the date selected in your event handler.
-        </.list_item>
-        <.list_item>
-          Use
+          Your LiveView owns the date and the month.
           <.inline_code>select_event</.inline_code>
-          for date clicks and
+          gets <.inline_code>date</.inline_code>;
           <.inline_code>nav_event</.inline_code>
-          for month navigation. For year jumps, render your own controls
-          around the calendar and assign
+          gets
           <.inline_code>year</.inline_code>
-          /
-          <.inline_code>month</.inline_code>
-          from the parent LiveView.
+          and <.inline_code>month</.inline_code>.
         </.list_item>
         <.list_item>
-          Each day is a native
-          <.inline_code>&lt;button&gt;</.inline_code>
-          — keyboard-focusable and operable. The grid uses
-          <.inline_code>role="grid"</.inline_code>
-          with <.inline_code>role="gridcell"</.inline_code>.
-        </.list_item>
-        <.list_item>
-          Days outside the displayed month are visually muted and marked with
-          <.inline_code>data-outside</.inline_code>
-          — they still render so the grid stays rectangular.
+          To let people pick a date in a form, use the
+          <.text_link navigate="/docs/components/date-picker" label="Date Picker" />.
         </.list_item>
       </.list>
     </Layouts.docs>

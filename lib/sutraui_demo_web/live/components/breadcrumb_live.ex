@@ -61,25 +61,6 @@ defmodule SutrauiDemoWeb.Components.BreadcrumbLive do
           <:item>Repository</:item>
         </.breadcrumb>
       </.component_demo>
-
-      <.section_heading id="accessibility">Accessibility</.section_heading>
-      <.prose>
-        The breadcrumb component includes proper ARIA attributes for accessibility:
-      </.prose>
-      <ul class="list-disc list-inside space-y-1 text-sm" style="color: var(--fg-secondary);">
-        <li>
-          Uses semantic
-          <.inline_code>&lt;nav&gt;</.inline_code>
-          element with
-          <.inline_code>aria-label="Breadcrumb"</.inline_code>
-        </li>
-        <li>Uses ordered list for semantic structure</li>
-        <li>
-          Current page marked with
-          <.inline_code>aria-current="page"</.inline_code>
-        </li>
-        <li>Separator icons hidden from screen readers</li>
-      </ul>
     </Layouts.docs>
     """
   end

@@ -157,7 +157,7 @@ defmodule SutrauiDemoWeb.Docs.InstallationLive do
     # mix.exs
     def deps do
       [
-        {:sutra_ui, "~> 0.4.0"}
+        {:sutra_ui, "~> 0.5.0"}
       ]
     end\
     """
@@ -174,7 +174,7 @@ defmodule SutrauiDemoWeb.Docs.InstallationLive do
     """
     def deps do
       [
-        {:sutra_ui, "~> 0.4.0"}
+        {:sutra_ui, "~> 0.5.0"}
       ]
     end\
     """

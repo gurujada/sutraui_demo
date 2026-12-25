@@ -147,23 +147,6 @@ defmodule SutrauiDemoWeb.Components.DropdownMenuLive do
           <.dropdown_item>Settings</.dropdown_item>
         </.dropdown_menu>
       </.component_demo>
-
-      <.section_heading id="notes">Usage Notes</.section_heading>
-      <.list>
-        <.list_item>
-          Full keyboard navigation: Arrow Up/Down to navigate, Enter/Space to activate, Escape to close.
-        </.list_item>
-        <.list_item>
-          Auto-closes when clicking outside or selecting an item.
-        </.list_item>
-        <.list_item>
-          Use
-          <.inline_code>side</.inline_code>
-          and
-          <.inline_code>align</.inline_code>
-          props to control positioning.
-        </.list_item>
-      </.list>
     </Layouts.docs>
     """
   end

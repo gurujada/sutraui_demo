@@ -5,7 +5,7 @@ defmodule SutrauiDemoWeb.NotFoundHTML do
     assigns = Map.merge(%{flash: %{}, path: nil}, assigns)
 
     ~H"""
-    <Layouts.app flash={@flash}>
+    <Layouts.app flash={@flash} live={false}>
       <section class="min-h-[calc(100vh-4rem)] px-6 py-24">
         <div class="mx-auto max-w-2xl">
           <p class="section-label">404</p>

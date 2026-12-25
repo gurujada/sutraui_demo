@@ -73,16 +73,12 @@ defmodule SutrauiDemoWeb.Components.SelectLive do
         </div>
       </.component_demo>
 
-      <.section_heading id="notes">Usage Notes</.section_heading>
+      <.section_heading id="notes">Notes</.section_heading>
       <.list>
         <.list_item>
-          The select component uses the WAI-ARIA combobox pattern for accessibility.
-        </.list_item>
-        <.list_item>
-          Full keyboard navigation: Arrow keys to navigate, Enter/Space to select, Escape to close.
-        </.list_item>
-        <.list_item>
-          A hidden input is rendered for form compatibility.
+          It is a real
+          <.inline_code>&lt;select&gt;</.inline_code>
+          underneath: it submits and validates like one, and works without JavaScript.
         </.list_item>
       </.list>
     </Layouts.docs>

@@ -265,31 +265,6 @@ defmodule SutrauiDemoWeb.Components.DrawerLive do
         language="javascript"
         filename="Programmatic Control"
       />
-
-      <.section_heading id="accessibility">Accessibility</.section_heading>
-      <.prose>
-        The drawer component includes comprehensive accessibility features:
-      </.prose>
-      <ul class="list-disc list-inside space-y-1 text-sm" style="color: var(--fg-secondary);">
-        <li>
-          Uses semantic
-          <.inline_code>&lt;aside&gt;</.inline_code>
-          and
-          <.inline_code>&lt;nav&gt;</.inline_code>
-          elements
-        </li>
-        <li>Proper ARIA labels and aria-hidden state</li>
-        <li>
-          Sets
-          <.inline_code>inert</.inline_code>
-          attribute when closed to prevent keyboard navigation
-        </li>
-        <li>
-          Active page links marked with
-          <.inline_code>aria-current="page"</.inline_code>
-        </li>
-        <li>Click outside to close functionality</li>
-      </ul>
     </Layouts.docs>
     """
   end
