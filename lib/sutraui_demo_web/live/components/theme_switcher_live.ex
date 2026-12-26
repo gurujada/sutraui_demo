@@ -99,12 +99,10 @@ defmodule SutrauiDemoWeb.Components.ThemeSwitcherLive do
 
       <.section_heading id="setup">Setup</.section_heading>
       <.prose>
-        Add this script to your root layout's
-        <.inline_code>&lt;head&gt;</.inline_code>
-        to prevent flash of unstyled content and enable theme persistence.
+        Once, in the root layout. It sets the theme before the first paint and remembers the choice.
       </.prose>
 
-      <.code_block language="html" code={setup_code()} />
+      <.code_block language="heex" code={setup_code()} />
 
       <.section_heading id="how-it-works">How It Works</.section_heading>
       <.list>
@@ -158,23 +156,9 @@ defmodule SutrauiDemoWeb.Components.ThemeSwitcherLive do
 
   defp setup_code do
     """
-    <script>
-      (function() {
-        const theme = localStorage.getItem('sutra-ui:theme') ||
-          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        if (theme === 'dark') document.documentElement.classList.add('dark');
-        
-        window.addEventListener('sutra-ui:set-theme', (e) => {
-          const newTheme = e.detail?.theme;
-          if (newTheme === 'dark') {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
-          localStorage.setItem('sutra-ui:theme', newTheme);
-        });
-      })();
-    </script>\
+    <head>
+      <SutraUI.ThemeSwitcher.theme_script />
+    </head>\
     """
   end
 end

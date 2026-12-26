@@ -13,6 +13,9 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
       |> assign(:picker_selected, nil)
       |> assign(:picker_year, today.year)
       |> assign(:picker_month, today.month)
+      |> assign(:rules_selected, nil)
+      |> assign(:rules_year, Date.utc_today().year)
+      |> assign(:rules_month, Date.utc_today().month)
       |> assign(:range_start, nil)
       |> assign(:range_end, nil)
       |> assign(:range_year, Date.utc_today().year)
@@ -191,20 +194,23 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
         </div>
       </.component_demo>
 
-      <.section_heading id="disabled-dates">Disabled Dates</.section_heading>
+      <.section_heading id="rules">Rules</.section_heading>
       <.prose>
-        Pass a list of
-        <.inline_code>Date</.inline_code>
-        structs or ISO strings to
-        <.inline_code>disabled_dates</.inline_code>
-        . Disabled dates can't be clicked and render with reduced opacity.
+        <.inline_code>rules</.inline_code>
+        says which days can be chosen: the same
+        <.inline_code>SutraUI.DateRules</.inline_code>
+        that checks the date on the server. For a few single days there is <.inline_code>disabled_dates</.inline_code>.
       </.prose>
 
-      <.component_demo title="Disabled Dates" code={disabled_code()}>
+      <.component_demo title="Weekdays, From Today" code={disabled_code()}>
         <.calendar
-          year={2026}
-          month={6}
-          disabled_dates={[~D[2026-06-08], ~D[2026-06-09], ~D[2026-06-18], ~D[2026-06-25]]}
+          id="rules-calendar"
+          year={@rules_year}
+          month={@rules_month}
+          selected={@rules_selected}
+          rules={[min: :today, disabled_weekdays: [6, 7]]}
+          select_event="select_rules_date"
+          nav_event="nav_rules_month"
         />
       </.component_demo>
 
@@ -282,6 +288,14 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
   def handle_event("nav_picker_month", params, socket) do
     {year, month} = nav_params(params)
     {:noreply, assign(socket, picker_year: year, picker_month: month)}
+  end
+
+  def handle_event("select_rules_date", %{"date" => date}, socket),
+    do: {:noreply, assign(socket, rules_selected: date)}
+
+  def handle_event("nav_rules_month", params, socket) do
+    {year, month} = nav_params(params)
+    {:noreply, assign(socket, rules_year: year, rules_month: month)}
   end
 
   def handle_event("nav_range_month", params, socket) do
@@ -391,9 +405,13 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
   defp disabled_code do
     """
     <.calendar
-      year={2026}
-      month={6}
-      disabled_dates={[~D[2026-06-08], ~D[2026-06-09], ~D[2026-06-18], ~D[2026-06-25]]}
+      id="visit"
+      year={@year}
+      month={@month}
+      selected={@selected}
+      rules={[min: :today, disabled_weekdays: [6, 7]]}
+      select_event="pick"
+      nav_event="turn"
     />\
     """
   end
