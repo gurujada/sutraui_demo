@@ -513,16 +513,19 @@ defmodule SutrauiDemoWeb.Layouts do
       items: [
         %{
           label: "Introduction",
+          icon: "lucide-book-open",
           href: "/docs",
           keywords: ["intro", "overview", "about", "start"]
         },
         %{
           label: "Installation",
+          icon: "lucide-download",
           href: "/docs/installation",
           keywords: ["setup", "install", "config", "getting started"]
         },
         %{
           label: "Theming",
+          icon: "lucide-palette",
           href: "/docs/theming",
           keywords: ["theme", "colors", "dark mode", "light mode", "customize"]
         }
@@ -533,84 +536,100 @@ defmodule SutrauiDemoWeb.Layouts do
       items: [
         %{
           label: "Checkbox",
+          icon: "lucide-square-check",
           href: "/docs/components/checkbox",
           keywords: ["check", "tick", "toggle", "boolean"]
         },
         %{
           label: "Input",
+          icon: "lucide-text-cursor-input",
           href: "/docs/components/input",
           keywords: ["text", "field", "form", "textbox"]
         },
         %{
           label: "Date Picker",
+          icon: "lucide-calendar-days",
           href: "/docs/components/date-picker",
           keywords: ["date", "time", "range", "datetime", "calendar", "picker"],
           marker: "New"
         },
         %{
           label: "Input OTP",
+          icon: "lucide-rectangle-ellipsis",
           href: "/docs/components/input-otp",
           keywords: ["otp", "pin", "mfa", "verification", "code"]
         },
         %{
           label: "File Upload",
+          icon: "lucide-upload",
           href: "/docs/components/file-upload",
           keywords: ["upload", "file", "dropzone", "phoenix", "allow_upload"]
         },
         %{
           label: "Input Group",
+          icon: "lucide-group",
           href: "/docs/components/input-group",
           keywords: ["prefix", "suffix", "addon", "icon"]
         },
         %{
           label: "Form Guard",
+          icon: "lucide-shield-check",
           href: "/docs/components/form-guard",
           keywords: ["unsaved", "error", "leave", "focus"],
           marker: "New"
         },
         %{
           label: "Label",
+          icon: "lucide-tag",
           href: "/docs/components/label",
           keywords: ["form", "input", "text", "accessibility"]
         },
         %{
           label: "Live Select",
+          icon: "lucide-list-filter",
           href: "/docs/components/live-select",
           keywords: ["search", "autocomplete", "tags", "multi-select", "combobox"]
         },
         %{
           label: "Radio Group",
+          icon: "lucide-circle-dot",
           href: "/docs/components/radio-group",
           keywords: ["radio", "option", "choice", "single"]
         },
         %{
           label: "Range Slider",
+          icon: "lucide-sliders-horizontal",
           href: "/docs/components/range-slider",
           keywords: ["range", "dual", "min", "max", "filter"]
         },
         %{
           label: "Rows For",
+          icon: "lucide-list-plus",
           href: "/docs/components/rows-for",
           keywords: ["inputs_for", "nested", "repeat", "sort", "lines"],
           marker: "New"
         },
         %{
           label: "Select",
+          icon: "lucide-chevrons-up-down",
           href: "/docs/components/select",
           keywords: ["dropdown", "picker", "choice", "option"]
         },
         %{
           label: "Slider",
+          icon: "lucide-settings-2",
           href: "/docs/components/slider",
           keywords: ["range", "value", "number", "adjust"]
         },
         %{
           label: "Switch",
+          icon: "lucide-toggle-right",
           href: "/docs/components/switch",
           keywords: ["toggle", "on", "off", "boolean"]
         },
         %{
           label: "Textarea",
+          icon: "lucide-text-align-start",
           href: "/docs/components/textarea",
           keywords: ["text", "multiline", "paragraph", "long"]
         }
@@ -621,16 +640,19 @@ defmodule SutrauiDemoWeb.Layouts do
       items: [
         %{
           label: "Button",
+          icon: "lucide-mouse-pointer-click",
           href: "/docs/components/button",
           keywords: ["btn", "click", "action", "submit"]
         },
         %{
           label: "Context Menu",
+          icon: "lucide-square-mouse-pointer",
           href: "/docs/components/context-menu",
           keywords: ["right click", "context", "menu", "actions"]
         },
         %{
           label: "Dropdown Menu",
+          icon: "lucide-square-chevron-down",
           href: "/docs/components/dropdown-menu",
           keywords: ["menu", "context", "actions", "popover"]
         }
@@ -641,27 +663,37 @@ defmodule SutrauiDemoWeb.Layouts do
       items: [
         %{
           label: "Accordion",
+          icon: "lucide-list-collapse",
           href: "/docs/components/accordion",
           keywords: ["collapse", "expand", "faq", "sections", "disclosure"]
         },
-        %{label: "Card", href: "/docs/components/card", keywords: ["container", "box", "panel"]},
+        %{
+          label: "Card",
+          icon: "lucide-credit-card",
+          href: "/docs/components/card",
+          keywords: ["container", "box", "panel"]
+        },
         %{
           label: "Header",
+          icon: "lucide-heading",
           href: "/docs/components/header",
           keywords: ["page", "title", "subtitle", "actions"]
         },
         %{
           label: "Stepper",
+          icon: "lucide-list-ordered",
           href: "/docs/components/stepper",
           keywords: ["steps", "wizard", "form", "checkout", "onboarding"]
         },
         %{
           label: "Tabs",
+          icon: "lucide-folder",
           href: "/docs/components/tabs",
           keywords: ["tab", "panel", "switch", "navigation"]
         },
         %{
           label: "Tree View",
+          icon: "lucide-folder-tree",
           href: "/docs/components/tree-view",
           keywords: ["tree", "files", "hierarchy", "nested", "folders"]
         }
@@ -672,21 +704,25 @@ defmodule SutrauiDemoWeb.Layouts do
       items: [
         %{
           label: "Breadcrumb",
+          icon: "lucide-chevrons-right",
           href: "/docs/components/breadcrumb",
           keywords: ["navigation", "path", "hierarchy", "trail", "links"]
         },
         %{
           label: "Pagination",
+          icon: "lucide-arrow-left-right",
           href: "/docs/components/pagination",
           keywords: ["pages", "page", "next", "previous", "navigation"]
         },
         %{
           label: "Drawer",
+          icon: "lucide-panel-left",
           href: "/docs/components/drawer",
           keywords: ["navigation", "menu", "drawer", "panel", "collapsible"]
         },
         %{
           label: "Tab Nav",
+          icon: "lucide-panels-top-left",
           href: "/docs/components/tab-nav",
           keywords: [
             "tabs",
@@ -705,47 +741,56 @@ defmodule SutrauiDemoWeb.Layouts do
       items: [
         %{
           label: "Alert",
+          icon: "lucide-triangle-alert",
           href: "/docs/components/alert",
           keywords: ["warning", "error", "info", "message", "banner"]
         },
         %{
           label: "Async",
+          icon: "lucide-refresh-cw",
           href: "/docs/components/async",
           keywords: ["assign_async", "loading", "retry", "failed"],
           marker: "New"
         },
         %{
           label: "Empty",
+          icon: "lucide-inbox",
           href: "/docs/components/empty",
           keywords: ["empty state", "placeholder", "no data", "blank"]
         },
         %{
           label: "Flash",
+          icon: "lucide-zap",
           href: "/docs/components/flash",
           keywords: ["notification", "message", "alert", "feedback"]
         },
         %{
           label: "Loading State",
+          icon: "lucide-hourglass",
           href: "/docs/components/loading-state",
           keywords: ["loading", "spinner", "wait", "fetch"]
         },
         %{
           label: "Progress",
+          icon: "lucide-chart-no-axes-gantt",
           href: "/docs/components/progress",
           keywords: ["progress bar", "loading", "percentage", "completion"]
         },
         %{
           label: "Skeleton",
+          icon: "lucide-rows-3",
           href: "/docs/components/skeleton",
           keywords: ["loading", "placeholder", "shimmer", "content loader"]
         },
         %{
           label: "Spinner",
+          icon: "lucide-loader",
           href: "/docs/components/spinner",
           keywords: ["loading", "loader", "spin", "waiting"]
         },
         %{
           label: "Toast",
+          icon: "lucide-bell",
           href: "/docs/components/toast",
           keywords: ["notification", "message", "alert", "snackbar"]
         }
@@ -756,38 +801,45 @@ defmodule SutrauiDemoWeb.Layouts do
       items: [
         %{
           label: "Command Menu",
+          icon: "lucide-square-terminal",
           href: "/docs/components/command",
           keywords: ["command", "menu", "search", "filter", "list", "keyboard"]
         },
         %{
           label: "Command Palette",
+          icon: "lucide-command",
           href: "/docs/components/command-palette",
           keywords: ["palette", "cmdk", "spotlight", "shortcut", "search", "actions"],
           marker: "New"
         },
         %{
           label: "Confirm",
+          icon: "lucide-circle-question-mark",
           href: "/docs/components/confirm",
           keywords: ["confirm", "delete", "danger", "alert", "are you sure"],
           marker: "New"
         },
         %{
           label: "Dialog",
+          icon: "lucide-app-window",
           href: "/docs/components/dialog",
           keywords: ["modal", "popup", "overlay", "alert"]
         },
         %{
           label: "Hover Card",
+          icon: "lucide-id-card",
           href: "/docs/components/hover-card",
           keywords: ["hover", "preview", "card", "tooltip"]
         },
         %{
           label: "Popover",
+          icon: "lucide-message-square",
           href: "/docs/components/popover",
           keywords: ["popup", "dropdown", "floating", "overlay"]
         },
         %{
           label: "Tooltip",
+          icon: "lucide-info",
           href: "/docs/components/tooltip",
           keywords: ["hint", "hover", "info", "help"]
         }
@@ -798,26 +850,31 @@ defmodule SutrauiDemoWeb.Layouts do
       items: [
         %{
           label: "Avatar",
+          icon: "lucide-circle-user",
           href: "/docs/components/avatar",
           keywords: ["user", "profile", "image", "initials", "picture"]
         },
         %{
           label: "Badge",
+          icon: "lucide-badge-check",
           href: "/docs/components/badge",
           keywords: ["tag", "label", "status", "indicator"]
         },
         %{
           label: "Carousel",
+          icon: "lucide-gallery-horizontal",
           href: "/docs/components/carousel",
           keywords: ["slider", "slideshow", "gallery", "scroll", "snap"]
         },
         %{
           label: "Calendar",
+          icon: "lucide-calendar",
           href: "/docs/components/calendar",
           keywords: ["calendar", "date", "month", "day"]
         },
         %{
           label: "Marquee",
+          icon: "lucide-move-horizontal",
           href: "/docs/components/marquee",
           keywords: [
             "marquee",
@@ -831,22 +888,26 @@ defmodule SutrauiDemoWeb.Layouts do
         },
         %{
           label: "Item",
+          icon: "lucide-list",
           href: "/docs/components/item",
           keywords: ["list", "row", "card", "leading", "trailing"]
         },
         %{
           label: "Table",
+          icon: "lucide-table",
           href: "/docs/components/table",
           keywords: ["data", "grid", "list", "rows"]
         },
         %{
           label: "LiveTable",
+          icon: "lucide-table-properties",
           href: "https://livetable.gurujada.com",
           keywords: ["table", "sort", "filter", "search", "paginate", "export", "csv"],
           external: true
         },
         %{
           label: "Timeline",
+          icon: "lucide-history",
           href: "/docs/components/timeline",
           keywords: ["timeline", "activity", "events", "history"]
         }
@@ -857,17 +918,20 @@ defmodule SutrauiDemoWeb.Layouts do
       items: [
         %{
           label: "Chat",
+          icon: "lucide-messages-square",
           href: "/docs/components/chat",
           keywords: ["ai", "message", "conversation", "composer"],
           marker: "New"
         },
         %{
           label: "Response",
+          icon: "lucide-sparkles",
           href: "/docs/components/response",
           keywords: ["ai", "markdown", "streaming", "response", "assistant"]
         },
         %{
           label: "Activity",
+          icon: "lucide-activity",
           href: "/docs/components/activity",
           keywords: ["ai", "activity", "agent", "progress", "status"]
         }
@@ -878,22 +942,26 @@ defmodule SutrauiDemoWeb.Layouts do
       items: [
         %{
           label: "Kbd",
+          icon: "lucide-keyboard",
           href: "/docs/components/kbd",
           keywords: ["keyboard", "shortcut", "key", "hotkey", "keybinding"]
         },
         %{
           label: "Separator",
+          icon: "lucide-minus",
           href: "/docs/components/separator",
           keywords: ["divider", "hr", "line", "separator", "split"]
         },
         %{
           label: "Time",
+          icon: "lucide-clock",
           href: "/docs/components/time",
           keywords: ["relative", "local", "ago", "timezone", "date", "clock"],
           marker: "New"
         },
         %{
           label: "Theme Switcher",
+          icon: "lucide-sun-moon",
           href: "/docs/components/theme-switcher",
           keywords: ["theme", "dark", "light", "toggle", "mode"]
         }
@@ -922,6 +990,7 @@ defmodule SutrauiDemoWeb.Layouts do
       [
         id: item.href,
         title: item.label,
+        icon: item.icon <> " size-4",
         section: section.group,
         keywords: item.keywords
       ] ++

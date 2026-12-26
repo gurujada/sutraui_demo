@@ -67,6 +67,7 @@ defmodule SutrauiDemoWeb.Components.RangeSliderLive do
         </div>
       </.component_demo>
       <.prose>
+        A mark is always where a handle can stand. Press one to bring the nearest handle.
         <.inline_code>pips</.inline_code>
         also takes <.inline_code>{~s|%{mode: :count, count: 3}|}</.inline_code>,
         <.inline_code>{~s|%{mode: :values, values: [0, 5]}|}</.inline_code>

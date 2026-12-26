@@ -8,8 +8,8 @@ defmodule SutrauiDemoWeb.ChatLiveTest do
     %{view: view}
   end
 
-  test "an answer shows what it answers", %{view: view} do
-    view |> element("#team-t2 button", "Answer") |> render_click()
+  test "a reply shows what it replies to", %{view: view} do
+    view |> element("#team-t2 button", "Reply") |> render_click()
     assert has_element?(view, "#team-composer .chat-context", "Two came back")
 
     view |> form("#team-composer", %{message: "On it"}) |> render_submit()

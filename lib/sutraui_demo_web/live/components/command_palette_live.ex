@@ -34,7 +34,9 @@ defmodule SutrauiDemoWeb.Components.CommandPaletteLive do
       <.section_heading id="actions">Actions</.section_heading>
       <.prose>
         Actions come from one module, read for each person, so nobody sees what they may not do.
-        An action goes to a page, pushes an event, copies text or runs on the server.
+        An action goes to a page, pushes an event, copies text or runs on the server. Its
+        <.inline_code>icon</.inline_code>
+        is a class, of whichever icons your app has.
       </.prose>
       <.code_block language="elixir" code={actions_code()} />
 
@@ -66,8 +68,21 @@ defmodule SutrauiDemoWeb.Components.CommandPaletteLive do
       @impl true
       def actions(_socket) do
         [
-          Action.new(id: "home", title: "Go home", section: "Go to", shortcut: "g h", navigate: "/"),
-          Action.new(id: "invite", title: "Invite someone", section: "Team", event: "invite")
+          Action.new(
+            id: "home",
+            title: "Go home",
+            icon: "lucide-house size-4",
+            section: "Go to",
+            shortcut: "g h",
+            navigate: "/"
+          ),
+          Action.new(
+            id: "invite",
+            title: "Invite someone",
+            icon: "lucide-user-plus size-4",
+            section: "Team",
+            event: "invite"
+          )
         ]
       end
     end

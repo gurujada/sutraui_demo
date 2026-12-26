@@ -44,7 +44,6 @@ defmodule SutrauiDemoWeb.Components.CommandLive do
 
       <.section_heading id="command-dialog">Command Dialog</.section_heading>
       <.prose>
-        Use
         <.inline_code>.command_dialog</.inline_code>
         is the same menu inside a
         <.text_link navigate="/docs/components/dialog" label="Dialog" />, with the search box
@@ -71,7 +70,10 @@ defmodule SutrauiDemoWeb.Components.CommandLive do
                 |> SutraUI.Command.hide_command_dialog("demo-command-dialog")
               }
             >
-              {name}
+              <.avatar
+                initials={name |> String.split() |> Enum.map_join(&String.first/1)}
+                class="size-6 text-[0.625rem]"
+              /> {name}
             </.command_item>
           </.command_group>
         </.command_dialog>
@@ -101,11 +103,17 @@ defmodule SutrauiDemoWeb.Components.CommandLive do
           <.icon name="lucide-calendar" class="size-4 text-muted-foreground" />
           Calendar
         </.command_item>
-        <.command_item id="search">Search</.command_item>
+        <.command_item id="emoji">
+          <.icon name="lucide-smile" class="size-4 text-muted-foreground" />
+          Search Emoji
+        </.command_item>
       </.command_group>
       <.command_separator />
       <.command_group heading="Settings">
-        <.command_item id="profile">Profile</.command_item>
+        <.command_item id="profile">
+          <.icon name="lucide-user" class="size-4 text-muted-foreground" />
+          Profile
+        </.command_item>
       </.command_group>
     </.command>\
     """
@@ -118,6 +126,7 @@ defmodule SutrauiDemoWeb.Components.CommandLive do
     <.command_dialog id="assign" placeholder="Search people...">
       <.command_group heading="Team">
         <.command_item :for={p <- @people} id={p.id} phx-click="assign" phx-value-id={p.id}>
+          <.avatar initials={p.initials} class="size-6" />
           {p.name}
         </.command_item>
       </.command_group>
@@ -128,6 +137,7 @@ defmodule SutrauiDemoWeb.Components.CommandLive do
   defp keywords_code do
     """
     <.command_item id="settings" keywords={["preferences", "config", "options"]}>
+      <.icon name="lucide-settings" class="size-4 text-muted-foreground" />
       Settings
     </.command_item>
 

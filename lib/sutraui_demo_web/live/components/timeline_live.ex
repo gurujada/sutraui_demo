@@ -1,6 +1,12 @@
 defmodule SutrauiDemoWeb.Components.TimelineLive do
   use SutrauiDemoWeb, :live_view
 
+  @faces %{
+    "alex" => "photo-1472099645785-5658abf4ff4e",
+    "sarah" => "photo-1494790108377-be9c29b29330",
+    "mike" => "photo-1507003211169-0a1dd7228f2d"
+  }
+
   def mount(_params, _session, socket) do
     {:ok, assign(socket, page_title: "Timeline")}
   end
@@ -8,198 +14,77 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
   def render(assigns) do
     ~H"""
     <Layouts.docs flash={@flash} current_path="/docs/components/timeline">
-      <.docs_header
-        title="Timeline"
-        description="What happened, one under the other."
-      />
+      <.docs_header title="Timeline" description="What happened, and when." />
 
       <.component_demo title="Basic" code={basic_code()}>
-        <div class="w-full max-w-md">
-          <.timeline>
-            <:item time="2 hours ago">
-              <h4>Deployed v2.4</h4>
-              <p>Pushed to production, all checks green.</p>
-            </:item>
-            <:item time="4 hours ago">
-              <h4>Merged PR #342</h4>
-              <p>Refactored auth module for better testability.</p>
-            </:item>
-            <:item time="Yesterday">
-              <h4>Draft saved</h4>
-              <p>Auto-save captured the latest edits.</p>
-            </:item>
-          </.timeline>
-        </div>
+        <.timeline class="w-full max-w-md">
+          <:item time="2 hours ago" current>
+            <h4>Version 2.4 is out</h4>
+            <p>Faster search, and drafts that save themselves.</p>
+          </:item>
+          <:item time="Tuesday">
+            <h4>Passed review</h4>
+            <p>Two small changes to the empty states.</p>
+          </:item>
+          <:item time="12 Dec">
+            <h4>Work began</h4>
+          </:item>
+        </.timeline>
       </.component_demo>
+      <.list>
+        <.list_item>
+          <.inline_code>current</.inline_code>
+          fills the marker of the one that is now.
+        </.list_item>
+      </.list>
 
-      <.section_heading id="icons">Icon Markers</.section_heading>
+      <.section_heading id="icons">Icons</.section_heading>
       <.prose>
         The
         <.inline_code>:marker</.inline_code>
-        slot gets each item's attributes, so it can draw the item's
-        <.inline_code>icon</.inline_code>
-        with your own icon component.
+        slot draws every marker, and reads the item's <.inline_code>icon</.inline_code>.
       </.prose>
 
-      <.component_demo title="Icon Markers" code={icons_code()}>
-        <div class="w-full max-w-md">
-          <.timeline>
-            <:marker :let={item}>
-              <span class="timeline-marker-icon"><.icon name={item.icon} class="size-3.5" /></span>
-            </:marker>
-            <:item time="2 hours ago" icon="lucide-rocket">
-              <h4>Deployed v2.4</h4>
-              <p>Pushed to production, all checks green.</p>
-            </:item>
-            <:item time="Yesterday" icon="lucide-pencil">
-              <h4>Draft saved</h4>
-            </:item>
-            <:item time="3 days ago" icon="lucide-check">
-              <h4>Tests passing</h4>
-              <p>All component checks are green on CI.</p>
-            </:item>
-          </.timeline>
-        </div>
+      <.component_demo title="Icons" code={icons_code()}>
+        <.timeline class="w-full max-w-md">
+          <:marker :let={item}>
+            <span class="timeline-marker-icon"><.icon name={item.icon} class="size-3.5" /></span>
+          </:marker>
+          <:item time="09:12" icon="lucide-truck" current>
+            <h4>Out for delivery</h4>
+            <p>With Ravi, between 11:00 and 13:00.</p>
+          </:item>
+          <:item time="06:40" icon="lucide-warehouse">
+            <h4>Arrived in Hyderabad</h4>
+          </:item>
+          <:item time="Yesterday" icon="lucide-package">
+            <h4>Packed</h4>
+            <p>Two parcels, 1.4 kg.</p>
+          </:item>
+        </.timeline>
       </.component_demo>
 
-      <.section_heading id="custom-markers">Custom Markers</.section_heading>
+      <.section_heading id="people">People</.section_heading>
       <.prose>
-        Use the
-        <.inline_code>:marker</.inline_code>
-        slot when the marker itself needs custom markup, animation, or status
-        styling.
+        An avatar can be the marker. What is beside it is your own markup.
       </.prose>
 
-      <.component_demo title="Custom Markers" code={markers_code()}>
-        <div class="w-full max-w-md">
-          <.timeline>
-            <:marker>
-              <span class="timeline-marker-icon">
-                <span class="size-2 rounded-full bg-primary animate-pulse"></span>
-              </span>
-            </:marker>
-            <:item time="Now">
-              <h4>Deploy running</h4>
-              <p>Release job is currently publishing assets.</p>
-            </:item>
-            <:item time="5 min ago">
-              <h4>Build started</h4>
-              <p>CI picked up the latest commit.</p>
-            </:item>
-          </.timeline>
-        </div>
-      </.component_demo>
-
-      <.section_heading id="activity">Activity Items</.section_heading>
-      <.prose>
-        Put avatars, badges, links, or any other markup inside the
-        <.inline_code>:item</.inline_code>
-        slot. The timeline keeps the marker and connector consistent while your
-        content owns the event layout.
-      </.prose>
-
-      <.component_demo title="Activity Items" code={activity_code()}>
-        <div class="w-full max-w-md">
-          <.timeline>
-            <:item time="12 min ago">
-              <div class="flex items-start gap-2.5">
-                <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                  A
-                </span>
-                <p><strong>Alex</strong> created a new project</p>
-              </div>
-            </:item>
-            <:item time="1 hour ago">
-              <div class="flex items-start gap-2.5">
-                <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-secondary-foreground">
-                  S
-                </span>
-                <div>
-                  <p><strong>Sarah</strong> left a comment</p>
-                  <div class="mt-2 rounded-md border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
-                    Looks good. The empty state copy feels much clearer now.
-                  </div>
-                </div>
-              </div>
-            </:item>
-            <:item time="3 hours ago">
-              <div class="flex items-start gap-2.5">
-                <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-destructive text-xs font-bold text-destructive-foreground">
-                  M
-                </span>
-                <p><strong>Mike</strong> merged PR #342</p>
-              </div>
-            </:item>
-          </.timeline>
-        </div>
-      </.component_demo>
-
-      <.section_heading id="rich-content">Rich Content</.section_heading>
-      <.prose>
-        Drop avatars, links, cards, or any markup into each
-        <.inline_code>:item</.inline_code>
-        slot. The timeline provides the chrome — you own the content.
-      </.prose>
-
-      <.component_demo title="Activity Feed" code={feed_code()}>
-        <div class="w-full max-w-lg">
-          <.timeline>
-            <:item time="12 min ago">
-              <div class="flex items-start gap-3">
-                <img
-                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&crop=face"
-                  alt=""
-                  class="size-6 rounded-full"
-                />
-                <div>
-                  <p class="text-sm">
-                    <strong>Alex Morgan</strong>
-                    created
-                    <a href="#" class="font-medium text-primary hover:underline">Design System</a>
-                  </p>
-                  <p class="text-sm text-muted-foreground">Added the initial component checklist.</p>
-                </div>
-              </div>
-            </:item>
-            <:item time="1 hour ago">
-              <div class="flex items-start gap-3">
-                <img
-                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&crop=face"
-                  alt=""
-                  class="size-6 rounded-full"
-                />
-                <div>
-                  <p class="text-sm">
-                    <strong>Sarah Lee</strong>
-                    commented on
-                    <a href="#" class="font-medium text-primary hover:underline">PR #342</a>
-                  </p>
-                  <div class="mt-2 rounded-md border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
-                    Looks good. The empty state copy feels much clearer now.
-                  </div>
-                </div>
-              </div>
-            </:item>
-            <:item time="3 hours ago">
-              <div class="flex items-start gap-3">
-                <img
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=face"
-                  alt=""
-                  class="size-6 rounded-full"
-                />
-                <div>
-                  <p class="text-sm">
-                    <strong>Mike Ross</strong>
-                    merged <a href="#" class="font-medium text-primary hover:underline">PR #342</a>
-                  </p>
-                  <p class="text-sm text-muted-foreground">
-                    Refactored the auth module and updated tests.
-                  </p>
-                </div>
-              </div>
-            </:item>
-          </.timeline>
-        </div>
+      <.component_demo title="People" code={people_code()}>
+        <.timeline class="w-full max-w-md">
+          <:marker :let={item}><.avatar src={face(item.icon)} alt="" size="sm" /></:marker>
+          <:item time="12 min" icon="mike">
+            <p><strong>Mike Ross</strong> merged <strong>Quieter menus</strong></p>
+          </:item>
+          <:item time="1 hour" icon="sarah">
+            <p><strong>Sarah Lee</strong> left a comment</p>
+            <div class="mt-1.5 rounded-lg border bg-card px-3.5 py-2.5 leading-6">
+              Looks good. The empty state is much clearer now.
+            </div>
+          </:item>
+          <:item time="3 hours" icon="alex">
+            <p><strong>Alex Morgan</strong> asked for a review</p>
+          </:item>
+        </.timeline>
       </.component_demo>
 
       <.section_heading id="notes">Notes</.section_heading>
@@ -213,20 +98,22 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
     """
   end
 
+  defp face(name),
+    do: "https://images.unsplash.com/#{@faces[name]}?w=64&h=64&fit=crop&crop=face"
+
   defp basic_code do
     """
     <.timeline>
-      <:item time="2 hours ago">
-        <h4>Deployed v2.4</h4>
-        <p>Pushed to production, all checks green.</p>
+      <:item time="2 hours ago" current>
+        <h4>Version 2.4 is out</h4>
+        <p>Faster search, and drafts that save themselves.</p>
       </:item>
-      <:item time="4 hours ago">
-        <h4>Merged PR #342</h4>
-        <p>Refactored auth module for better testability.</p>
+      <:item time="Tuesday">
+        <h4>Passed review</h4>
+        <p>Two small changes to the empty states.</p>
       </:item>
-      <:item time="Yesterday">
-        <h4>Draft saved</h4>
-        <p>Auto-save captured the latest edits.</p>
+      <:item time="12 Dec">
+        <h4>Work began</h4>
       </:item>
     </.timeline>\
     """
@@ -236,129 +123,25 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
     """
     <.timeline>
       <:marker :let={item}>
-        <span class="timeline-marker-icon"><.icon name={item.icon} class="size-3.5" /></span>
+        <span class="timeline-marker-icon"><.icon name={item.icon} /></span>
       </:marker>
-      <:item time="2 hours ago" icon="lucide-rocket">
-        <h4>Deployed v2.4</h4>
-        <p>Pushed to production, all checks green.</p>
+      <:item time="09:12" icon="lucide-truck" current>
+        <h4>Out for delivery</h4>
+        <p>With Ravi, between 11:00 and 13:00.</p>
       </:item>
-      <:item time="Yesterday" icon="lucide-pencil">
-        <h4>Draft saved</h4>
-      </:item>
-      <:item time="3 days ago" icon="lucide-check">
-        <h4>Tests passing</h4>
-        <p>All component checks are green on CI.</p>
+      <:item time="06:40" icon="lucide-warehouse">
+        <h4>Arrived in Hyderabad</h4>
       </:item>
     </.timeline>\
     """
   end
 
-  defp markers_code do
+  defp people_code do
     """
     <.timeline>
-      <:marker>
-        <span class="timeline-marker-icon">
-          <span class="size-2 rounded-full bg-primary animate-pulse"></span>
-        </span>
-      </:marker>
-      <:item time="Now">
-        <h4>Deploy running</h4>
-        <p>Release job is currently publishing assets.</p>
-      </:item>
-      <:item time="5 min ago">
-        <h4>Build started</h4>
-        <p>CI picked up the latest commit.</p>
-      </:item>
-    </.timeline>\
-    """
-  end
-
-  defp activity_code do
-    """
-    <.timeline>
-      <:item time="12 min ago">
-        <div class="flex items-start gap-3">
-          <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">A</span>
-          <p><strong>Alex</strong> created a new project</p>
-        </div>
-      </:item>
-      <:item time="1 hour ago">
-        <div class="flex items-start gap-3">
-          <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-secondary-foreground">S</span>
-          <div>
-            <p><strong>Sarah</strong> left a comment</p>
-            <div class="mt-2 rounded-md border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
-              Looks good. The empty state copy feels much clearer now.
-            </div>
-          </div>
-        </div>
-      </:item>
-      <:item time="3 hours ago">
-        <div class="flex items-start gap-3">
-          <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-destructive text-xs font-bold text-destructive-foreground">M</span>
-          <p><strong>Mike</strong> merged PR #342</p>
-        </div>
-      </:item>
-    </.timeline>\
-    """
-  end
-
-  defp feed_code do
-    """
-    <.timeline>
-      <:item time="12 min ago">
-        <div class="flex items-start gap-3">
-          <img
-            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&crop=face"
-            alt=""
-            class="size-6 rounded-full"
-          />
-          <div>
-            <p class="text-sm">
-              <strong>Alex Morgan</strong>
-              created
-              <a href="#" class="font-medium text-primary hover:underline">Design System</a>
-            </p>
-            <p class="text-sm text-muted-foreground">Added the initial component checklist.</p>
-          </div>
-        </div>
-      </:item>
-      <:item time="1 hour ago">
-        <div class="flex items-start gap-3">
-          <img
-            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&crop=face"
-            alt=""
-            class="size-6 rounded-full"
-          />
-          <div>
-            <p class="text-sm">
-              <strong>Sarah Lee</strong>
-              commented on
-              <a href="#" class="font-medium text-primary hover:underline">PR #342</a>
-            </p>
-            <div class="mt-2 rounded-md border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
-              Looks good. The empty state copy feels much clearer now.
-            </div>
-          </div>
-        </div>
-      </:item>
-      <:item time="3 hours ago">
-        <div class="flex items-start gap-3">
-          <img
-            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=face"
-            alt=""
-            class="size-6 rounded-full"
-          />
-          <div>
-            <p class="text-sm">
-              <strong>Mike Ross</strong>
-              merged <a href="#" class="font-medium text-primary hover:underline">PR #342</a>
-            </p>
-            <p class="text-sm text-muted-foreground">
-              Refactored the auth module and updated tests.
-            </p>
-          </div>
-        </div>
+      <:marker :let={item}><.avatar src={item.icon} alt="" size="sm" /></:marker>
+      <:item :for={event <- @events} time={event.when} icon={event.person.photo}>
+        <p><strong>{event.person.name}</strong> {event.what}</p>
       </:item>
     </.timeline>\
     """

@@ -103,7 +103,7 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
       <.prose>
         <.inline_code>from="user"</.inline_code>
         is you; anyone else gets a name, a time and an avatar. Scroll to the top for yesterday, send
-        a picture, answer Asha, or try the message that did not go.
+        a picture, reply to Asha, or try the message that did not go.
       </.prose>
 
       <.component_demo title="People" code={people_code()}>
@@ -131,13 +131,13 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
                     size="sm"
                     variant="ghost"
                     phx-click="about"
-                    phx-value-do={if m.from == "user", do: "edit", else: "answer"}
+                    phx-value-do={if m.from == "user", do: "edit", else: "reply"}
                     phx-value-id={m.id}
                     phx-value-text={m.text}
                     phx-value-joined={to_string(m.joined)}
                     class="text-xs text-muted-foreground"
                   >
-                    {if m.from == "user", do: "Edit", else: "Answer"}
+                    {if m.from == "user", do: "Edit", else: "Reply"}
                   </.button>
                 </:actions>
               </.chat_message>
@@ -155,7 +155,7 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
             placeholder="Message Asha"
           >
             <:context :if={@about} on_close="stop-about">
-              {if @about["do"] == "edit", do: "Editing", else: "Answering Asha"}: {@about["text"]}
+              {if @about["do"] == "edit", do: "Editing", else: "Replying to Asha"}: {@about["text"]}
             </:context>
           </.chat_composer>
         </div>
@@ -171,7 +171,7 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
           <.text_link navigate="/docs/components/file-upload" label="File Upload" /> for the handlers.
         </.list_item>
         <.list_item>
-          Answer and Edit are two slots:
+          Reply and Edit are two slots:
           <.inline_code>:quote</.inline_code>
           in the message,
           <.inline_code>:context</.inline_code>
@@ -472,9 +472,9 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
         on_retry="retry"
       >
         <:avatar><.avatar initials={m.author.initials} size="sm" /></:avatar>
-        <:quote :if={m.answers}>{m.answers.text}</:quote>
+        <:quote :if={m.reply_to}>{m.reply_to.text}</:quote>
         {m.text}
-        <:actions><.button size="sm" phx-click="answer" phx-value-id={m.id}>Answer</.button></:actions>
+        <:actions><.button size="sm" phx-click="reply" phx-value-id={m.id}>Reply</.button></:actions>
       </.chat_message>
       <:typing :if={@typing}>{@typing} is typing</:typing>
     </.chat_log>
@@ -485,7 +485,7 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
       upload={@uploads.pictures}
       error={@error}
     >
-      <:context :if={@answering} on_close="stop-answering">{@answering.text}</:context>
+      <:context :if={@reply_to} on_close="stop-reply">{@reply_to.text}</:context>
     </.chat_composer>\
     """
   end
