@@ -60,11 +60,11 @@ defmodule SutrauiDemoWeb.Components.TableLive do
             <.icon name="lucide-table-properties" class="size-4.5" />
           </span>
         </:leading>
-        <:title>Sorting, filters, export?</:title>
+        <:title>A table people can sort, filter and export</:title>
         <:description>
-          LiveTable makes one from an Ecto schema.
+          LiveTable makes it from your Ecto schema. Try one.
         </:description>
-        <:trailing><Layouts.library_badge /></:trailing>
+        <:trailing><Layouts.live_demo_badge /></:trailing>
       </.item>
 
       <.section_heading id="plain">Your Own Markup</.section_heading>

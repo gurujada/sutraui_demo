@@ -24,6 +24,7 @@ import {Socket} from "phoenix"
 import {LiveSocket} from "phoenix_live_view"
 import {hooks as colocatedHooks} from "phoenix-colocated/sutraui_demo"
 import {hooks as sutraUiHooks} from "phoenix-colocated/sutra_ui"
+import {useMath} from "sutra_ui/markdown"
 import topbar from "../vendor/topbar"
 import {DocsNav, placeDocsNav} from "./docs_nav"
 
@@ -33,6 +34,9 @@ const liveSocket = new LiveSocket("/live", Socket, {
   params: {_csrf_token: csrfToken},
   hooks: {...sutraUiHooks, ...colocatedHooks, DocsNav},
 })
+
+// Formulas in a Response. Fetched when a page has one.
+useMath(() => import("../vendor/katex.mjs"))
 
 // Show progress bar on live navigation and form submits
 topbar.config({barColors: {0: "#29d"}, shadowColor: "rgba(0, 0, 0, .3)"})

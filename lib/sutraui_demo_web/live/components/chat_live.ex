@@ -8,7 +8,7 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
     {:ok,
      socket
      |> assign(page_title: "Chat", answer: nil, asks: @asks)
-     |> assign(typing: false, error: nil, last_from: "user", batch: 0)
+     |> assign(typing: false, error: nil, about: nil, last_from: "user", batch: 0)
      |> stream(:messages, [])
      |> stream(:team, today())
      |> allow_upload(:pictures,
@@ -33,7 +33,7 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
               :for={{id, m} <- @streams.messages}
               id={id}
               from={m.from}
-              copy={m.from == "assistant" and not m.streaming}
+              copy={m.from == "assistant" and not m.streaming and m.text}
             >
               <.response
                 :if={m.from == "assistant"}
@@ -103,7 +103,7 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
       <.prose>
         <.inline_code>from="user"</.inline_code>
         is you; anyone else gets a name, a time and an avatar. Scroll to the top for yesterday, send
-        a picture, or try the message that did not go.
+        a picture, answer Asha, or try the message that did not go.
       </.prose>
 
       <.component_demo title="People" code={people_code()}>
@@ -122,8 +122,24 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
                 on_retry="retry"
               >
                 <:avatar :if={m.from == "asha"}><.avatar initials="AR" size="sm" /></:avatar>
+                <:quote :if={m.quote}>{m.quote}</:quote>
                 <img :for={src <- m.pictures} src={src} alt="A picture you sent" class="mb-1" />
                 {m.text}
+                <span :if={m.edited} class="ml-1 text-xs text-muted-foreground">edited</span>
+                <:actions :if={m.state == nil}>
+                  <.button
+                    size="sm"
+                    variant="ghost"
+                    phx-click="about"
+                    phx-value-do={if m.from == "user", do: "edit", else: "answer"}
+                    phx-value-id={m.id}
+                    phx-value-text={m.text}
+                    phx-value-joined={to_string(m.joined)}
+                    class="text-xs text-muted-foreground"
+                  >
+                    {if m.from == "user", do: "Edit", else: "Answer"}
+                  </.button>
+                </:actions>
               </.chat_message>
             <% end %>
             <:typing :if={@typing}>Asha is typing</:typing>
@@ -135,8 +151,13 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
             phx-change="writing"
             upload={@uploads.pictures}
             error={@error}
+            value={@about && @about["do"] == "edit" && @about["text"]}
             placeholder="Message Asha"
-          />
+          >
+            <:context :if={@about} on_close="stop-about">
+              {if @about["do"] == "edit", do: "Editing", else: "Answering Asha"}: {@about["text"]}
+            </:context>
+          </.chat_composer>
         </div>
       </.component_demo>
       <.list>
@@ -150,10 +171,37 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
           <.text_link navigate="/docs/components/file-upload" label="File Upload" /> for the handlers.
         </.list_item>
         <.list_item>
+          Answer and Edit are two slots:
+          <.inline_code>:quote</.inline_code>
+          in the message,
+          <.inline_code>:context</.inline_code>
+          over the box.
+        </.list_item>
+        <.list_item>
           <.inline_code>joined</.inline_code>
           is for the second message in a row from one person.
         </.list_item>
       </.list>
+
+      <.section_heading id="panel">In a Side Panel</.section_heading>
+      <.prose>
+        The chat fills what it is in, and goes by that width, not the screen's. Drag the corner of
+        this one.
+      </.prose>
+
+      <.component_demo title="Side Panel" code={panel_code()}>
+        <aside class="flex h-96 w-72 max-w-full min-w-52 resize flex-col gap-2 overflow-hidden rounded-xl border bg-card p-3">
+          <.chat_log id="panel-chat">
+            <.chat_message from="user">Which orders are late?</.chat_message>
+            <.chat_message from="assistant">
+              <.response format="markdown" value={panel_answer()} />
+            </.chat_message>
+          </.chat_log>
+          <.chat_composer id="panel-composer" chat="panel-chat" phx-submit="panel">
+            <:context>About this page: Orders</:context>
+          </.chat_composer>
+        </aside>
+      </.component_demo>
 
       <.section_heading id="older">Older Messages</.section_heading>
       <.prose>
@@ -179,29 +227,49 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
 
   def handle_event("writing", _params, socket), do: {:noreply, assign(socket, error: nil)}
 
+  def handle_event("about", params, socket), do: {:noreply, assign(socket, about: params)}
+
+  def handle_event("stop-about", _params, socket), do: {:noreply, assign(socket, about: nil)}
+
+  def handle_event("panel", _params, socket), do: {:noreply, socket}
+
   def handle_event("cancel-upload", %{"ref" => ref}, socket),
     do: {:noreply, cancel_upload(socket, :pictures, ref)}
 
+  def handle_event("write", %{"message" => text}, socket) when byte_size(text) > 200,
+    do: {:noreply, assign(socket, error: "Keep it under 200 characters.")}
+
+  def handle_event(
+        "write",
+        %{"message" => text},
+        %{assigns: %{about: %{"do" => "edit"}}} = socket
+      ) do
+    about = socket.assigns.about
+    joined = about["joined"] == "true"
+    message = person("user", text, id: about["id"], joined: joined, edited: true)
+    {:noreply, socket |> assign(error: nil, about: nil) |> stream_insert(:team, message)}
+  end
+
   def handle_event("write", %{"message" => text}, socket) do
-    if String.length(text) > 200 do
-      {:noreply, assign(socket, error: "Keep it under 200 characters.")}
-    else
-      pictures =
-        consume_uploaded_entries(socket, :pictures, fn %{path: path}, entry ->
-          {:ok, "data:#{entry.client_type};base64,#{Base.encode64(File.read!(path))}"}
-        end)
+    pictures =
+      consume_uploaded_entries(socket, :pictures, fn %{path: path}, entry ->
+        {:ok, "data:#{entry.client_type};base64,#{Base.encode64(File.read!(path))}"}
+      end)
 
-      message =
-        person("user", text,
-          joined: socket.assigns.last_from == "user",
-          state: "sending",
-          pictures: pictures
-        )
+    message =
+      person("user", text,
+        joined: socket.assigns.last_from == "user",
+        state: "sending",
+        pictures: pictures,
+        quote: socket.assigns.about["text"]
+      )
 
-      Process.send_after(self(), {:sent, message}, 700)
+    Process.send_after(self(), {:sent, message}, 700)
 
-      {:noreply, socket |> assign(error: nil, last_from: "user") |> stream_insert(:team, message)}
-    end
+    {:noreply,
+     socket
+     |> assign(error: nil, about: nil, last_from: "user")
+     |> stream_insert(:team, message)}
   end
 
   def handle_event("retry", %{"id" => "team-failed"}, socket) do
@@ -289,7 +357,9 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
       time: opts[:time] || "now",
       joined: opts[:joined] || false,
       state: opts[:state],
-      pictures: opts[:pictures] || []
+      pictures: opts[:pictures] || [],
+      quote: opts[:quote],
+      edited: opts[:edited] || false
     }
   end
 
@@ -336,10 +406,34 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
     ]
   end
 
+  defp panel_answer do
+    """
+    Two are late:
+
+    | Order | Days |
+    |---|--:|
+    | Field Notes | 3 |
+    | A Small Atlas | 1 |
+
+    Both wait for **red thread**.
+    """
+  end
+
+  defp panel_code do
+    """
+    <aside class="flex h-full w-72 flex-col gap-2 p-3">
+      <.chat_log id="panel-chat">…</.chat_log>
+      <.chat_composer id="panel-composer" chat="panel-chat" phx-submit="ask">
+        <:context>About this page: Orders</:context>
+      </.chat_composer>
+    </aside>\
+    """
+  end
+
   defp model_code do
     """
     <.chat_log id="chat" stream class="flex-1">
-      <.chat_message :for={{id, m} <- @streams.messages} id={id} from={m.role} copy={m.done?}>
+      <.chat_message :for={{id, m} <- @streams.messages} id={id} from={m.role} copy={m.done? && m.text}>
         <.response format="markdown" value={m.text} streaming={!m.done?} />
         <:actions :if={m.done?}>
           <.button size="sm" variant="ghost" phx-click="again">Try again</.button>
@@ -378,7 +472,9 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
         on_retry="retry"
       >
         <:avatar><.avatar initials={m.author.initials} size="sm" /></:avatar>
+        <:quote :if={m.answers}>{m.answers.text}</:quote>
         {m.text}
+        <:actions><.button size="sm" phx-click="answer" phx-value-id={m.id}>Answer</.button></:actions>
       </.chat_message>
       <:typing :if={@typing}>{@typing} is typing</:typing>
     </.chat_log>
@@ -388,7 +484,9 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
       phx-change="writing"
       upload={@uploads.pictures}
       error={@error}
-    />\
+    >
+      <:context :if={@answering} on_close="stop-answering">{@answering.text}</:context>
+    </.chat_composer>\
     """
   end
 

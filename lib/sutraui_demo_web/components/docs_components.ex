@@ -134,7 +134,7 @@ defmodule SutrauiDemoWeb.DocsComponents do
         "elixir" -> Makeup.highlight(assigns.code, lexer: Makeup.Lexers.ElixirLexer)
         "heex" -> highlight_heex(assigns.code)
         "html" -> Makeup.highlight(assigns.code, lexer: Makeup.Lexers.HTMLLexer)
-        _ -> assigns.code
+        _ -> Plug.HTML.html_escape(assigns.code)
       end
 
     assigns = assign(assigns, :highlighted, highlighted)

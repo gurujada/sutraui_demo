@@ -22,9 +22,37 @@ defmodule SutrauiDemoWeb.Components.ResponseLive do
   With both changes the page needs two queries instead of twenty-three.
   """
 
+  @formula_response ~S"""
+  A loan of $P$ at a monthly rate $r$, paid back over $n$ months, costs each month:
+
+  $$
+  M = P \cdot \frac{r(1 + r)^n}{(1 + r)^n - 1}
+  $$
+
+  For 10,000 at 6% a year, so $r = 0.005$:
+
+  | Years | Each month | Interest |
+  |------:|-----------:|---------:|
+  | 1 | 860.66 | 327.97 |
+  | 3 | 304.22 | 951.90 |
+  | 5 | 193.33 | 1,599.68 |
+
+  > [!TIP]
+  > Paying 50 more each month ends the five years about a year sooner.
+
+  - [x] Compare the three terms
+  - [ ] Ask about paying early
+  """
+
+  @formula_words Regex.scan(~r/\S+\s*/, @formula_response) |> List.flatten()
   @markdown_words Regex.scan(~r/\S+\s*/, @markdown_response) |> List.flatten()
 
-  @demos %{stream: @stream_chunks, reveal: @stream_chunks, markdown: @markdown_words}
+  @demos %{
+    stream: @stream_chunks,
+    reveal: @stream_chunks,
+    markdown: @markdown_words,
+    formula: @formula_words
+  }
 
   def mount(_params, _session, socket) do
     {:ok,
@@ -33,7 +61,8 @@ defmodule SutrauiDemoWeb.Components.ResponseLive do
      |> DemoPlayer.init(
        stream: {length(@stream_chunks), 550},
        reveal: {length(@stream_chunks), 550},
-       markdown: {length(@markdown_words), 90}
+       markdown: {length(@markdown_words), 90},
+       formula: {length(@formula_words), 60}
      )}
   end
 
@@ -102,7 +131,8 @@ defmodule SutrauiDemoWeb.Components.ResponseLive do
       <.prose>
         Set
         <.inline_code>format="markdown"</.inline_code>
-        for Markdown. Half-written Markdown stays valid while it streams, and the HTML is sanitized.
+        for Markdown. Half-written Markdown stays valid while it streams, and raw HTML in it is
+        dropped.
       </.prose>
 
       <.component_demo title="Markdown" code={markdown_code()}>
@@ -120,7 +150,54 @@ defmodule SutrauiDemoWeb.Components.ResponseLive do
           </div>
         </.play_in_view>
       </.component_demo>
+
+      <.section_heading id="formulas">Formulas, Tables and Lists</.section_heading>
+      <.prose>
+        LaTeX, tables, checklists and GitHub's alerts work without a setting. To draw the formulas,
+        give the page <.inline_code>KaTeX</.inline_code>; until then you see their source.
+      </.prose>
+
+      <.component_demo title="Formulas" code={markdown_code()}>
+        <.play_in_view demo={:formula} class="max-w-lg">
+          <p class="justify-self-end rounded-2xl rounded-br-md bg-muted px-4 py-2 text-sm">
+            What would I pay back each month?
+          </p>
+          <div class="min-h-124 sm:min-h-112">
+            <.response
+              id="response-formula"
+              value={text(@play, :formula)}
+              format="markdown"
+              streaming={streaming?(@play, :formula)}
+            />
+          </div>
+        </.play_in_view>
+      </.component_demo>
+      <.code_block language="js" filename="assets/js/app.js" code={katex_code()} />
+      <.list>
+        <.list_item>
+          A formula is
+          <.inline_code>$x$</.inline_code>
+          or
+          <.inline_code>\(x\)</.inline_code>
+          in a line,
+          <.inline_code>$$x$$</.inline_code>
+          or
+          <.inline_code>\[x\]</.inline_code>
+          on its own.
+        </.list_item>
+        <.list_item>
+          Not included: Mermaid diagrams, which show as code, and footnotes.
+        </.list_item>
+      </.list>
     </Layouts.docs>
+    """
+  end
+
+  defp katex_code do
+    """
+    // npm install katex --prefix assets
+    import {useMath} from "sutra_ui/markdown"
+    useMath(() => import("katex")) // fetched when the first formula appears\
     """
   end
 

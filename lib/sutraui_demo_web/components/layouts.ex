@@ -431,7 +431,7 @@ defmodule SutrauiDemoWeb.Layouts do
     ~H"""
     <a href={@href} target="_blank" rel="noopener" class="drawer-link group/ext">
       {@label}
-      <.library_badge class="ml-2" />
+      <.live_demo_badge class="ml-2" />
     </a>
     """
   end
@@ -459,14 +459,14 @@ defmodule SutrauiDemoWeb.Layouts do
 
   attr(:class, :any, default: nil)
 
-  @doc "Beside something that is a library of its own, on its own site."
-  def library_badge(assigns) do
+  @doc "Beside LiveTable, which has a site of its own with a table to try."
+  def live_demo_badge(assigns) do
     ~H"""
     <span class={[
-      "inline-flex shrink-0 items-center gap-0.5 rounded-full border border-(--site-accent)/30 bg-(--site-accent)/10 py-0.5 pr-1 pl-1.5 text-[10px] leading-none font-medium text-(--site-accent)",
+      "inline-flex shrink-0 items-center gap-0.5 rounded-full border border-(--site-accent)/30 bg-(--site-accent)/10 px-1.5 py-0.5 text-[10px] leading-none font-medium text-(--site-accent)",
       @class
     ]}>
-      Library <.icon name="lucide-arrow-up-right" class="size-2.5" />
+      Live demo
     </span>
     """
   end
@@ -925,7 +925,10 @@ defmodule SutrauiDemoWeb.Layouts do
         section: section.group,
         keywords: item.keywords
       ] ++
-        if(item[:external], do: [href: item.href, badge: "Library"], else: [navigate: item.href])
+        if(item[:external],
+          do: [href: item.href, badge: "Live demo"],
+          else: [navigate: item.href]
+        )
     end
   end
 end

@@ -10,7 +10,7 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
     <Layouts.docs flash={@flash} current_path="/docs/components/timeline">
       <.docs_header
         title="Timeline"
-        description="A vertical list of chronological events with dot markers and connector lines."
+        description="What happened, one under the other."
       />
 
       <.component_demo title="Basic" code={basic_code()}>
@@ -102,16 +102,16 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
         <div class="w-full max-w-md">
           <.timeline>
             <:item time="12 min ago">
-              <div class="flex items-start gap-3">
-                <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+              <div class="flex items-start gap-2.5">
+                <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                   A
                 </span>
                 <p><strong>Alex</strong> created a new project</p>
               </div>
             </:item>
             <:item time="1 hour ago">
-              <div class="flex items-start gap-3">
-                <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-secondary-foreground">
+              <div class="flex items-start gap-2.5">
+                <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-secondary-foreground">
                   S
                 </span>
                 <div>
@@ -123,8 +123,8 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
               </div>
             </:item>
             <:item time="3 hours ago">
-              <div class="flex items-start gap-3">
-                <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-destructive text-xs font-bold text-destructive-foreground">
+              <div class="flex items-start gap-2.5">
+                <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-destructive text-xs font-bold text-destructive-foreground">
                   M
                 </span>
                 <p><strong>Mike</strong> merged PR #342</p>
@@ -149,7 +149,7 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
                 <img
                   src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&crop=face"
                   alt=""
-                  class="size-8 rounded-full"
+                  class="size-6 rounded-full"
                 />
                 <div>
                   <p class="text-sm">
@@ -166,7 +166,7 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
                 <img
                   src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&crop=face"
                   alt=""
-                  class="size-8 rounded-full"
+                  class="size-6 rounded-full"
                 />
                 <div>
                   <p class="text-sm">
@@ -185,7 +185,7 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
                 <img
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=face"
                   alt=""
-                  class="size-8 rounded-full"
+                  class="size-6 rounded-full"
                 />
                 <div>
                   <p class="text-sm">
@@ -278,13 +278,13 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
     <.timeline>
       <:item time="12 min ago">
         <div class="flex items-start gap-3">
-          <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">A</span>
+          <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">A</span>
           <p><strong>Alex</strong> created a new project</p>
         </div>
       </:item>
       <:item time="1 hour ago">
         <div class="flex items-start gap-3">
-          <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-secondary-foreground">S</span>
+          <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-secondary-foreground">S</span>
           <div>
             <p><strong>Sarah</strong> left a comment</p>
             <div class="mt-2 rounded-md border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
@@ -295,7 +295,7 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
       </:item>
       <:item time="3 hours ago">
         <div class="flex items-start gap-3">
-          <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-destructive text-xs font-bold text-destructive-foreground">M</span>
+          <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-destructive text-xs font-bold text-destructive-foreground">M</span>
           <p><strong>Mike</strong> merged PR #342</p>
         </div>
       </:item>
@@ -311,7 +311,7 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
           <img
             src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&crop=face"
             alt=""
-            class="size-8 rounded-full"
+            class="size-6 rounded-full"
           />
           <div>
             <p class="text-sm">
@@ -328,7 +328,7 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
           <img
             src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&crop=face"
             alt=""
-            class="size-8 rounded-full"
+            class="size-6 rounded-full"
           />
           <div>
             <p class="text-sm">
@@ -347,7 +347,7 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
           <img
             src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=face"
             alt=""
-            class="size-8 rounded-full"
+            class="size-6 rounded-full"
           />
           <div>
             <p class="text-sm">

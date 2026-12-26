@@ -29,7 +29,7 @@ defmodule SutrauiDemoWeb.Components.IndexLive do
                 <span class="truncate font-medium text-foreground group-hover:text-primary">
                   {item.label}
                 </span>
-                <Layouts.library_badge :if={item[:external]} />
+                <Layouts.live_demo_badge :if={item[:external]} />
                 <span
                   :if={item[:marker]}
                   class="shrink-0 rounded-full bg-blue-500/10 px-1.5 py-0.5 text-[10px] font-medium leading-none text-blue-600 dark:text-blue-400"

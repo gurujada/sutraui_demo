@@ -28,7 +28,7 @@ defmodule SutrauiDemoWeb.Components.DatePickerLive do
 
       <.component_demo title="Range" code={range_code()}>
         <div class="w-full max-w-md">
-          <.date_range_picker id="demo-range" name="period" label="Period" />
+          <.date_range_picker id="demo-range" name="period" label="Period" presets />
         </div>
       </.component_demo>
 
@@ -98,8 +98,8 @@ defmodule SutrauiDemoWeb.Components.DatePickerLive do
           for the whole app.
         </.list_item>
         <.list_item>
-          <.inline_code>{"presets={[]}"}</.inline_code>
-          takes the quick choices away.
+          <.inline_code>presets</.inline_code>
+          puts the usual quick choices over the calendar, or give it a list of your own.
         </.list_item>
       </.list>
     </Layouts.docs>
@@ -114,7 +114,7 @@ defmodule SutrauiDemoWeb.Components.DatePickerLive do
 
   defp range_code do
     """
-    <.date_range_picker id="period" name="period" label="Period" />\
+    <.date_range_picker id="period" name="period" label="Period" presets />\
     """
   end
 

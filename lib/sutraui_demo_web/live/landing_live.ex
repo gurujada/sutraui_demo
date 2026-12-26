@@ -123,7 +123,7 @@ defmodule SutrauiDemoWeb.LandingLive do
                   rel="noopener"
                   class="land-entry"
                 >
-                  {item.label} <Layouts.library_badge class="ml-1.5" />
+                  {item.label} <Layouts.live_demo_badge class="ml-1.5" />
                 </a>
                 <.link :if={!item[:external]} navigate={item.href} class="land-entry">
                   {item.label}<span :if={item[:marker]} class="land-new">new</span>
