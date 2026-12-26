@@ -15,8 +15,8 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
       |> assign(:picker_month, today.month)
       |> assign(:range_start, nil)
       |> assign(:range_end, nil)
-      |> assign(:range_year, 2026)
-      |> assign(:range_month, 6)
+      |> assign(:range_year, Date.utc_today().year)
+      |> assign(:range_month, Date.utc_today().month)
 
     {:ok, socket}
   end

@@ -259,7 +259,7 @@ defmodule SutrauiDemoWeb.Components.StepperLive do
                 </div>
               </:step>
               <:step id="workspace" label="Workspace" description="Team setup">
-                <div class="grid gap-4">
+                <div id="step-workspace" class="grid gap-4" phx-mounted={JS.focus_first()}>
                   <.input
                     name="wizard[company]"
                     label="Company"
