@@ -28,7 +28,7 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
 
       <.component_demo title="With a Model" code={model_code()}>
         <div class="flex h-120 w-full max-w-lg flex-col gap-2">
-          <.chat_log id="chat" stream class="flex-1">
+          <.chat_log nonce={@csp_nonce} id="chat" stream class="flex-1">
             <.chat_message
               :for={{id, m} <- @streams.messages}
               id={id}
@@ -71,6 +71,7 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
             <:typing :if={@answer && @answer.text == ""}>Looking at the timetable</:typing>
           </.chat_log>
           <.chat_composer
+            nonce={@csp_nonce}
             id="composer"
             chat="chat"
             phx-submit="send"
@@ -108,7 +109,13 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
 
       <.component_demo title="People" code={people_code()}>
         <div class="flex h-120 w-full max-w-lg flex-col gap-2">
-          <.chat_log id="team" stream on_older={@batch < 2 && "older"} class="flex-1">
+          <.chat_log
+            nonce={@csp_nonce}
+            id="team"
+            stream
+            on_older={@batch < 2 && "older"}
+            class="flex-1"
+          >
             <%= for {id, m} <- @streams.team do %>
               <.chat_divider :if={m[:day]} id={id}>{m.day}</.chat_divider>
               <.chat_message
@@ -145,6 +152,7 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
             <:typing :if={@typing}>Asha is typing</:typing>
           </.chat_log>
           <.chat_composer
+            nonce={@csp_nonce}
             id="team-composer"
             chat="team"
             phx-submit="write"
@@ -191,13 +199,13 @@ defmodule SutrauiDemoWeb.Components.ChatLive do
 
       <.component_demo title="Side Panel" code={panel_code()}>
         <aside class="flex h-96 w-72 max-w-full min-w-52 resize flex-col gap-2 overflow-hidden rounded-xl border bg-card p-3">
-          <.chat_log id="panel-chat">
+          <.chat_log nonce={@csp_nonce} id="panel-chat">
             <.chat_message from="user">Which orders are late?</.chat_message>
             <.chat_message from="assistant">
               <.response format="markdown" value={panel_answer()} />
             </.chat_message>
           </.chat_log>
-          <.chat_composer id="panel-composer" chat="panel-chat" phx-submit="panel">
+          <.chat_composer nonce={@csp_nonce} id="panel-composer" chat="panel-chat" phx-submit="panel">
             <:context>About this page: Orders</:context>
           </.chat_composer>
         </aside>

@@ -16,7 +16,7 @@ defmodule SutrauiDemoWeb.Layouts do
 
   def app(assigns) do
     ~H"""
-    <div class="min-h-screen" style="background: var(--bg); color: var(--fg);">
+    <div class="min-h-screen bg-(--bg) text-(--fg)">
       <.site_header />
       <main>
         {render_slot(@inner_block)}
@@ -31,16 +31,12 @@ defmodule SutrauiDemoWeb.Layouts do
     ~H"""
     <button
       type="button"
-      class="search-trigger hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm transition-colors"
-      style="background: var(--bg-subtle); border-color: var(--border); color: var(--fg-muted);"
+      class="search-trigger hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm transition-colors bg-(--bg-subtle) border-(--border) text-(--fg-muted)"
       phx-click={show_palette("site-palette")}
     >
       <.icon name="lucide-search" class="size-4" />
       <span class="hidden md:inline">Search...</span>
-      <kbd
-        class="hidden md:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-mono"
-        style="background: var(--bg-muted); color: var(--fg-muted);"
-      >
+      <kbd class="hidden md:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-mono bg-(--bg-muted) text-(--fg-muted)">
         <span class="text-xs">⌘</span>K
       </kbd>
     </button>
@@ -54,7 +50,7 @@ defmodule SutrauiDemoWeb.Layouts do
 
   def docs(assigns) do
     ~H"""
-    <div class="min-h-screen" style="background: var(--bg); color: var(--fg);">
+    <div class="min-h-screen bg-(--bg) text-(--fg)">
       <.site_header show_menu_button={true} current_path={@current_path} />
 
       <div class="mx-auto max-w-6xl px-6">
@@ -69,7 +65,7 @@ defmodule SutrauiDemoWeb.Layouts do
             </div>
           </aside>
 
-          <main class="flex-1 min-w-0 py-12 lg:border-l" style="border-color: var(--border);">
+          <main class="flex-1 min-w-0 py-12 lg:border-l border-(--border)">
             <article class="max-w-2xl lg:pl-12">
               {render_slot(@inner_block)}
             </article>
@@ -141,21 +137,16 @@ defmodule SutrauiDemoWeb.Layouts do
       phx-hook=".MobileDrawer"
     >
       <div
-        class="mobile-drawer-backdrop absolute inset-0 opacity-0 transition-opacity duration-300"
-        style="background: rgba(0, 0, 0, 0.5);"
+        class="mobile-drawer-backdrop absolute inset-0 opacity-0 transition-opacity duration-300 bg-black/50"
         data-drawer-backdrop
       >
       </div>
 
       <div
-        class="mobile-drawer-panel absolute left-0 top-0 h-full w-72 -translate-x-full transition-transform duration-300"
-        style="background: var(--bg); border-right: 1px solid var(--border);"
+        class="mobile-drawer-panel absolute left-0 top-0 h-full w-72 -translate-x-full transition-transform duration-300 bg-(--bg) border-r border-(--border)"
         data-drawer-panel
       >
-        <div
-          class="flex h-16 items-center justify-between px-6 border-b"
-          style="border-color: var(--border);"
-        >
+        <div class="flex h-16 items-center justify-between px-6 border-b border-(--border)">
           <div class="flex items-center gap-2">
             <span class="site-logo">Sutra UI</span>
             <span class="inline-flex items-center rounded-md border border-border bg-muted/40 px-2 py-0.5 text-xs font-medium text-muted-foreground">
@@ -172,7 +163,7 @@ defmodule SutrauiDemoWeb.Layouts do
           </button>
         </div>
 
-        <div class="px-6 py-8 overflow-y-auto" style="height: calc(100% - 4rem);">
+        <div class="px-6 py-8 overflow-y-auto h-[calc(100%-4rem)]">
           <.docs_drawer current_path={@current_path} />
         </div>
       </div>
@@ -257,12 +248,12 @@ defmodule SutrauiDemoWeb.Layouts do
   end
 
   @themes [
-    %{id: "neutral", label: "Neutral", color: "#737373"},
-    %{id: "blue", label: "Blue", color: "#3b82f6"},
-    %{id: "green", label: "Green", color: "#22c55e"},
-    %{id: "rose", label: "Rose", color: "#f43f5e"},
-    %{id: "orange", label: "Orange", color: "#f97316"},
-    %{id: "violet", label: "Violet", color: "#8b5cf6"}
+    %{id: "neutral", label: "Neutral"},
+    %{id: "blue", label: "Blue"},
+    %{id: "green", label: "Green"},
+    %{id: "rose", label: "Rose"},
+    %{id: "orange", label: "Orange"},
+    %{id: "violet", label: "Violet"}
   ]
 
   def color_theme_picker(assigns) do
@@ -282,27 +273,19 @@ defmodule SutrauiDemoWeb.Layouts do
       </button>
 
       <div
-        class="theme-dropdown absolute right-0 top-full mt-2 p-1.5 rounded-lg border hidden"
-        style="background: var(--bg-elevated); border-color: var(--border); min-width: 140px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);"
+        class="theme-dropdown absolute right-0 top-full mt-2 p-1.5 rounded-lg border hidden bg-(--bg-elevated) border-(--border) min-w-[140px] shadow-[0_10px_40px_rgba(0,0,0,0.1)]"
         data-theme-dropdown
       >
-        <div
-          class="px-2 py-1.5 text-xs font-medium mb-1"
-          style="color: var(--fg-muted); font-family: var(--font-mono);"
-        >
+        <div class="px-2 py-1.5 text-xs font-medium mb-1 text-(--fg-muted) font-mono">
           Color Theme
         </div>
         <button
           :for={theme <- @themes}
           type="button"
-          class="theme-option w-full flex items-center gap-2.5 px-2 py-1.5 rounded text-sm text-left transition-colors"
-          style="color: var(--fg-secondary);"
+          class="theme-option w-full flex items-center gap-2.5 px-2 py-1.5 rounded text-sm text-left transition-colors text-(--fg-secondary)"
           data-theme-value={theme.id}
         >
-          <span
-            class="w-3.5 h-3.5 rounded-full border"
-            style={"background: #{theme.color}; border-color: color-mix(in srgb, #{theme.color} 70%, black);"}
-          ></span>
+          <span class={["w-3.5 h-3.5 rounded-full border", "theme-dot-#{theme.id}"]}></span>
           {theme.label}
           <.icon name="lucide-check" class="theme-check ml-auto size-4 hidden" />
         </button>
@@ -719,6 +702,12 @@ defmodule SutrauiDemoWeb.Layouts do
           icon: "lucide-panel-left",
           href: "/docs/components/drawer",
           keywords: ["navigation", "menu", "drawer", "panel", "collapsible"]
+        },
+        %{
+          label: "URL Tabs",
+          icon: "lucide-link",
+          href: "/docs/components/url-tabs",
+          keywords: ["tabs", "patch", "navigate", "route", "link", "handle_params"]
         },
         %{
           label: "Tab Nav",

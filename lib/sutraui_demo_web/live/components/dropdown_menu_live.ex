@@ -1,6 +1,8 @@
 defmodule SutrauiDemoWeb.Components.DropdownMenuLive do
   use SutrauiDemoWeb, :live_view
 
+  alias SutraUI.Toast
+
   @files [{"Budget.xlsx", "2 MB"}, {"Notes.md", "4 KB"}]
   @sorts ["Newest first", "Oldest first", "Name"]
 
@@ -8,7 +10,6 @@ defmodule SutrauiDemoWeb.Components.DropdownMenuLive do
     {:ok,
      assign(socket,
        page_title: "Dropdown Menu",
-       last: nil,
        sort: hd(@sorts),
        sorts: @sorts,
        files: @files
@@ -22,7 +23,7 @@ defmodule SutrauiDemoWeb.Components.DropdownMenuLive do
 
       <.component_demo title="Account" code={account_code()}>
         <div class="grid justify-items-center gap-3">
-          <.dropdown_menu id="account-menu" align="end" menu_class="w-56">
+          <.dropdown_menu nonce={@csp_nonce} id="account-menu" align="end" menu_class="w-56">
             <:trigger>Asha Rao</:trigger>
             <.dropdown_label>
               asha@example.com
@@ -41,7 +42,6 @@ defmodule SutrauiDemoWeb.Components.DropdownMenuLive do
               <.icon name="lucide-log-out" class="size-4" /> Log out
             </.dropdown_item>
           </.dropdown_menu>
-          <p :if={@last} class="text-sm text-muted-foreground">Chosen: {@last}</p>
         </div>
       </.component_demo>
       <.prose>
@@ -73,6 +73,7 @@ defmodule SutrauiDemoWeb.Components.DropdownMenuLive do
             <span class="min-w-0 flex-1 truncate">{name}</span>
             <span class="text-xs text-muted-foreground">{size}</span>
             <.dropdown_menu
+              nonce={@csp_nonce}
               id={"file-#{Path.rootname(name)}"}
               trigger_class="btn-sm-icon-ghost"
               chevron={false}
@@ -102,7 +103,7 @@ defmodule SutrauiDemoWeb.Components.DropdownMenuLive do
 
       <.component_demo title="Buttons" code={buttons_code()}>
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <.dropdown_menu id="new-menu" trigger_class="btn">
+          <.dropdown_menu nonce={@csp_nonce} id="new-menu" trigger_class="btn">
             <:trigger>New</:trigger>
             <.dropdown_item phx-click="do" phx-value-what="Document">
               <.icon name="lucide-file-text" class="size-4" /> Document
@@ -117,6 +118,7 @@ defmodule SutrauiDemoWeb.Components.DropdownMenuLive do
               Save
             </.button>
             <.dropdown_menu
+              nonce={@csp_nonce}
               id="save-menu"
               trigger_class="btn-icon-secondary rounded-s-none border-s border-background"
               chevron={false}
@@ -134,6 +136,7 @@ defmodule SutrauiDemoWeb.Components.DropdownMenuLive do
           </div>
 
           <.dropdown_menu
+            nonce={@csp_nonce}
             id="avatar-menu"
             trigger_class="btn-icon-ghost rounded-full"
             chevron={false}
@@ -155,7 +158,7 @@ defmodule SutrauiDemoWeb.Components.DropdownMenuLive do
       </.prose>
 
       <.component_demo title="Sort" code={choice_code()}>
-        <.dropdown_menu id="sort-menu" menu_class="w-44">
+        <.dropdown_menu nonce={@csp_nonce} id="sort-menu" menu_class="w-44">
           <:trigger>{@sort}</:trigger>
           <.dropdown_item :for={sort <- @sorts} phx-click="sort" phx-value-by={sort}>
             {sort}
@@ -178,6 +181,7 @@ defmodule SutrauiDemoWeb.Components.DropdownMenuLive do
                 {"right", "start"}
               ]
             }
+            nonce={@csp_nonce}
             id={"side-#{side}-#{align}"}
             side={side}
             align={align}
@@ -193,7 +197,12 @@ defmodule SutrauiDemoWeb.Components.DropdownMenuLive do
     """
   end
 
-  def handle_event("do", %{"what" => what}, socket), do: {:noreply, assign(socket, last: what)}
+  # A toast, as the menus are far apart on the page
+  def handle_event("do", %{"what" => what}, socket) do
+    Toast.send(:info, "You chose: #{what}")
+    {:noreply, socket}
+  end
+
   def handle_event("sort", %{"by" => sort}, socket), do: {:noreply, assign(socket, sort: sort)}
 
   defp account_code do

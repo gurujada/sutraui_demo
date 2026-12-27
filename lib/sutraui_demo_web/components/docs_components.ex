@@ -23,8 +23,7 @@ defmodule SutrauiDemoWeb.DocsComponents do
     ~H"""
     <h2
       id={@id}
-      class="text-lg font-semibold mt-12 mb-4 scroll-mt-20"
-      style="letter-spacing: -0.01em;"
+      class="text-lg font-semibold mt-12 mb-4 scroll-mt-20 tracking-[-0.01em]"
     >
       {render_slot(@inner_block)}
     </h2>
@@ -58,7 +57,7 @@ defmodule SutrauiDemoWeb.DocsComponents do
           <button type="button" class="demo-tab" data-tab="code">Code</button>
           <button type="button" class="demo-copy-btn" aria-label="Copy code">
             <span class="copy-text">Copy</span>
-            <span class="check-text hidden" style="color: var(--site-accent);">Copied</span>
+            <span class="check-text hidden text-(--site-accent)">Copied</span>
           </button>
         </div>
 
@@ -195,7 +194,7 @@ defmodule SutrauiDemoWeb.DocsComponents do
 
   def prose(assigns) do
     ~H"""
-    <p class="leading-7 [&:not(:first-child)]:mt-4" style="color: var(--fg-muted);">
+    <p class="leading-7 [&:not(:first-child)]:mt-4 text-(--fg-muted)">
       {render_slot(@inner_block)}
     </p>
     """
@@ -206,10 +205,7 @@ defmodule SutrauiDemoWeb.DocsComponents do
 
   def callout(assigns) do
     ~H"""
-    <div
-      class="my-4 p-4 rounded-lg text-sm leading-relaxed"
-      style="background: var(--bg-subtle); border: 1px solid var(--border);"
-    >
+    <div class="my-4 p-4 rounded-lg text-sm leading-relaxed bg-(--bg-subtle) border border-(--border)">
       {render_slot(@inner_block)}
     </div>
     """
@@ -219,7 +215,7 @@ defmodule SutrauiDemoWeb.DocsComponents do
 
   def list(assigns) do
     ~H"""
-    <ul class="my-4 ml-5 list-disc space-y-1" style="color: var(--fg-muted);">
+    <ul class="my-4 ml-5 list-disc space-y-1 text-(--fg-muted)">
       {render_slot(@inner_block)}
     </ul>
     """
@@ -240,15 +236,12 @@ defmodule SutrauiDemoWeb.DocsComponents do
   def step(assigns) do
     ~H"""
     <div class="relative pl-10 pb-8 last:pb-0">
-      <div
-        class="absolute left-0 flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium"
-        style="background: var(--fg); color: var(--bg);"
-      >
+      <div class="absolute left-0 flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium bg-(--fg) text-(--bg)">
         {@number}
       </div>
       <div>
         <h3 class="font-medium mb-2">{@title}</h3>
-        <div style="color: var(--fg-muted);">
+        <div class="text-(--fg-muted)">
           {render_slot(@inner_block)}
         </div>
       </div>
@@ -274,14 +267,14 @@ defmodule SutrauiDemoWeb.DocsComponents do
 
   def props_table(assigns) do
     ~H"""
-    <div class="my-4 border rounded-lg overflow-hidden" style="border-color: var(--border);">
+    <div class="my-4 border rounded-lg overflow-hidden border-(--border)">
       <table class="w-full text-sm">
         <thead>
-          <tr style="background: var(--bg-subtle); border-bottom: 1px solid var(--border);">
-            <th class="px-4 py-2 text-left font-medium" style="color: var(--fg);">Prop</th>
-            <th class="px-4 py-2 text-left font-medium" style="color: var(--fg);">Type</th>
-            <th class="px-4 py-2 text-left font-medium" style="color: var(--fg);">Default</th>
-            <th class="px-4 py-2 text-left font-medium" style="color: var(--fg);">Description</th>
+          <tr class="bg-(--bg-subtle) border-b border-(--border)">
+            <th class="px-4 py-2 text-left font-medium text-(--fg)">Prop</th>
+            <th class="px-4 py-2 text-left font-medium text-(--fg)">Type</th>
+            <th class="px-4 py-2 text-left font-medium text-(--fg)">Default</th>
+            <th class="px-4 py-2 text-left font-medium text-(--fg)">Description</th>
           </tr>
         </thead>
         <tbody>
@@ -300,23 +293,20 @@ defmodule SutrauiDemoWeb.DocsComponents do
 
   def prop(assigns) do
     ~H"""
-    <tr style="border-bottom: 1px solid var(--border);">
+    <tr class="border-b border-(--border)">
       <td class="px-4 py-2">
-        <code
-          class="px-1.5 py-0.5 rounded text-xs"
-          style="background: var(--bg-muted); font-family: var(--font-mono);"
-        >
+        <code class="px-1.5 py-0.5 rounded text-xs bg-(--bg-muted) font-mono">
           {@name}
         </code>
-        <span :if={@required} class="ml-1 text-xs" style="color: var(--destructive);">*</span>
+        <span :if={@required} class="ml-1 text-xs text-destructive">*</span>
       </td>
-      <td class="px-4 py-2" style="color: var(--fg-muted);">
-        <code class="text-xs" style="font-family: var(--font-mono);">{@type}</code>
+      <td class="px-4 py-2 text-(--fg-muted)">
+        <code class="text-xs font-mono">{@type}</code>
       </td>
-      <td class="px-4 py-2" style="color: var(--fg-muted);">
-        <code class="text-xs" style="font-family: var(--font-mono);">{@default}</code>
+      <td class="px-4 py-2 text-(--fg-muted)">
+        <code class="text-xs font-mono">{@default}</code>
       </td>
-      <td class="px-4 py-2" style="color: var(--fg-muted);">
+      <td class="px-4 py-2 text-(--fg-muted)">
         {render_slot(@inner_block)}
       </td>
     </tr>

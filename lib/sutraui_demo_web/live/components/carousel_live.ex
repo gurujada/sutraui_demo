@@ -14,28 +14,19 @@ defmodule SutrauiDemoWeb.Components.CarouselLive do
       />
 
       <.component_demo title="Basic" code={basic_code()}>
-        <.carousel id="basic-carousel" class="max-w-md">
+        <.carousel nonce={@csp_nonce} id="basic-carousel" class="max-w-md">
           <:item>
-            <div
-              class="flex aspect-video items-center justify-center rounded-lg"
-              style="background: var(--bg-muted);"
-            >
+            <div class="flex aspect-video items-center justify-center rounded-lg bg-(--bg-muted)">
               <span class="text-2xl font-semibold">Slide 1</span>
             </div>
           </:item>
           <:item>
-            <div
-              class="flex aspect-video items-center justify-center rounded-lg"
-              style="background: var(--bg-muted);"
-            >
+            <div class="flex aspect-video items-center justify-center rounded-lg bg-(--bg-muted)">
               <span class="text-2xl font-semibold">Slide 2</span>
             </div>
           </:item>
           <:item>
-            <div
-              class="flex aspect-video items-center justify-center rounded-lg"
-              style="background: var(--bg-muted);"
-            >
+            <div class="flex aspect-video items-center justify-center rounded-lg bg-(--bg-muted)">
               <span class="text-2xl font-semibold">Slide 3</span>
             </div>
           </:item>
@@ -48,24 +39,24 @@ defmodule SutrauiDemoWeb.Components.CarouselLive do
       </.prose>
 
       <.component_demo title="Image Carousel" code={images_code()}>
-        <.carousel id="image-carousel" class="max-w-lg">
+        <.carousel nonce={@csp_nonce} id="image-carousel" class="max-w-lg">
           <:item>
             <img
-              src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop"
+              src="/images/demo/scene-1506905925346-21bda4d32df4.jpg"
               alt="Mountain landscape"
               class="w-full rounded-lg object-cover aspect-video"
             />
           </:item>
           <:item>
             <img
-              src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop"
+              src="/images/demo/scene-1469474968028-56623f02e42e.jpg"
               alt="Nature scene"
               class="w-full rounded-lg object-cover aspect-video"
             />
           </:item>
           <:item>
             <img
-              src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=600&h=400&fit=crop"
+              src="/images/demo/scene-1426604966848-d7adac402bff.jpg"
               alt="Forest path"
               class="w-full rounded-lg object-cover aspect-video"
             />
@@ -81,28 +72,19 @@ defmodule SutrauiDemoWeb.Components.CarouselLive do
       </.prose>
 
       <.component_demo title="Looping Carousel" code={loop_code()}>
-        <.carousel id="loop-carousel" loop class="max-w-md">
+        <.carousel nonce={@csp_nonce} id="loop-carousel" loop class="max-w-md">
           <:item>
-            <div
-              class="flex aspect-video items-center justify-center rounded-lg"
-              style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"
-            >
+            <div class="flex aspect-video items-center justify-center rounded-lg bg-[linear-gradient(135deg,#667eea,#764ba2)]">
               <span class="text-2xl font-semibold text-white">First</span>
             </div>
           </:item>
           <:item>
-            <div
-              class="flex aspect-video items-center justify-center rounded-lg"
-              style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"
-            >
+            <div class="flex aspect-video items-center justify-center rounded-lg bg-[linear-gradient(135deg,#f093fb,#f5576c)]">
               <span class="text-2xl font-semibold text-white">Second</span>
             </div>
           </:item>
           <:item>
-            <div
-              class="flex aspect-video items-center justify-center rounded-lg"
-              style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"
-            >
+            <div class="flex aspect-video items-center justify-center rounded-lg bg-[linear-gradient(135deg,#4facfe,#00f2fe)]">
               <span class="text-2xl font-semibold text-white">Third</span>
             </div>
           </:item>
@@ -117,28 +99,19 @@ defmodule SutrauiDemoWeb.Components.CarouselLive do
       </.prose>
 
       <.component_demo title="Minimal Carousel" code={minimal_code()}>
-        <.carousel id="minimal-carousel" show_arrows={false} class="max-w-md">
+        <.carousel nonce={@csp_nonce} id="minimal-carousel" show_arrows={false} class="max-w-md">
           <:item>
-            <div
-              class="flex aspect-video items-center justify-center rounded-lg"
-              style="background: var(--bg-muted);"
-            >
+            <div class="flex aspect-video items-center justify-center rounded-lg bg-(--bg-muted)">
               <span class="text-lg">Swipe or use indicators</span>
             </div>
           </:item>
           <:item>
-            <div
-              class="flex aspect-video items-center justify-center rounded-lg"
-              style="background: var(--bg-muted);"
-            >
+            <div class="flex aspect-video items-center justify-center rounded-lg bg-(--bg-muted)">
               <span class="text-lg">No arrow buttons</span>
             </div>
           </:item>
           <:item>
-            <div
-              class="flex aspect-video items-center justify-center rounded-lg"
-              style="background: var(--bg-muted);"
-            >
+            <div class="flex aspect-video items-center justify-center rounded-lg bg-(--bg-muted)">
               <span class="text-lg">Clean and minimal</span>
             </div>
           </:item>
@@ -155,20 +128,14 @@ defmodule SutrauiDemoWeb.Components.CarouselLive do
       </.prose>
 
       <.component_demo title="Fixed Size" code={sizing_code()}>
-        <.carousel id="sized-carousel" width="w-[300px]" height="h-[200px]">
+        <.carousel nonce={@csp_nonce} id="sized-carousel" width="w-[300px]" height="h-[200px]">
           <:item>
-            <div
-              class="flex h-full w-full items-center justify-center rounded-lg"
-              style="background: var(--bg-muted);"
-            >
+            <div class="flex h-full w-full items-center justify-center rounded-lg bg-(--bg-muted)">
               <span>300 x 200</span>
             </div>
           </:item>
           <:item>
-            <div
-              class="flex h-full w-full items-center justify-center rounded-lg"
-              style="background: var(--bg-muted);"
-            >
+            <div class="flex h-full w-full items-center justify-center rounded-lg bg-(--bg-muted)">
               <span>Fixed size</span>
             </div>
           </:item>
@@ -183,28 +150,19 @@ defmodule SutrauiDemoWeb.Components.CarouselLive do
       </.prose>
 
       <.component_demo title="Gap Between Items" code={gap_code()}>
-        <.carousel id="gap-carousel" gap="gap-4" class="max-w-lg">
+        <.carousel nonce={@csp_nonce} id="gap-carousel" gap="gap-4" class="max-w-lg">
           <:item>
-            <div
-              class="flex aspect-video items-center justify-center rounded-lg"
-              style="background: var(--bg-muted);"
-            >
+            <div class="flex aspect-video items-center justify-center rounded-lg bg-(--bg-muted)">
               <span>Item 1</span>
             </div>
           </:item>
           <:item>
-            <div
-              class="flex aspect-video items-center justify-center rounded-lg"
-              style="background: var(--bg-muted);"
-            >
+            <div class="flex aspect-video items-center justify-center rounded-lg bg-(--bg-muted)">
               <span>Item 2</span>
             </div>
           </:item>
           <:item>
-            <div
-              class="flex aspect-video items-center justify-center rounded-lg"
-              style="background: var(--bg-muted);"
-            >
+            <div class="flex aspect-video items-center justify-center rounded-lg bg-(--bg-muted)">
               <span>Item 3</span>
             </div>
           </:item>

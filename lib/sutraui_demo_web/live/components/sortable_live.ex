@@ -6,12 +6,12 @@ defmodule SutrauiDemoWeb.Components.SortableLive do
   @chapters ["Choosing paper", "Folding the sheets", "Sewing on tapes", "Gluing the spine"]
 
   @photos [
-    {"Mountains", "photo-1506905925346-21bda4d32df4"},
-    {"Lake", "photo-1501785888041-af3ef285b470"},
-    {"Forest", "photo-1441974231531-c6227db76b6e"},
-    {"Beach", "photo-1507525428034-b723cf961d3e"},
-    {"Valley", "photo-1469474968028-56623f02e42e"},
-    {"Desert", "photo-1509316785289-025f5b846b35"}
+    {"Mountains", "1506905925346-21bda4d32df4"},
+    {"Lake", "1501785888041-af3ef285b470"},
+    {"Forest", "1441974231531-c6227db76b6e"},
+    {"Beach", "1507525428034-b723cf961d3e"},
+    {"Valley", "1469474968028-56623f02e42e"},
+    {"Desert", "1509316785289-025f5b846b35"}
   ]
 
   @tiles [
@@ -94,7 +94,7 @@ defmodule SutrauiDemoWeb.Components.SortableLive do
           item_class="w-36 shrink-0 overflow-hidden p-0"
         >
           <img
-            src={"https://images.unsplash.com/#{photo.src}?w=288&h=192&fit=crop"}
+            src={"/images/demo/scene-#{photo.src}.jpg"}
             alt=""
             draggable="false"
             class="h-24 w-full object-cover"

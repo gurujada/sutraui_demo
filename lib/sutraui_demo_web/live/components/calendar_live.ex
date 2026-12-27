@@ -33,7 +33,7 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
       />
 
       <.component_demo title="Static" code={static_code()}>
-        <.calendar year={2026} month={6} />
+        <.calendar nonce={@csp_nonce} year={2026} month={6} />
       </.component_demo>
 
       <.section_heading id="date-picker-composition">Date Picker Composition</.section_heading>
@@ -55,7 +55,7 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
           class="w-full max-w-sm space-y-2"
         >
           <.label for="booking-date">Date</.label>
-          <.popover id="booking-date-popover" class="p-0">
+          <.popover nonce={@csp_nonce} id="booking-date-popover" class="p-0">
             <:trigger>
               <span class="inline-flex h-9 w-64 items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-xs">
                 <span>{date_label(@picker_selected)}</span>
@@ -91,6 +91,7 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
               </label>
             </div>
             <.calendar
+              nonce={@csp_nonce}
               id="booking-date-calendar"
               class="rounded-t-none border-0 shadow-none"
               year={@picker_year}
@@ -127,6 +128,7 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
       <.component_demo title="Single Selection" code={interactive_code()}>
         <div class="grid justify-items-center gap-4">
           <.calendar
+            nonce={@csp_nonce}
             id="single-selection-calendar"
             year={@year}
             month={@month}
@@ -154,7 +156,7 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
       </.prose>
 
       <.component_demo title="Monday Start" code={monday_code()}>
-        <.calendar year={2026} month={6} week_start={1} />
+        <.calendar nonce={@csp_nonce} year={2026} month={6} week_start={1} />
       </.component_demo>
 
       <.section_heading id="range">Range Selection</.section_heading>
@@ -173,6 +175,7 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
       <.component_demo title="Date Range" code={range_code()}>
         <div class="grid justify-items-center gap-4">
           <.calendar
+            nonce={@csp_nonce}
             id="date-range-calendar"
             year={@range_year}
             month={@range_month}
@@ -205,6 +208,7 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
 
       <.component_demo title="Weekdays, From Today" code={disabled_code()}>
         <.calendar
+          nonce={@csp_nonce}
           id="rules-calendar"
           year={@rules_year}
           month={@rules_month}

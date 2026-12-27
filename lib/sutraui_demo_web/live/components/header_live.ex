@@ -7,7 +7,10 @@ defmodule SutrauiDemoWeb.Components.HeaderLive do
 
   def render(assigns) do
     ~H"""
-    <Layouts.docs flash={@flash} current_path="/docs/components/header">
+    <Layouts.docs
+      flash={@flash}
+      current_path="/docs/components/header"
+    >
       <.docs_header
         title="Header"
         description="A page header component for titles, subtitles, and action buttons."

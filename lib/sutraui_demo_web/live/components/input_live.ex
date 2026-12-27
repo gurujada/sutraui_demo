@@ -96,7 +96,7 @@ defmodule SutrauiDemoWeb.Components.InputLive do
           <.input name="plan" type="select" label="Plan" options={["Free", "Pro"]} value="Pro" />
           <.input name="due" type="date" label="Due" />
           <.input name="note" type="textarea" label="Note" rows="2" />
-          <.input name="level" type="range" label="Level" value="30" />
+          <.input nonce={@csp_nonce} name="level" type="range" label="Level" value="30" />
           <.input name="alerts" type="switch" label="Email alerts" checked />
         </div>
       </.component_demo>

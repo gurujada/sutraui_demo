@@ -15,7 +15,7 @@ defmodule SutrauiDemoWeb.Components.DrawerLive do
           <.icon name="lucide-menu" class="size-4" /> Open the drawer
         </.drawer_trigger>
       </.component_demo>
-      <.drawer id="nav-drawer" label="Acme">
+      <.drawer nonce={@csp_nonce} id="nav-drawer" label="Acme">
         <:header>
           <span class="flex size-6 items-center justify-center rounded-md bg-primary text-xs text-primary-foreground">
             A
@@ -68,7 +68,13 @@ defmodule SutrauiDemoWeb.Components.DrawerLive do
           </.drawer_trigger>
         </div>
       </.component_demo>
-      <.drawer :for={side <- ~w(right top bottom)} id={"drawer-#{side}"} side={side} label="Help">
+      <.drawer
+        :for={side <- ~w(right top bottom)}
+        nonce={@csp_nonce}
+        id={"drawer-#{side}"}
+        side={side}
+        label="Help"
+      >
         <.drawer_group label="Learn">
           <.drawer_item navigate="/docs">Introduction</.drawer_item>
           <.drawer_item navigate="/docs/components">Components</.drawer_item>

@@ -25,7 +25,7 @@ defmodule SutrauiDemoWeb.Components.TabsLive do
       />
 
       <.component_demo title="Basic Tabs" code={basic_code()}>
-        <.tabs id="demo-tabs-1" default_value="account" class="w-full max-w-md">
+        <.tabs nonce={@csp_nonce} id="demo-tabs-1" default_value="account" class="w-full max-w-md">
           <:tab value="account">Account</:tab>
           <:tab value="password">Password</:tab>
           <:tab value="settings">Settings</:tab>
@@ -62,7 +62,7 @@ defmodule SutrauiDemoWeb.Components.TabsLive do
       </.prose>
 
       <.component_demo title="Disabled Tab" code={disabled_code()}>
-        <.tabs id="demo-tabs-2" default_value="tab1" class="w-full max-w-md">
+        <.tabs nonce={@csp_nonce} id="demo-tabs-2" default_value="tab1" class="w-full max-w-md">
           <:tab value="tab1">Active</:tab>
           <:tab value="tab2" disabled>Disabled</:tab>
           <:tab value="tab3">Also Active</:tab>
@@ -92,7 +92,7 @@ defmodule SutrauiDemoWeb.Components.TabsLive do
       </.prose>
 
       <.component_demo title="URL Tabs" code={url_code()}>
-        <.tabs id="demo-url-tabs" value={@view} keep class="w-full max-w-md">
+        <.tabs nonce={@csp_nonce} id="demo-url-tabs" value={@view} keep class="w-full max-w-md">
           <:tab value="list" patch="/docs/components/tabs?view=list">List</:tab>
           <:tab value="board" patch="/docs/components/tabs?view=board">Board</:tab>
           <:panel value="list">
@@ -113,7 +113,11 @@ defmodule SutrauiDemoWeb.Components.TabsLive do
         <.list_item>
           For separate LiveViews use
           <.inline_code>navigate</.inline_code>
-          and leave the panels out.
+          and leave the panels out, as on
+          <.text_link
+            navigate="/docs/components/url-tabs"
+            label="URL Tabs"
+          />.
         </.list_item>
       </.list>
 

@@ -15,6 +15,7 @@ defmodule SutrauiDemoWeb.Components.CommandLive do
 
       <.component_demo title="Inline Command" code={inline_code()}>
         <.command
+          nonce={@csp_nonce}
           id="demo-command"
           placeholder="Search actions..."
           class="w-full max-w-sm rounded-lg border bg-popover shadow-md"
@@ -60,7 +61,7 @@ defmodule SutrauiDemoWeb.Components.CommandLive do
           </.button>
           <p :if={@chosen} class="text-sm text-muted-foreground">Assigned to {@chosen}</p>
         </div>
-        <.command_dialog id="demo-command-dialog" placeholder="Search people...">
+        <.command_dialog nonce={@csp_nonce} id="demo-command-dialog" placeholder="Search people...">
           <.command_group heading="Team">
             <.command_item
               :for={name <- ["Asha Rao", "Ben Ito", "Carla Diaz"]}

@@ -2,9 +2,9 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
   use SutrauiDemoWeb, :live_view
 
   @faces %{
-    "alex" => "photo-1472099645785-5658abf4ff4e",
-    "sarah" => "photo-1494790108377-be9c29b29330",
-    "mike" => "photo-1507003211169-0a1dd7228f2d"
+    "alex" => "1472099645785-5658abf4ff4e",
+    "sarah" => "1494790108377-be9c29b29330",
+    "mike" => "1507003211169-0a1dd7228f2d"
   }
 
   def mount(_params, _session, socket) do
@@ -99,7 +99,7 @@ defmodule SutrauiDemoWeb.Components.TimelineLive do
   end
 
   defp face(name),
-    do: "https://images.unsplash.com/#{@faces[name]}?w=64&h=64&fit=crop&crop=face"
+    do: "/images/demo/face-#{@faces[name]}.jpg"
 
   defp basic_code do
     """

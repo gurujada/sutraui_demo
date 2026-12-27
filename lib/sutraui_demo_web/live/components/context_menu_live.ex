@@ -25,7 +25,7 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
         class="[&_.demo-preview]:min-h-[300px]"
       >
         <div class="grid w-full gap-4">
-          <.context_menu id="message-menu" trigger_class="w-full">
+          <.context_menu nonce={@csp_nonce} id="message-menu" trigger_class="w-full">
             <:trigger>
               <div class="flex h-40 w-full items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
                 Right click here
@@ -71,7 +71,7 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
         code={shortcuts_code()}
         class="[&_.demo-preview]:min-h-[300px]"
       >
-        <.context_menu id="editor-menu" trigger_class="w-full">
+        <.context_menu nonce={@csp_nonce} id="editor-menu" trigger_class="w-full">
           <:trigger>
             <div class="flex h-40 w-full items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
               Right click the editor
@@ -99,7 +99,7 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
         code={checkbox_radio_code()}
         class="[&_.demo-preview]:min-h-[300px]"
       >
-        <.context_menu id="settings-menu" trigger_class="w-full">
+        <.context_menu nonce={@csp_nonce} id="settings-menu" trigger_class="w-full">
           <:trigger>
             <div class="flex h-40 w-full items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
               Right click for settings
@@ -153,7 +153,7 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
         code={submenu_code()}
         class="[&_.demo-preview]:min-h-[300px]"
       >
-        <.context_menu id="share-menu" trigger_class="w-full">
+        <.context_menu nonce={@csp_nonce} id="share-menu" trigger_class="w-full">
           <:trigger>
             <div class="flex h-40 w-full items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
               Right click to share

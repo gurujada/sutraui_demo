@@ -22,8 +22,7 @@ defmodule SutrauiDemoWeb.Components.IndexLive do
             <.link
               :for={item <- group.items}
               {if(item[:external], do: [href: item.href, target: "_blank", rel: "noopener"], else: [navigate: item.href])}
-              class="group rounded-md border px-3 py-2 text-sm transition-colors hover:bg-muted/50"
-              style="border-color: var(--border);"
+              class="group rounded-md border px-3 py-2 text-sm transition-colors hover:bg-muted/50 border-(--border)"
             >
               <span class="flex min-w-0 items-center gap-2">
                 <span class="truncate font-medium text-foreground group-hover:text-primary">

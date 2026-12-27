@@ -62,7 +62,7 @@ defmodule SutrauiDemoWeb.Components.LoadingStateLive do
 
       <.component_demo title="Inline Usage" code={inline_code()}>
         <div class="flex items-center gap-4">
-          <span style="color: var(--fg-muted);">Saving changes</span>
+          <span class="text-(--fg-muted)">Saving changes</span>
           <.loading_state wrap_card={false} spinner_size="sm" message="" />
         </div>
       </.component_demo>

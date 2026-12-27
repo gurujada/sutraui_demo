@@ -17,6 +17,7 @@ defmodule SutrauiDemoWeb.Components.RangeSliderLive do
             <span class="text-muted-foreground tabular-nums">${@low} to ${@high}</span>
           </div>
           <.range_slider
+            nonce={@csp_nonce}
             name="price"
             min={0}
             max={1000}
@@ -55,6 +56,7 @@ defmodule SutrauiDemoWeb.Components.RangeSliderLive do
       <.component_demo title="Marks" code={marks_code()}>
         <div class="w-full max-w-sm pt-6 pb-4">
           <.range_slider
+            nonce={@csp_nonce}
             name="rating"
             min={0}
             max={5}
@@ -75,7 +77,14 @@ defmodule SutrauiDemoWeb.Components.RangeSliderLive do
       </.prose>
 
       <.component_demo title="Disabled" code={disabled_code()}>
-        <.range_slider name="locked" value_min={25} value_max={75} class="max-w-sm" disabled />
+        <.range_slider
+          nonce={@csp_nonce}
+          name="locked"
+          value_min={25}
+          value_max={75}
+          class="max-w-sm"
+          disabled
+        />
       </.component_demo>
     </Layouts.docs>
     """

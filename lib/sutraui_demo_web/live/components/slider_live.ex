@@ -21,7 +21,7 @@ defmodule SutrauiDemoWeb.Components.SliderLive do
               <output for="volume">{@volume}</output>%
             </span>
           </div>
-          <.slider id="volume" name="volume" value={@volume} />
+          <.slider nonce={@csp_nonce} id="volume" name="volume" value={@volume} />
         </form>
       </.component_demo>
       <.prose>
@@ -45,12 +45,27 @@ defmodule SutrauiDemoWeb.Components.SliderLive do
             <label for="opacity" class="font-medium">Opacity</label>
             <output for="opacity" class="text-muted-foreground tabular-nums">0.8</output>
           </div>
-          <.slider id="opacity" name="opacity" min={0} max={1} step={0.05} value={0.8} />
+          <.slider
+            nonce={@csp_nonce}
+            id="opacity"
+            name="opacity"
+            min={0}
+            max={1}
+            step={0.05}
+            value={0.8}
+          />
         </div>
       </.component_demo>
 
       <.component_demo title="Disabled" code={disabled_code()}>
-        <.slider id="locked" aria-label="Locked" value={30} class="max-w-sm" disabled />
+        <.slider
+          nonce={@csp_nonce}
+          id="locked"
+          aria-label="Locked"
+          value={30}
+          class="max-w-sm"
+          disabled
+        />
       </.component_demo>
     </Layouts.docs>
     """

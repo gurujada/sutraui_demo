@@ -46,23 +46,23 @@ defmodule SutrauiDemoWeb.Components.KbdLive do
         <div class="flex flex-col gap-3">
           <div class="flex items-center gap-1">
             <.kbd>Ctrl</.kbd>
-            <span style="color: var(--fg-muted);">+</span>
+            <span class="text-(--fg-muted)">+</span>
             <.kbd>C</.kbd>
-            <span class="ml-2 text-sm" style="color: var(--fg-muted);">Copy</span>
+            <span class="ml-2 text-sm text-(--fg-muted)">Copy</span>
           </div>
           <div class="flex items-center gap-1">
             <.kbd>Ctrl</.kbd>
-            <span style="color: var(--fg-muted);">+</span>
+            <span class="text-(--fg-muted)">+</span>
             <.kbd>V</.kbd>
-            <span class="ml-2 text-sm" style="color: var(--fg-muted);">Paste</span>
+            <span class="ml-2 text-sm text-(--fg-muted)">Paste</span>
           </div>
           <div class="flex items-center gap-1">
             <.kbd>Ctrl</.kbd>
-            <span style="color: var(--fg-muted);">+</span>
+            <span class="text-(--fg-muted)">+</span>
             <.kbd>Shift</.kbd>
-            <span style="color: var(--fg-muted);">+</span>
+            <span class="text-(--fg-muted)">+</span>
             <.kbd>Z</.kbd>
-            <span class="ml-2 text-sm" style="color: var(--fg-muted);">Redo</span>
+            <span class="ml-2 text-sm text-(--fg-muted)">Redo</span>
           </div>
         </div>
       </.component_demo>
@@ -76,23 +76,23 @@ defmodule SutrauiDemoWeb.Components.KbdLive do
         <div class="flex flex-col gap-3">
           <div class="flex items-center gap-1">
             <.kbd>⌘</.kbd>
-            <span style="color: var(--fg-muted);">+</span>
+            <span class="text-(--fg-muted)">+</span>
             <.kbd>K</.kbd>
-            <span class="ml-2 text-sm" style="color: var(--fg-muted);">Command palette</span>
+            <span class="ml-2 text-sm text-(--fg-muted)">Command palette</span>
           </div>
           <div class="flex items-center gap-1">
             <.kbd>⌘</.kbd>
-            <span style="color: var(--fg-muted);">+</span>
+            <span class="text-(--fg-muted)">+</span>
             <.kbd>S</.kbd>
-            <span class="ml-2 text-sm" style="color: var(--fg-muted);">Save</span>
+            <span class="ml-2 text-sm text-(--fg-muted)">Save</span>
           </div>
           <div class="flex items-center gap-1">
             <.kbd>⌥</.kbd>
-            <span style="color: var(--fg-muted);">+</span>
+            <span class="text-(--fg-muted)">+</span>
             <.kbd>⇧</.kbd>
-            <span style="color: var(--fg-muted);">+</span>
+            <span class="text-(--fg-muted)">+</span>
             <.kbd>F</.kbd>
-            <span class="ml-2 text-sm" style="color: var(--fg-muted);">Format</span>
+            <span class="ml-2 text-sm text-(--fg-muted)">Format</span>
           </div>
         </div>
       </.component_demo>
@@ -117,7 +117,7 @@ defmodule SutrauiDemoWeb.Components.KbdLive do
       </.prose>
 
       <.component_demo title="In Context" code={context_code()}>
-        <div class="space-y-3 text-sm" style="color: var(--fg);">
+        <div class="space-y-3 text-sm text-(--fg)">
           <p>
             Press
             <.kbd>⌘</.kbd>
@@ -147,26 +147,23 @@ defmodule SutrauiDemoWeb.Components.KbdLive do
       </.prose>
 
       <.component_demo title="Shortcut List" code={list_code()}>
-        <div
-          class="rounded-lg border divide-y"
-          style="background: var(--bg-elevated); border-color: var(--border); --tw-divide-opacity: 1; divide-color: var(--border);"
-        >
+        <div class="rounded-lg border divide-y bg-(--bg-elevated) border-(--border) divide-(--border)">
           <div class="flex items-center justify-between px-4 py-3">
-            <span class="text-sm" style="color: var(--fg);">Search</span>
+            <span class="text-sm text-(--fg)">Search</span>
             <div class="flex items-center gap-1">
               <.kbd>⌘</.kbd>
               <.kbd>K</.kbd>
             </div>
           </div>
           <div class="flex items-center justify-between px-4 py-3">
-            <span class="text-sm" style="color: var(--fg);">New file</span>
+            <span class="text-sm text-(--fg)">New file</span>
             <div class="flex items-center gap-1">
               <.kbd>⌘</.kbd>
               <.kbd>N</.kbd>
             </div>
           </div>
           <div class="flex items-center justify-between px-4 py-3">
-            <span class="text-sm" style="color: var(--fg);">Settings</span>
+            <span class="text-sm text-(--fg)">Settings</span>
             <div class="flex items-center gap-1">
               <.kbd>⌘</.kbd>
               <.kbd>,</.kbd>

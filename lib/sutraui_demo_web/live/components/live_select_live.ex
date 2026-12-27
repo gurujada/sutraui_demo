@@ -45,6 +45,7 @@ defmodule SutrauiDemoWeb.Components.LiveSelectLive do
       <.component_demo title="One" code={one_code()}>
         <.form for={@form} id="one-form" phx-change="validate" class="w-full max-w-sm">
           <.live_component
+            nonce={@csp_nonce}
             module={SutraUI.LiveSelect}
             id="country"
             field={@form[:country]}
@@ -77,6 +78,7 @@ defmodule SutrauiDemoWeb.Components.LiveSelectLive do
       <.component_demo title="Many" code={many_code()}>
         <.form for={@form} id="many-form" phx-change="validate" class="w-full max-w-sm">
           <.live_component
+            nonce={@csp_nonce}
             module={SutraUI.LiveSelect}
             id="tags"
             field={@form[:tags]}
@@ -98,6 +100,7 @@ defmodule SutrauiDemoWeb.Components.LiveSelectLive do
       <.component_demo title="New Values" code={own_code()}>
         <.form for={@form} id="own-form" phx-change="validate" class="w-full max-w-sm">
           <.live_component
+            nonce={@csp_nonce}
             module={SutraUI.LiveSelect}
             id="invite"
             field={@form[:invite]}

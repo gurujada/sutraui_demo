@@ -29,9 +29,11 @@ import topbar from "../vendor/topbar"
 import {DocsNav, placeDocsNav} from "./docs_nav"
 
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
+// The nonce of the page: hooks that come with a component carry the same one after live navigation
+const cspNonce = document.querySelector("script[nonce]")?.nonce || ""
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
-  params: {_csrf_token: csrfToken},
+  params: {_csrf_token: csrfToken, csp_nonce: cspNonce},
   hooks: {...sutraUiHooks, ...colocatedHooks, DocsNav},
 })
 

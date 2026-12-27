@@ -15,9 +15,9 @@ defmodule SutrauiDemoWeb.Components.AvatarLive do
 
       <.component_demo
         title="Default"
-        code={~s|<.avatar src="https://github.com/shadcn.png" alt="User" />|}
+        code={~s|<.avatar src="/images/demo/shadcn.jpg" alt="User" />|}
       >
-        <.avatar src="https://github.com/shadcn.png" alt="User" />
+        <.avatar src="/images/demo/shadcn.jpg" alt="User" />
       </.component_demo>
 
       <.section_heading id="with-initials">With Initials Fallback</.section_heading>
@@ -45,20 +45,20 @@ defmodule SutrauiDemoWeb.Components.AvatarLive do
       <.component_demo title="Sizes" code={sizes_code()}>
         <div class="flex items-end gap-4">
           <div class="text-center space-y-2">
-            <.avatar src="https://github.com/shadcn.png" alt="User" size="sm" />
-            <span class="block text-xs" style="color: var(--fg-muted);">sm</span>
+            <.avatar src="/images/demo/shadcn.jpg" alt="User" size="sm" />
+            <span class="block text-xs text-(--fg-muted)">sm</span>
           </div>
           <div class="text-center space-y-2">
-            <.avatar src="https://github.com/shadcn.png" alt="User" size="md" />
-            <span class="block text-xs" style="color: var(--fg-muted);">md</span>
+            <.avatar src="/images/demo/shadcn.jpg" alt="User" size="md" />
+            <span class="block text-xs text-(--fg-muted)">md</span>
           </div>
           <div class="text-center space-y-2">
-            <.avatar src="https://github.com/shadcn.png" alt="User" size="lg" />
-            <span class="block text-xs" style="color: var(--fg-muted);">lg</span>
+            <.avatar src="/images/demo/shadcn.jpg" alt="User" size="lg" />
+            <span class="block text-xs text-(--fg-muted)">lg</span>
           </div>
           <div class="text-center space-y-2">
-            <.avatar src="https://github.com/shadcn.png" alt="User" size="xl" />
-            <span class="block text-xs" style="color: var(--fg-muted);">xl</span>
+            <.avatar src="/images/demo/shadcn.jpg" alt="User" size="xl" />
+            <span class="block text-xs text-(--fg-muted)">xl</span>
           </div>
         </div>
       </.component_demo>
@@ -73,12 +73,12 @@ defmodule SutrauiDemoWeb.Components.AvatarLive do
       <.component_demo title="Shapes" code={shapes_code()}>
         <div class="flex items-center gap-4">
           <div class="text-center space-y-2">
-            <.avatar src="https://github.com/shadcn.png" alt="User" shape="circle" />
-            <span class="block text-xs" style="color: var(--fg-muted);">circle</span>
+            <.avatar src="/images/demo/shadcn.jpg" alt="User" shape="circle" />
+            <span class="block text-xs text-(--fg-muted)">circle</span>
           </div>
           <div class="text-center space-y-2">
-            <.avatar src="https://github.com/shadcn.png" alt="User" shape="square" />
-            <span class="block text-xs" style="color: var(--fg-muted);">square</span>
+            <.avatar src="/images/demo/shadcn.jpg" alt="User" shape="square" />
+            <span class="block text-xs text-(--fg-muted)">square</span>
           </div>
         </div>
       </.component_demo>
@@ -112,7 +112,14 @@ defmodule SutrauiDemoWeb.Components.AvatarLive do
       </.prose>
 
       <.component_demo title="Avatar Group" code={group_code()}>
-        <.avatar_group id="demo-avatar-group" label="Reviewers" people={people()} max={3} size="md" />
+        <.avatar_group
+          nonce={@csp_nonce}
+          id="demo-avatar-group"
+          label="Reviewers"
+          people={people()}
+          max={3}
+          size="md"
+        />
       </.component_demo>
 
       <.section_heading id="with-status">Status</.section_heading>

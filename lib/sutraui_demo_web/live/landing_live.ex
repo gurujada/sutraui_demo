@@ -214,6 +214,7 @@ defmodule SutrauiDemoWeb.LandingLive do
           </div>
           <.named tag="dropdown_menu">
             <.dropdown_menu
+              nonce={@csp_nonce}
               id="desk-more"
               trigger_class="btn-icon-ghost"
               chevron={false}

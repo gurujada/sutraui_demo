@@ -11,7 +11,7 @@ defmodule SutrauiDemoWeb.Components.PopoverLive do
       <.docs_header title="Popover" description="A small panel that a button opens, next to it." />
 
       <.component_demo title="With a Form" code={form_code()}>
-        <.popover id="range-popover" class="w-64">
+        <.popover nonce={@csp_nonce} id="range-popover" class="w-64">
           <:trigger><span class="btn-outline">Last {@days} days</span></:trigger>
           <.form for={%{}} id="range-form" phx-submit="range">
             <.input name="days" type="number" label="Days" value={@days} min="1" max="90" />
@@ -45,6 +45,7 @@ defmodule SutrauiDemoWeb.Components.PopoverLive do
                 {"top", "center"}
               ]
             }
+            nonce={@csp_nonce}
             id={"pop-#{side}-#{align}"}
             side={side}
             align={align}
@@ -64,7 +65,7 @@ defmodule SutrauiDemoWeb.Components.PopoverLive do
       </.prose>
 
       <.component_demo title="Trigger State" code={open_code()}>
-        <.popover id="more-popover">
+        <.popover nonce={@csp_nonce} id="more-popover">
           <:trigger :let={open}>
             <span class="btn-ghost">{if open, do: "Less", else: "More"}</span>
           </:trigger>

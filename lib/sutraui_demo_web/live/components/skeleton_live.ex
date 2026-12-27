@@ -53,10 +53,7 @@ defmodule SutrauiDemoWeb.Components.SkeletonLive do
       </.prose>
 
       <.component_demo title="Card Layout" code={card_code()}>
-        <div
-          class="p-4 rounded-lg border space-y-4"
-          style="background: var(--bg-elevated); border-color: var(--border);"
-        >
+        <div class="p-4 rounded-lg border space-y-4 bg-(--bg-elevated) border-(--border)">
           <.skeleton class="h-[150px] w-full" />
           <div class="space-y-2">
             <.skeleton class="h-5 w-[60%]" />
@@ -81,23 +78,23 @@ defmodule SutrauiDemoWeb.Components.SkeletonLive do
         <div class="flex flex-wrap gap-4">
           <div class="text-center space-y-2">
             <.skeleton class="size-20" radius="none" />
-            <span class="text-xs" style="color: var(--fg-muted);">none</span>
+            <span class="text-xs text-(--fg-muted)">none</span>
           </div>
           <div class="text-center space-y-2">
             <.skeleton class="size-20" radius="sm" />
-            <span class="text-xs" style="color: var(--fg-muted);">sm</span>
+            <span class="text-xs text-(--fg-muted)">sm</span>
           </div>
           <div class="text-center space-y-2">
             <.skeleton class="size-20" radius="md" />
-            <span class="text-xs" style="color: var(--fg-muted);">md</span>
+            <span class="text-xs text-(--fg-muted)">md</span>
           </div>
           <div class="text-center space-y-2">
             <.skeleton class="size-20" radius="lg" />
-            <span class="text-xs" style="color: var(--fg-muted);">lg</span>
+            <span class="text-xs text-(--fg-muted)">lg</span>
           </div>
           <div class="text-center space-y-2">
             <.skeleton class="size-20" radius="full" />
-            <span class="text-xs" style="color: var(--fg-muted);">full</span>
+            <span class="text-xs text-(--fg-muted)">full</span>
           </div>
         </div>
       </.component_demo>

@@ -32,6 +32,7 @@ defmodule SutrauiDemoWeb.Components.FileUploadLive do
           class="w-full max-w-lg"
         >
           <.file_upload
+            nonce={@csp_nonce}
             upload={@uploads.documents}
             label="Drop documents here"
             description="Up to three. PDF, PNG or ZIP, 10 MB each."
@@ -53,6 +54,7 @@ defmodule SutrauiDemoWeb.Components.FileUploadLive do
           class="w-full max-w-sm"
         >
           <.file_upload
+            nonce={@csp_nonce}
             upload={@uploads.avatar}
             label="Profile photo"
             description="JPG or PNG, 2 MB."
