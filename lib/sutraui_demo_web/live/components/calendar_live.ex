@@ -50,6 +50,7 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
         <.form
           for={%{}}
           as={:booking}
+          id="booking-month-form"
           phx-change="jump_picker_month"
           class="w-full max-w-sm space-y-2"
         >

@@ -51,6 +51,16 @@ defmodule SutrauiDemoWeb.DocsPagesTest do
            ]
   end
 
+  test "the best three of them have a flame" do
+    hot =
+      for s <- SutrauiDemoWeb.Layouts.nav_items(),
+          i <- s.items,
+          to_string(i[:marker]) =~ "🔥",
+          do: i.label
+
+    assert Enum.sort(hot) == ["Chat", "Command Palette", "Sortable"]
+  end
+
   test "the confirm dialog sends its event with the extra field", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/docs/components/confirm")
     view |> element("#demo-retire-form") |> render_submit(%{"reason" => "Outdated"})

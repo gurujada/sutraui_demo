@@ -11,7 +11,6 @@ defmodule SutrauiDemoWeb.Components.IndexLiveTest do
     assert html =~ ~s(href="/docs/components/button")
     assert html =~ ~s(href="/docs/components/response")
     assert html =~ "New"
-    refute html =~ "🔥"
     assert html =~ "bg-blue-500/10"
   end
 

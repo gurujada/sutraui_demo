@@ -558,39 +558,12 @@ body {
     background: oklch(0.606 0.25 292.7);
 }
 
-.land-index {
-    columns: 2;
-    column-gap: 2rem;
-}
-@media (min-width: 48rem) {
-    .land-index {
-        columns: 4;
-    }
-}
-.land-entry {
-    display: inline-block;
-    padding: 0.25rem 0;
-    color: var(--fg);
-    text-decoration: underline transparent;
-    text-underline-offset: 0.25em;
-    transition: text-decoration-color 0.15s;
-}
-.land-entry:hover,
-.land-entry:focus-visible {
-    text-decoration-color: var(--site-accent);
-}
 .text-link {
     text-decoration: underline var(--fg-muted);
     text-underline-offset: 0.25em;
 }
 .text-link:hover {
     text-decoration-color: currentColor;
-}
-
-.land-new {
-    margin-left: 0.4rem;
-    font-size: 0.75rem;
-    color: var(--site-accent);
 }
 
 /* ========================================

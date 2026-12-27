@@ -109,32 +109,7 @@ defmodule SutrauiDemoWeb.LandingLive do
         </dl>
       </section>
 
-      <section class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 md:pt-32">
-        <h2 class="land-heading">Index</h2>
-        <div class="land-index mt-10">
-          <div :for={section <- index()} class="mb-9 break-inside-avoid">
-            <h3 class="mb-2 text-sm text-muted-foreground">{section.group}</h3>
-            <ul>
-              <li :for={item <- section.items}>
-                <a
-                  :if={item[:external]}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener"
-                  class="land-entry"
-                >
-                  {item.label} <Layouts.live_demo_badge class="ml-1.5" />
-                </a>
-                <.link :if={!item[:external]} navigate={item.href} class="land-entry">
-                  {item.label}<span :if={item[:marker]} class="land-new">new</span>
-                </.link>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="mx-auto max-w-6xl px-4 pt-14 pb-24 sm:px-6 md:pt-24 md:pb-36">
+      <section class="mx-auto max-w-6xl px-4 pt-20 pb-24 sm:px-6 md:pt-32 md:pb-36">
         <h2 class="land-heading">Install it</h2>
         <ol class="mt-10 grid gap-8 lg:grid-cols-3">
           <li :for={{step, language, code} <- steps()} class="min-w-0">
@@ -453,8 +428,6 @@ defmodule SutrauiDemoWeb.LandingLive do
   end
 
   # ── Words and code ──────────────────────────────────────────────────────
-
-  defp index, do: Enum.reject(Layouts.nav_items(), &(&1.group == "Getting Started"))
 
   defp form_code do
     """

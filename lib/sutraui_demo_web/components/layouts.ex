@@ -810,7 +810,7 @@ defmodule SutrauiDemoWeb.Layouts do
           icon: "lucide-command",
           href: "/docs/components/command-palette",
           keywords: ["palette", "cmdk", "spotlight", "shortcut", "search", "actions"],
-          marker: "New"
+          marker: "New 🔥"
         },
         %{
           label: "Confirm",
@@ -897,7 +897,7 @@ defmodule SutrauiDemoWeb.Layouts do
           icon: "lucide-arrow-down-up",
           href: "/docs/components/sortable",
           keywords: ["drag", "drop", "reorder", "order", "sort", "move", "cards"],
-          marker: "New"
+          marker: "New 🔥"
         },
         %{
           label: "Table",
@@ -928,7 +928,7 @@ defmodule SutrauiDemoWeb.Layouts do
           icon: "lucide-messages-square",
           href: "/docs/components/chat",
           keywords: ["ai", "message", "conversation", "composer"],
-          marker: "New"
+          marker: "New 🔥"
         },
         %{
           label: "Response",
