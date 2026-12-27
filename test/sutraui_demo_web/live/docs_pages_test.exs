@@ -46,6 +46,7 @@ defmodule SutrauiDemoWeb.DocsPagesTest do
              "Date Picker",
              "Form Guard",
              "Rows For",
+             "Sortable",
              "Time"
            ]
   end

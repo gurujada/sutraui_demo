@@ -57,7 +57,11 @@ defmodule SutrauiDemoWeb.Components.RowsForLive do
       <.prose>
         Drag a row by its handle, or focus the handle and use the arrow keys. It is Phoenix&#39;s
         <.inline_code>inputs_for</.inline_code>
-        with the buttons around it.
+        with the buttons around it. For a list that is not in a form, use
+        <.text_link
+          navigate="/docs/components/sortable"
+          label="Sortable"
+        />.
       </.prose>
 
       <.section_heading id="changeset">The Changeset</.section_heading>

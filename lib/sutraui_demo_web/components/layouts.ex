@@ -893,6 +893,13 @@ defmodule SutrauiDemoWeb.Layouts do
           keywords: ["list", "row", "card", "leading", "trailing"]
         },
         %{
+          label: "Sortable",
+          icon: "lucide-arrow-down-up",
+          href: "/docs/components/sortable",
+          keywords: ["drag", "drop", "reorder", "order", "sort", "move", "cards"],
+          marker: "New"
+        },
+        %{
           label: "Table",
           icon: "lucide-table",
           href: "/docs/components/table",
