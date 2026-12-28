@@ -251,6 +251,7 @@ defmodule SutrauiDemoWeb.Docs.InstallationLive do
 
   defp hooks_code do
     """
+    import {hooks as colocatedHooks} from "phoenix-colocated/my_app"
     import {hooks as sutraUiHooks} from "phoenix-colocated/sutra_ui"
 
     const liveSocket = new LiveSocket("/live", Socket, {
