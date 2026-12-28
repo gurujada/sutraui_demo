@@ -20,7 +20,13 @@ defmodule SutrauiDemoWeb.Components.ItemLive do
             <:title>{name}</:title>
             <:description>{line}</:description>
             <:trailing>
-              <.button variant="ghost" size="icon" aria-label={"Message #{name}"}>
+              <.button
+                variant="ghost"
+                size="icon"
+                aria-label={"Message #{name}"}
+                phx-click="show_toast"
+                phx-value-title={"Message to #{name}"}
+              >
                 <.icon name="lucide-mail" class="size-4" />
               </.button>
             </:trailing>
@@ -48,7 +54,13 @@ defmodule SutrauiDemoWeb.Components.ItemLive do
             <:description>Plan, invoices and cards</:description>
             <:trailing><.icon name="lucide-chevron-right" class="size-4" /></:trailing>
           </.item>
-          <.item as="button" variant="muted" class="w-full text-left">
+          <.item
+            as="button"
+            variant="muted"
+            class="w-full text-left"
+            phx-click="show_toast"
+            phx-value-title="Card added"
+          >
             <:title>Add a card</:title>
           </.item>
         </div>
@@ -90,7 +102,7 @@ defmodule SutrauiDemoWeb.Components.ItemLive do
 
   defp variants_code do
     """
-    <.item variant="muted">...</.item>\
+    <.item variant="muted"><:title>Billing</:title></.item>\
     """
   end
 end

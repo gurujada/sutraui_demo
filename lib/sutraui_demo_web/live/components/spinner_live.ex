@@ -80,16 +80,16 @@ defmodule SutrauiDemoWeb.Components.SpinnerLive do
         <div class="flex flex-wrap gap-4">
           <.button disabled={@loading} phx-click="toggle_loading">
             <%= if @loading do %>
-              <.spinner_icon class="mr-2" /> Saving...
+              <.spinner_icon /> Saving...
             <% else %>
               Save Changes
             <% end %>
           </.button>
           <.button variant="outline" disabled>
-            <.spinner_icon class="mr-2" /> Processing
+            <.spinner_icon /> Processing
           </.button>
           <.button variant="secondary" disabled>
-            <.spinner_icon class="mr-2" /> Loading
+            <.spinner_icon /> Loading
           </.button>
         </div>
         <p class="mt-4 text-sm text-(--fg-muted)">
@@ -158,7 +158,7 @@ defmodule SutrauiDemoWeb.Components.SpinnerLive do
     """
     <.button disabled={@loading} phx-click="toggle_loading">
       <%= if @loading do %>
-        <.spinner_icon class="mr-2" /> Saving...
+        <.spinner_icon /> Saving...
       <% else %>
         Save Changes
       <% end %>

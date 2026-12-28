@@ -41,8 +41,8 @@ defmodule SutrauiDemoWeb.Components.EmptyLive do
           <:title>No projects</:title>
           <:description>Get started by creating a new project.</:description>
           <:actions>
-            <.button>
-              <.icon name="lucide-plus" class="size-4 mr-2" /> New Project
+            <.button phx-click="show_toast" phx-value-title="New project">
+              <.icon name="lucide-plus" class="size-4" /> New Project
             </.button>
           </:actions>
         </.empty>
@@ -70,7 +70,7 @@ defmodule SutrauiDemoWeb.Components.EmptyLive do
             <:title>No learners</:title>
             Invite someone to get started.
             <:action>
-              <.button size="sm" variant="outline">Invite</.button>
+              <.button size="sm" variant="outline" phx-click="show_toast" phx-value-title="Invited">Invite</.button>
             </:action>
           </.empty>
         </div>
@@ -91,7 +91,7 @@ defmodule SutrauiDemoWeb.Components.EmptyLive do
           <:title>No attachments</:title>
           <:description>Drag and drop files here or click to browse.</:description>
           <:actions>
-            <.button variant="outline">Browse Files</.button>
+            <.button variant="outline" phx-click="show_toast" phx-value-title="Browse files">Browse Files</.button>
           </:actions>
         </.empty>
       </.component_demo>
@@ -111,9 +111,14 @@ defmodule SutrauiDemoWeb.Components.EmptyLive do
           <:title>No results found</:title>
           <:description>Try adjusting your search or filters.</:description>
           <:footer>
-            <a href="#" class="text-sm underline text-primary">
+            <button
+              type="button"
+              class="text-sm underline text-primary"
+              phx-click="show_toast"
+              phx-value-title="Filters cleared"
+            >
               Clear all filters
-            </a>
+            </button>
           </:footer>
         </.empty>
       </.component_demo>

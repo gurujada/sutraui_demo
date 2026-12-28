@@ -1,6 +1,8 @@
 defmodule SutrauiDemoWeb.Components.StepperLive do
   use SutrauiDemoWeb, :live_view
 
+  alias SutraUI.Toast
+
   def mount(_params, _session, socket) do
     socket =
       socket
@@ -351,6 +353,12 @@ defmodule SutrauiDemoWeb.Components.StepperLive do
     end
   end
 
+  # The last step has no fields, so its form sends no `wizard`.
+  def handle_event("next_step", _params, socket) do
+    Toast.send(:success, "Workspace created")
+    {:noreply, assign(socket, wizard_step: "account", wizard_params: %{}, wizard_errors: %{})}
+  end
+
   defp horizontal_code do
     """
     <.stepper current={2}>
@@ -448,7 +456,7 @@ defmodule SutrauiDemoWeb.Components.StepperLive do
             name="wizard[full_name]"
             label="Full name"
             value={@wizard_params["full_name"]}
-            errors={field_errors(@wizard_field_errors, "full_name")}
+            errors={@field_errors["full_name"] || []}
             placeholder="Maya Chen"
           />
           <.input
@@ -456,7 +464,7 @@ defmodule SutrauiDemoWeb.Components.StepperLive do
             type="email"
             label="Email"
             value={@wizard_params["email"]}
-            errors={field_errors(@wizard_field_errors, "email")}
+            errors={@field_errors["email"] || []}
             placeholder="maya@example.com"
           />
         </:step>

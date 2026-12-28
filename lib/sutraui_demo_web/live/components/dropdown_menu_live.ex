@@ -221,13 +221,13 @@ defmodule SutrauiDemoWeb.Components.DropdownMenuLive do
 
   defp trigger_code do
     """
-    <.dropdown_menu id={"file-\#{@file.id}"} trigger_class="btn-sm-icon-ghost" chevron={false}>
+    <.dropdown_menu id={"file-\#{@file.id}"} trigger_class="btn-sm-icon-ghost" chevron={false} align="end">
       <:trigger>
         <.icon name="lucide-ellipsis" class="size-4" />
         <span class="sr-only">Actions for {@file.name}</span>
       </:trigger>
       <.dropdown_item phx-click="rename" phx-value-id={@file.id}>Rename</.dropdown_item>
-      <.dropdown_item phx-click="delete" phx-value-id={@file.id} data-confirm="Delete it?">
+      <.dropdown_item phx-click="delete" phx-value-id={@file.id} variant="destructive" data-confirm="Delete it?">
         Delete
       </.dropdown_item>
     </.dropdown_menu>\

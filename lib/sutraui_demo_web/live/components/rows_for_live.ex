@@ -75,7 +75,7 @@ defmodule SutrauiDemoWeb.Components.RowsForLive do
         a function of three arguments: the third is the row&#39;s place, to keep in a
         <.inline_code>position</.inline_code>
         field.
-        <.inline_code>sortable</.inline_code>
+        <.inline_code>sortable=&lbrace;false&rbrace;</.inline_code>
         takes the handle away.
       </.prose>
     </Layouts.docs>
@@ -98,7 +98,13 @@ defmodule SutrauiDemoWeb.Components.RowsForLive do
 
   defp lines_code do
     """
-    <.rows_for :let={line} field={@form[:lines]} label="Lines" add="Add a line">
+    <.rows_for
+      :let={line}
+      field={@form[:lines]}
+      label="Lines"
+      add="Add a line"
+      class="sm:grid-cols-[1fr_7rem]"
+    >
       <.input field={line[:item]} label="Item" />
       <.input field={line[:price]} type="number" label="Price" />
       <:empty>Nothing to bill yet.</:empty>

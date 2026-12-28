@@ -100,9 +100,11 @@ defmodule SutrauiDemoWeb.Components.BadgeLive do
 
       <.section_heading id="as-link">As Link</.section_heading>
       <.prose>
-        Badges can render as links when given an
+        With <.inline_code>navigate</.inline_code>,
+        <.inline_code>patch</.inline_code>
+        or
         <.inline_code>href</.inline_code>
-        prop.
+        a badge is a link.
       </.prose>
 
       <.component_demo title="As Link" code={link_code()}>

@@ -2,11 +2,11 @@ defmodule SutrauiDemoWeb.Components.TabsLive do
   use SutrauiDemoWeb, :live_view
 
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, page_title: "Tabs", view: "list", filter: "all")}
+    {:ok, assign(socket, page_title: "Tabs", view: "list", shape: "list", filter: "all")}
   end
 
   def handle_event("view", %{"value" => view}, socket),
-    do: {:noreply, assign(socket, view: view)}
+    do: {:noreply, assign(socket, shape: view)}
 
   def handle_event("filter", %{"filter" => filter}, socket),
     do: {:noreply, assign(socket, filter: filter)}
@@ -128,7 +128,7 @@ defmodule SutrauiDemoWeb.Components.TabsLive do
       </.prose>
 
       <.component_demo title="Segmented" code={segmented_code()}>
-        <.segmented id="demo-segmented" label="View" value={@view} click="view">
+        <.segmented id="demo-segmented" label="View" value={@shape} click="view">
           <:option value="list" label="List"></:option>
           <:option value="board" label="Board"></:option>
           <:option value="calendar" label="Calendar"></:option>
@@ -181,7 +181,7 @@ defmodule SutrauiDemoWeb.Components.TabsLive do
 
   defp url_code do
     """
-    <.tabs id="views" value={@view}>
+    <.tabs id="views" value={@view} keep>
       <:tab value="list" patch={~p"/tasks?view=list"}>List</:tab>
       <:tab value="board" patch={~p"/tasks?view=board"}>Board</:tab>
       <:panel value="list">...</:panel>

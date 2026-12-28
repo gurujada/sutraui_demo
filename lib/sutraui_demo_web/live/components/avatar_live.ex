@@ -24,7 +24,7 @@ defmodule SutrauiDemoWeb.Components.AvatarLive do
       <.prose>
         Use the
         <.inline_code>initials</.inline_code>
-        prop to display fallback text when no image is provided or if the image fails to load.
+        for when there is no image or, with an <.inline_code>id</.inline_code>, when it fails to load.
       </.prose>
 
       <.component_demo title="Initials" code={initials_code()}>

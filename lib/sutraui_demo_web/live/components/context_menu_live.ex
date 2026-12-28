@@ -1,13 +1,14 @@
 defmodule SutrauiDemoWeb.Components.ContextMenuLive do
   use SutrauiDemoWeb, :live_view
 
+  alias SutraUI.Toast
+
   def mount(_params, _session, socket) do
     {:ok,
      assign(socket,
        page_title: "Context Menu",
        auto_save: true,
-       view_mode: "list",
-       last_action: nil
+       view_mode: "list"
      )}
   end
 
@@ -32,31 +33,26 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
               </div>
             </:trigger>
             <.context_menu_label>Message</.context_menu_label>
-            <.context_menu_item phx-click="reply">
+            <.context_menu_item phx-click="do" phx-value-what="Reply">
               <.icon name="lucide-reply" class="size-4 text-muted-foreground" /> Reply
             </.context_menu_item>
-            <.context_menu_item phx-click="copy-link" phx-value-id="message-42">
+            <.context_menu_item phx-click="do" phx-value-what="Copy link">
               <.icon name="lucide-copy" class="size-4 text-muted-foreground" /> Copy link
             </.context_menu_item>
             <.context_menu_separator />
-            <.context_menu_item variant="destructive" phx-click="delete">
+            <.context_menu_item variant="destructive" phx-click="do" phx-value-what="Delete">
               <.icon name="lucide-trash-2" class="size-4" /> Delete
             </.context_menu_item>
           </.context_menu>
-          <p :if={@last_action} class="text-sm text-muted-foreground">
-            Action: <span class="font-medium text-foreground">{@last_action}</span>
-          </p>
         </div>
       </.component_demo>
 
       <.prose>
-        Menu items accept normal LiveView bindings. Put
+        Put
         <.inline_code>phx-click</.inline_code>
-        on the item, and pass context with
-        <.inline_code>phx-value-*</.inline_code>
-        or
+        on an item and pass values with <.inline_code>phx-value-*</.inline_code>. Add
         <.inline_code>phx-target</.inline_code>
-        when the action belongs to a component.
+        when a component handles it.
       </.prose>
 
       <.section_heading id="shortcuts">With Shortcuts</.section_heading>
@@ -77,11 +73,19 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
               Right click the editor
             </div>
           </:trigger>
-          <.context_menu_item shortcut="⌘Z">Undo</.context_menu_item>
-          <.context_menu_item shortcut="⇧⌘Z">Redo</.context_menu_item>
+          <.context_menu_item shortcut="⌘Z" phx-click="do" phx-value-what="Undo">
+            Undo
+          </.context_menu_item>
+          <.context_menu_item shortcut="⇧⌘Z" phx-click="do" phx-value-what="Redo">
+            Redo
+          </.context_menu_item>
           <.context_menu_separator />
-          <.context_menu_item shortcut="⌘C">Copy</.context_menu_item>
-          <.context_menu_item shortcut="⌘V">Paste</.context_menu_item>
+          <.context_menu_item shortcut="⌘C" phx-click="do" phx-value-what="Copy">
+            Copy
+          </.context_menu_item>
+          <.context_menu_item shortcut="⌘V" phx-click="do" phx-value-what="Paste">
+            Paste
+          </.context_menu_item>
         </.context_menu>
       </.component_demo>
 
@@ -159,15 +163,17 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
               Right click to share
             </div>
           </:trigger>
-          <.context_menu_item>
+          <.context_menu_item phx-click="do" phx-value-what="Open">
             <.icon name="lucide-external-link" class="size-4 text-muted-foreground" /> Open
           </.context_menu_item>
           <.context_menu_separator />
           <.context_menu_sub>
             <:trigger>Share</:trigger>
-            <.context_menu_item phx-click="copy-link">Copy link</.context_menu_item>
-            <.context_menu_item phx-click="email">Email</.context_menu_item>
-            <.context_menu_item phx-click="twitter">Twitter</.context_menu_item>
+            <.context_menu_item phx-click="do" phx-value-what="Copy link">
+              Copy link
+            </.context_menu_item>
+            <.context_menu_item phx-click="do" phx-value-what="Email">Email</.context_menu_item>
+            <.context_menu_item phx-click="do" phx-value-what="Twitter">Twitter</.context_menu_item>
           </.context_menu_sub>
         </.context_menu>
       </.component_demo>
@@ -183,22 +189,11 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
     {:noreply, assign(socket, view_mode: mode)}
   end
 
-  def handle_event("copy-link", params, socket) do
-    action =
-      case params do
-        %{"id" => id} -> "copy-link #{id}"
-        _ -> "copy-link"
-      end
-
-    {:noreply, assign(socket, last_action: action)}
+  # A toast, as the menus are far apart on the page
+  def handle_event("do", %{"what" => what}, socket) do
+    Toast.send(:info, "You chose: #{what}")
+    {:noreply, socket}
   end
-
-  def handle_event(event, _params, socket)
-      when event in ["reply", "copy-link", "delete", "email", "twitter"] do
-    {:noreply, assign(socket, last_action: event)}
-  end
-
-  def handle_event(_event, _params, socket), do: {:noreply, socket}
 
   defp basic_code do
     """
@@ -219,10 +214,7 @@ defmodule SutrauiDemoWeb.Components.ContextMenuLive do
       <.context_menu_item variant="destructive" phx-click="delete">
         <.icon name="lucide-trash-2" class="size-4" /> Delete
       </.context_menu_item>
-    </.context_menu>
-    <p :if={@last_action} class="text-sm text-muted-foreground">
-      Action: <span class="font-medium text-foreground">{@last_action}</span>
-    </p>\
+    </.context_menu>\
     """
   end
 

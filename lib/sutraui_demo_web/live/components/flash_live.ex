@@ -71,9 +71,11 @@ defmodule SutrauiDemoWeb.Components.FlashLive do
 
       <.section_heading id="usage">Usage with LiveView</.section_heading>
       <.prose>
-        In LiveView, use
+        Messages from
         <.inline_code>put_flash/3</.inline_code>
-        to set flash messages that will be displayed automatically.
+        show in the
+        <.inline_code>toast_group</.inline_code>
+        of your layout. See <.text_link navigate="/docs/components/toast" label="Toast" />.
       </.prose>
 
       <.code_block language="elixir" code={usage_code()} />

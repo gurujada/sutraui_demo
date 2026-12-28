@@ -16,12 +16,12 @@ defmodule SutrauiDemoWeb.Components.AlertLive do
       <.component_demo
         title="Default"
         code={
-          ~s|<.alert>\n  <:title>Heads up!</:title>\n  <:description>You can add components to your app using the CLI.</:description>\n</.alert>|
+          ~s|<.alert>\n  <:title>Heads up!</:title>\n  <:description>Version 2 is out, with a faster search.</:description>\n</.alert>|
         }
       >
         <.alert>
           <:title>Heads up!</:title>
-          <:description>You can add components to your app using the CLI.</:description>
+          <:description>Version 2 is out, with a faster search.</:description>
         </.alert>
       </.component_demo>
 
@@ -29,7 +29,7 @@ defmodule SutrauiDemoWeb.Components.AlertLive do
       <.prose>
         Use the
         <.inline_code>variant="destructive"</.inline_code>
-        for error or warning messages that require attention.
+        for errors.
       </.prose>
 
       <.component_demo title="Destructive" code={destructive_code()}>
@@ -37,6 +37,22 @@ defmodule SutrauiDemoWeb.Components.AlertLive do
           <:title>Error</:title>
           <:description>Your session has expired. Please log in again.</:description>
         </.alert>
+      </.component_demo>
+
+      <.section_heading id="status">Info, Success, Warning</.section_heading>
+
+      <.component_demo title="Status" code={status_code()}>
+        <div class="grid w-full gap-4">
+          <.alert variant="info">
+            <:title>The import runs overnight.</:title>
+          </.alert>
+          <.alert variant="success">
+            <:title>Your changes are saved.</:title>
+          </.alert>
+          <.alert variant="warning">
+            <:title>Your plan ends on Friday.</:title>
+          </.alert>
+        </div>
       </.component_demo>
 
       <.section_heading id="with-icon">With Icon</.section_heading>
@@ -86,6 +102,14 @@ defmodule SutrauiDemoWeb.Components.AlertLive do
       <:title>Error</:title>
       <:description>Your session has expired. Please log in again.</:description>
     </.alert>\
+    """
+  end
+
+  defp status_code do
+    """
+    <.alert variant="info"><:title>The import runs overnight.</:title></.alert>
+    <.alert variant="success"><:title>Your changes are saved.</:title></.alert>
+    <.alert variant="warning"><:title>Your plan ends on Friday.</:title></.alert>\
     """
   end
 

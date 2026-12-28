@@ -144,6 +144,8 @@ defmodule SutrauiDemoWeb.Components.UrlTabsLive do
     live "/courses/:id/members", CourseLive, :members
 
     # LiveView
+    def mount(_params, _session, socket), do: {:ok, assign(socket, visited: [])}
+
     def handle_params(_params, _uri, socket) do
       tab = Atom.to_string(socket.assigns.live_action)
       visited = SutraUI.Tabs.visit(socket.assigns.visited, tab)

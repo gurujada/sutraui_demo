@@ -36,7 +36,7 @@ defmodule SutrauiDemoWeb.Components.HoverCardLive do
               Phoenix LiveView components with CSS-first styling and colocated hooks.
             </p>
             <div class="flex gap-4 text-xs text-muted-foreground">
-              <span><strong class="text-foreground">63</strong> Components</span>
+              <span><strong class="text-foreground">64</strong> Components</span>
               <span><strong class="text-foreground">Full</strong> test suite</span>
               <span><strong class="text-foreground">0</strong> JS deps</span>
             </div>
@@ -50,9 +50,7 @@ defmodule SutrauiDemoWeb.Components.HoverCardLive do
         <.inline_code>side</.inline_code>
         and
         <.inline_code>align</.inline_code>
-        to control where the card appears relative to the trigger. Set
-        <.inline_code>side="auto"</.inline_code>
-        for viewport-aware placement that flips when space is tight.
+        set where the card opens. It turns to the other side when there is no room.
       </.prose>
 
       <.component_demo

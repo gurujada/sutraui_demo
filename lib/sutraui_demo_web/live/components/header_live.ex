@@ -47,7 +47,7 @@ defmodule SutrauiDemoWeb.Components.HeaderLive do
         <.header>
           Users
           <:actions>
-            <.button>New User</.button>
+            <.button phx-click="show_toast" phx-value-title="New user">New User</.button>
           </:actions>
         </.header>
       </.component_demo>
@@ -62,8 +62,8 @@ defmodule SutrauiDemoWeb.Components.HeaderLive do
           Team Members
           <:subtitle>Manage your team and their permissions.</:subtitle>
           <:actions>
-            <.button variant="outline">Export</.button>
-            <.button>Invite Member</.button>
+            <.button variant="outline" phx-click="show_toast" phx-value-title="Exported">Export</.button>
+            <.button phx-click="show_toast" phx-value-title="Invited">Invite Member</.button>
           </:actions>
         </.header>
       </.component_demo>

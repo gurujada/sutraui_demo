@@ -146,13 +146,11 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
       <.prose>
         Set
         <.inline_code>week_start</.inline_code>
-        to choose the first weekday. Use
-        <.inline_code>0</.inline_code>
-        for Sunday,
+        to the first weekday:
         <.inline_code>1</.inline_code>
-        for Monday, up to
-        <.inline_code>6</.inline_code>
-        for Saturday.
+        is Monday,
+        <.inline_code>7</.inline_code>
+        is Sunday.
       </.prose>
 
       <.component_demo title="Monday Start" code={monday_code()}>
@@ -321,7 +319,7 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
       <.popover id="booking-date-popover" class="p-0">
         <:trigger>
           <span class="inline-flex h-9 w-64 items-center justify-between rounded-md border px-3 text-sm">
-            <span>{date_label(@picker_selected)}</span>
+            <span>{@picker_selected || "Pick a date"}</span>
             <.icon name="lucide-calendar-days" class="size-4" />
           </span>
         </:trigger>
@@ -329,7 +327,7 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
           <label class="grid gap-1">
             <span class="text-xs text-muted-foreground">Month</span>
             <select id="booking-display-month" name="booking[display_month]" class="select h-8 w-full">
-              <option :for={{label, month} <- month_options()} value={month} selected={month == @picker_month}>
+              <option :for={{label, month} <- Enum.with_index(~w(Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec), 1)} value={month} selected={month == @picker_month}>
                 {label}
               </option>
             </select>
@@ -355,7 +353,7 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
           nav_event="nav_picker_month"
         />
       </.popover>
-      <input type="hidden" name="booking[date]" value={date_value(@picker_selected)} />
+      <input type="hidden" name="booking[date]" value={@picker_selected} />
     </.form>\
     """
   end
@@ -397,11 +395,11 @@ defmodule SutrauiDemoWeb.Components.CalendarLive do
     <div class="grid w-full max-w-xs grid-cols-2 gap-3 text-sm">
       <div>
         <p class="text-xs text-muted-foreground">Start</p>
-        <p class="font-medium text-foreground">{date_label(@range_start)}</p>
+        <p class="font-medium text-foreground">{@range_start}</p>
       </div>
       <div>
         <p class="text-xs text-muted-foreground">End</p>
-        <p class="font-medium text-foreground">{date_label(@range_end)}</p>
+        <p class="font-medium text-foreground">{@range_end}</p>
       </div>
     </div>\
     """

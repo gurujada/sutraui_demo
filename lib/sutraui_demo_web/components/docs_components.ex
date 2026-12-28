@@ -324,7 +324,7 @@ defmodule SutrauiDemoWeb.DocsComponents do
       id={"play-#{@demo}"}
       phx-hook=".PlayInView"
       data-demo={@demo}
-      class={["grid w-full gap-4", @class]}
+      class={["grid w-full gap-4 grid-cols-[minmax(0,1fr)]", @class]}
     >
       {render_slot(@inner_block)}
       <SutraUI.Button.button

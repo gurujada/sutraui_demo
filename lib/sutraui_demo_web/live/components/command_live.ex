@@ -21,22 +21,32 @@ defmodule SutrauiDemoWeb.Components.CommandLive do
           class="w-full max-w-sm rounded-lg border bg-popover shadow-md"
         >
           <.command_group heading="Suggestions">
-            <.command_item id="calendar">
+            <.command_item phx-click="show_toast" phx-value-title="Calendar" id="calendar">
               <.icon name="lucide-calendar" class="size-4 text-muted-foreground" /> Calendar
             </.command_item>
-            <.command_item id="search-emoji">
+            <.command_item phx-click="show_toast" phx-value-title="Search Emoji" id="search-emoji">
               <.icon name="lucide-smile" class="size-4 text-muted-foreground" /> Search Emoji
             </.command_item>
-            <.command_item id="calculator">
+            <.command_item phx-click="show_toast" phx-value-title="Calculator" id="calculator">
               <.icon name="lucide-calculator" class="size-4 text-muted-foreground" /> Calculator
             </.command_item>
           </.command_group>
           <.command_separator />
           <.command_group heading="Settings">
-            <.command_item id="profile" keywords={["account", "user"]}>
+            <.command_item
+              phx-click="show_toast"
+              phx-value-title="Profile"
+              id="profile"
+              keywords={["account", "user"]}
+            >
               <.icon name="lucide-user" class="size-4 text-muted-foreground" /> Profile
             </.command_item>
-            <.command_item id="settings" keywords={["preferences", "config"]}>
+            <.command_item
+              phx-click="show_toast"
+              phx-value-title="Settings"
+              id="settings"
+              keywords={["preferences", "config"]}
+            >
               <.icon name="lucide-settings" class="size-4 text-muted-foreground" /> Settings
             </.command_item>
           </.command_group>
@@ -122,11 +132,15 @@ defmodule SutrauiDemoWeb.Components.CommandLive do
 
   defp dialog_code do
     """
-    <.button phx-click={SutraUI.Command.show_command_dialog("assign")}>Assign to…</.button>
+    <.button phx-click={show_command_dialog("assign")}>Assign to…</.button>
 
     <.command_dialog id="assign" placeholder="Search people...">
       <.command_group heading="Team">
-        <.command_item :for={p <- @people} id={p.id} phx-click="assign" phx-value-id={p.id}>
+        <.command_item
+          :for={p <- @people}
+          id={p.id}
+          phx-click={JS.push("assign", value: %{id: p.id}) |> hide_command_dialog("assign")}
+        >
           <.avatar initials={p.initials} class="size-6" />
           {p.name}
         </.command_item>

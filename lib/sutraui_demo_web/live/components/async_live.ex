@@ -95,7 +95,7 @@ defmodule SutrauiDemoWeb.Components.AsyncLive do
   defp async_code do
     """
     <.async :let={people} assign={@people} retry="load">
-      <.item :for={person <- people}>...</.item>
+      <.item :for={person <- people}><:title>{person}</:title></.item>
       <:empty>Nobody has joined yet.</:empty>
     </.async>
 

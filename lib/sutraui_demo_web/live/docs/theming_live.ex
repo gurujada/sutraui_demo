@@ -76,7 +76,7 @@ defmodule SutrauiDemoWeb.Docs.ThemingLive do
       <.section_heading>Variable Reference</.section_heading>
 
       <.prose>
-        Here are all the available CSS variables and their purpose:
+        The variables and what they color:
       </.prose>
 
       <.subsection_heading>Core Colors</.subsection_heading>
@@ -187,6 +187,51 @@ defmodule SutrauiDemoWeb.Docs.ThemingLive do
         </table>
       </div>
 
+      <.subsection_heading>Status Colors</.subsection_heading>
+
+      <div class="my-6 overflow-hidden rounded-lg border border-(--border)">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-(--bg-subtle) border-b border-(--border)">
+              <th class="px-4 py-3 text-left font-medium">Variable</th>
+              <th class="px-4 py-3 text-left font-medium">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-(--border)">
+              <td class="px-4 py-3">
+                <.inline_code>--success</.inline_code>
+              </td>
+              <td class="px-4 py-3 text-muted-foreground">Success alerts, badges and toasts</td>
+            </tr>
+            <tr class="border-b border-(--border)">
+              <td class="px-4 py-3">
+                <.inline_code>--info</.inline_code>
+              </td>
+              <td class="px-4 py-3 text-muted-foreground">Information</td>
+            </tr>
+            <tr class="border-b border-(--border)">
+              <td class="px-4 py-3">
+                <.inline_code>--warning</.inline_code>
+              </td>
+              <td class="px-4 py-3 text-muted-foreground">Warnings</td>
+            </tr>
+            <tr class="border-b border-(--border)">
+              <td class="px-4 py-3">
+                <.inline_code>--brand</.inline_code>
+              </td>
+              <td class="px-4 py-3 text-muted-foreground">Your brand, for badges</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">
+                <.inline_code>--ai</.inline_code>
+              </td>
+              <td class="px-4 py-3 text-muted-foreground">What a model wrote or suggests</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <.subsection_heading>Drawer Colors</.subsection_heading>
 
       <div class="my-6 overflow-hidden rounded-lg border border-(--border)">
@@ -200,39 +245,27 @@ defmodule SutrauiDemoWeb.Docs.ThemingLive do
           <tbody>
             <tr class="border-b border-(--border)">
               <td class="px-4 py-3">
-                <.inline_code>--drawer</.inline_code>
+                <.inline_code>--sidebar</.inline_code>
               </td>
               <td class="px-4 py-3 text-muted-foreground">Drawer background</td>
             </tr>
             <tr class="border-b border-(--border)">
               <td class="px-4 py-3">
-                <.inline_code>--drawer-foreground</.inline_code>
+                <.inline_code>--sidebar-foreground</.inline_code>
               </td>
-              <td class="px-4 py-3 text-muted-foreground">Drawer text color</td>
+              <td class="px-4 py-3 text-muted-foreground">Drawer text</td>
             </tr>
             <tr class="border-b border-(--border)">
               <td class="px-4 py-3">
-                <.inline_code>--drawer-primary</.inline_code>
+                <.inline_code>--sidebar-accent</.inline_code>
               </td>
-              <td class="px-4 py-3 text-muted-foreground">Drawer active item</td>
-            </tr>
-            <tr class="border-b border-(--border)">
-              <td class="px-4 py-3">
-                <.inline_code>--drawer-accent</.inline_code>
-              </td>
-              <td class="px-4 py-3 text-muted-foreground">Drawer hover state</td>
-            </tr>
-            <tr class="border-b border-(--border)">
-              <td class="px-4 py-3">
-                <.inline_code>--drawer-border</.inline_code>
-              </td>
-              <td class="px-4 py-3 text-muted-foreground">Drawer border</td>
+              <td class="px-4 py-3 text-muted-foreground">Hover and current item</td>
             </tr>
             <tr>
               <td class="px-4 py-3">
-                <.inline_code>--drawer-ring</.inline_code>
+                <.inline_code>--sidebar-border</.inline_code>
               </td>
-              <td class="px-4 py-3 text-muted-foreground">Drawer focus ring</td>
+              <td class="px-4 py-3 text-muted-foreground">Drawer border</td>
             </tr>
           </tbody>
         </table>
@@ -269,10 +302,11 @@ defmodule SutrauiDemoWeb.Docs.ThemingLive do
       </div>
 
       <.prose>
-        Each color variable also has a
+        <.inline_code>--primary</.inline_code>, <.inline_code>--secondary</.inline_code>, <.inline_code>--muted</.inline_code>, <.inline_code>--accent</.inline_code>, <.inline_code>--destructive</.inline_code>, <.inline_code>--card</.inline_code>,
+        <.inline_code>--popover</.inline_code>
+        and the status colors each have a
         <.inline_code>-foreground</.inline_code>
-        variant
-        for text that appears on that background (e.g., <.inline_code>--primary-foreground</.inline_code>).
+        for the text on them, such as <.inline_code>--primary-foreground</.inline_code>.
       </.prose>
     </Layouts.docs>
     """

@@ -28,8 +28,8 @@ defmodule SutrauiDemoWeb.Components.CardLive do
             </div>
           </:content>
           <:footer class="flex justify-end gap-2">
-            <.button variant="outline">Cancel</.button>
-            <.button>Deploy</.button>
+            <.button variant="outline" phx-click="show_toast" phx-value-title="Cancelled">Cancel</.button>
+            <.button phx-click="show_toast" phx-value-title="Deployed">Deploy</.button>
           </:footer>
         </.card>
       </.component_demo>
@@ -74,8 +74,8 @@ defmodule SutrauiDemoWeb.Components.CardLive do
             </div>
           </:content>
           <:footer class="flex">
-            <.button class="w-full">
-              <.icon name="lucide-square-check" class="mr-2 size-4" /> Mark all as read
+            <.button class="w-full" phx-click="show_toast" phx-value-title="All read">
+              <.icon name="lucide-square-check" class="size-4" /> Mark all as read
             </.button>
           </:footer>
         </.card>

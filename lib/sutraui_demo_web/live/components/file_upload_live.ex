@@ -1,6 +1,8 @@
 defmodule SutrauiDemoWeb.Components.FileUploadLive do
   use SutrauiDemoWeb, :live_view
 
+  alias SutraUI.Toast
+
   def mount(_params, _session, socket) do
     socket =
       socket
@@ -37,6 +39,7 @@ defmodule SutrauiDemoWeb.Components.FileUploadLive do
             label="Drop documents here"
             description="Up to three. PDF, PNG or ZIP, 10 MB each."
           />
+          <.button type="submit" class="mt-4">Save</.button>
         </form>
       </.component_demo>
       <.prose>
@@ -60,6 +63,7 @@ defmodule SutrauiDemoWeb.Components.FileUploadLive do
             description="JPG or PNG, 2 MB."
             thumbnail
           />
+          <.button type="submit" class="mt-4">Save</.button>
         </form>
       </.component_demo>
 
@@ -77,13 +81,22 @@ defmodule SutrauiDemoWeb.Components.FileUploadLive do
   end
 
   def handle_event("validate-documents", _params, socket), do: {:noreply, socket}
-  def handle_event("save-documents", _params, socket), do: {:noreply, socket}
+  def handle_event("save-documents", _params, socket), do: {:noreply, save(socket, :documents)}
 
   def handle_event("validate-avatar", _params, socket), do: {:noreply, socket}
-  def handle_event("save-avatar", _params, socket), do: {:noreply, socket}
+  def handle_event("save-avatar", _params, socket), do: {:noreply, save(socket, :avatar)}
 
   def handle_event("cancel-upload", %{"upload" => upload, "ref" => ref}, socket) do
     {:noreply, cancel_upload(socket, String.to_existing_atom(upload), ref)}
+  end
+
+  # The demo keeps nothing: a consumed file is deleted.
+  defp save(socket, name) do
+    names =
+      consume_uploaded_entries(socket, name, fn _meta, entry -> {:ok, entry.client_name} end)
+
+    if names != [], do: Toast.send(:success, "Received #{Enum.join(names, ", ")}")
+    socket
   end
 
   defp files_code do
@@ -94,6 +107,7 @@ defmodule SutrauiDemoWeb.Components.FileUploadLive do
         label="Drop documents here"
         description="Up to three. PDF, PNG or ZIP, 10 MB each."
       />
+      <.button type="submit">Save</.button>
     </form>\
     """
   end
@@ -101,7 +115,12 @@ defmodule SutrauiDemoWeb.Components.FileUploadLive do
   defp server_code do
     """
     def mount(_params, _session, socket) do
-      {:ok, allow_upload(socket, :documents, accept: ~w(.pdf .png .zip), max_entries: 3)}
+      {:ok,
+       allow_upload(socket, :documents,
+         accept: ~w(.pdf .png .zip),
+         max_entries: 3,
+         max_file_size: 10_000_000
+       )}
     end
 
     def handle_event("validate", _params, socket), do: {:noreply, socket}

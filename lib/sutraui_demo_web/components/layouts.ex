@@ -672,7 +672,7 @@ defmodule SutrauiDemoWeb.Layouts do
           label: "Tabs",
           icon: "lucide-folder",
           href: "/docs/components/tabs",
-          keywords: ["tab", "panel", "switch", "navigation"]
+          keywords: ["tab", "panel", "switch", "segmented", "filter"]
         },
         %{
           label: "Tree View",

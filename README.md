@@ -7,8 +7,8 @@ The official documentation and demo site for [Sutra UI](https://github.com/guruj
 Sutra UI is a comprehensive UI component library built specifically for [Phoenix LiveView](https://hexdocs.pm/phoenix_live_view). It provides a collection of beautifully designed, accessible, and customizable components that help developers build modern web applications faster.
 
 Key features:
-- **40+ Components** - Buttons, forms, modals, navigation, data display, and more
-- **Accessibility First** - WCAG compliant with proper ARIA attributes and keyboard navigation
+- **60+ Components** - Buttons, forms, modals, navigation, data display, and more
+- **Accessibility First** - Built to WCAG 2.1 AA, with ARIA attributes and keyboard navigation
 - **Dark Mode** - Built-in light and dark theme support
 - **Customizable** - Easily themeable with CSS variables
 - **Zero JavaScript Dependencies** - Pure Phoenix LiveView with colocated JS hooks where needed
@@ -26,7 +26,7 @@ This repository contains the official documentation and interactive demo site fo
 
 | Resource | URL |
 |----------|-----|
-| **Live Demo Site** | [sutra.gurujada.com](https://sutra.gurujada.com) |
+| **Live Demo Site** | [sutraui.gurujada.com](https://sutraui.gurujada.com) |
 | **Sutra UI Library** | [github.com/gurujada/sutra_ui](https://github.com/gurujada/sutra_ui) |
 | **Hex Package** | [hex.pm/packages/sutra_ui](https://hex.pm/packages/sutra_ui) |
 | **HexDocs** | [hexdocs.pm/sutra_ui](https://hexdocs.pm/sutra_ui) |
@@ -41,7 +41,7 @@ To run this demo site locally:
 git clone https://github.com/gurujada/sutraui_demo.git
 cd sutraui_demo
 
-# Install dependencies
+# Install dependencies and create the database (needs PostgreSQL)
 mix setup
 
 # Start the Phoenix server
@@ -52,7 +52,7 @@ Visit [localhost:4000](http://localhost:4000) to view the site.
 
 ## Tech Stack
 
-- [Elixir](https://elixir-lang.org/) 1.17+
+- [Elixir](https://elixir-lang.org/) 1.20+
 - [Phoenix](https://www.phoenixframework.org/) 1.8+
 - [Phoenix LiveView](https://hexdocs.pm/phoenix_live_view)
 - [Tailwind CSS](https://tailwindcss.com/) 4.0
@@ -70,7 +70,7 @@ For issues with the Sutra UI library itself, please report them at [github.com/g
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+MIT.
 
 ---
 

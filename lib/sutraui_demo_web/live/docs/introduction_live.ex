@@ -56,8 +56,7 @@ defmodule SutrauiDemoWeb.Docs.IntroductionLive do
       <.section_heading>Runtime Colocated Hooks</.section_heading>
 
       <.prose>
-        Sutra UI uses Phoenix LiveView's colocated hooks feature (introduced in
-        Phoenix 1.8). Most hooks are runtime hooks rendered by their component; extracted
+        Sutra UI uses Phoenix LiveView's colocated hooks. Most hooks are runtime hooks rendered by their component; extracted
         hooks are merged into your LiveSocket. Hook code is defined alongside HEEx templates
         using a special script tag syntax:
       </.prose>
@@ -67,15 +66,15 @@ defmodule SutrauiDemoWeb.Docs.IntroductionLive do
         code={
           ~s'''
           <div id="my-component" phx-hook=".MyHook">
-          <!-- Component content -->
+            <!-- Component content -->
           </div>
 
           <script :type={Phoenix.LiveView.ColocatedHook} name=".MyHook">
-          export default {
-          mounted() {
-            // Hook logic here
-          }
-          }
+            export default {
+              mounted() {
+                // Hook logic here
+              }
+            }
           </script>
           '''
         }

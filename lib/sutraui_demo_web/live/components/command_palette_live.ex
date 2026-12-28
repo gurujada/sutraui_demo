@@ -63,6 +63,7 @@ defmodule SutrauiDemoWeb.Components.CommandPaletteLive do
     """
     defmodule MyAppWeb.Commands do
       use SutraUI.Commands
+      use MyAppWeb, :verified_routes
       alias SutraUI.Commands.Action
 
       @impl true

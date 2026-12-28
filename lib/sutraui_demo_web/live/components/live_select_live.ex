@@ -139,7 +139,7 @@ defmodule SutrauiDemoWeb.Components.LiveSelectLive do
   end
 
   def handle_event("live_select_change", %{"id" => id, "text" => text}, socket) do
-    options = if id == "country", do: @countries, else: @tags
+    options = %{"country" => @countries, "tags" => @tags}[id] || []
     text = String.downcase(text)
     options = Enum.filter(options, fn {label, _value} -> String.downcase(label) =~ text end)
     send_update(SutraUI.LiveSelect, id: id, options: options)
@@ -181,6 +181,7 @@ defmodule SutrauiDemoWeb.Components.LiveSelectLive do
       mode={:quick_tags}
       max_selectable={3}
       label="Skills"
+      options={@tags}
     />\
     """
   end
@@ -222,7 +223,7 @@ defmodule SutrauiDemoWeb.Components.LiveSelectLive do
     """
     <.live_component module={SutraUI.LiveSelect} id="owner" field={@form[:owner]}>
       <:option :let={option}>
-        <.avatar initials={option.tag_label} size="sm" /> {option.label}
+        <.avatar initials={String.first(option.label)} size="sm" /> {option.label}
       </:option>
     </.live_component>\
     """

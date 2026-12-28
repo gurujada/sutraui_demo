@@ -57,10 +57,10 @@ defmodule SutrauiDemoWeb.Components.ButtonLive do
       <.component_demo title="With Icon" code={icon_code()}>
         <div class="flex flex-wrap gap-4">
           <.button>
-            <.icon name="lucide-mail" class="mr-2 size-4" /> Login with Email
+            <.icon name="lucide-mail" class="size-4" /> Login with Email
           </.button>
           <.button variant="outline">
-            <.icon name="lucide-download" class="mr-2 size-4" /> Download
+            <.icon name="lucide-download" class="size-4" /> Download
           </.button>
         </div>
       </.component_demo>
@@ -128,10 +128,10 @@ defmodule SutrauiDemoWeb.Components.ButtonLive do
   defp icon_code do
     """
     <.button>
-      <.icon name="lucide-mail" class="mr-2 size-4" /> Login with Email
+      <.icon name="lucide-mail" class="size-4" /> Login with Email
     </.button>
     <.button variant="outline">
-      <.icon name="lucide-download" class="mr-2 size-4" /> Download
+      <.icon name="lucide-download" class="size-4" /> Download
     </.button>\
     """
   end

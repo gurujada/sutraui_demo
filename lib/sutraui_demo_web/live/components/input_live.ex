@@ -124,7 +124,7 @@ defmodule SutrauiDemoWeb.Components.InputLive do
 
       <.section_heading id="translate">Translated Errors</.section_heading>
       <.prose>
-        Name the function Phoenix generated in your app, once.
+        Name your app&#39;s <.inline_code>translate_error/1</.inline_code>, once. Phoenix generates it in <.inline_code>core_components.ex</.inline_code>; move it to a module of your own.
       </.prose>
       <.code_block language="elixir" code={translate_code()} />
     </Layouts.docs>
@@ -162,7 +162,7 @@ defmodule SutrauiDemoWeb.Components.InputLive do
   defp translate_code do
     """
     # config/config.exs
-    config :sutra_ui, error_translator: {MyAppWeb.CoreComponents, :translate_error}\
+    config :sutra_ui, error_translator: {MyAppWeb.Errors, :translate_error}\
     """
   end
 end
