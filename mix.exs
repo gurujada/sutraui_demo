@@ -66,8 +66,7 @@ defmodule SutrauiDemo.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
-      # Until 0.5.0 is on Hex
-      {:sutra_ui, github: "gurujada/sutra_ui", branch: "master"},
+      {:sutra_ui, "~> 0.5.0"},
       # Time zone database for SutraUI.Time and the datetime picker
       {:tz, "~> 0.28"},
       # Syntax highlighting
